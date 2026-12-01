@@ -31,7 +31,7 @@ export default function WhySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
           {/* Left Column */}
           <div className="lg:col-span-5">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] mb-8 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-white leading-[1.1] mb-8 tracking-tight">
               <span className="text-[#F5A623]">Why</span> Workforce <br />
               Deal Lab Africa?
             </h2>

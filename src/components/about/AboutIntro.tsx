@@ -32,7 +32,7 @@ export default function AboutIntro() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Heading, Copy, Buttons */}
           <div className="lg:col-span-6 relative z-10">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
               <span className="text-[#F5A623]">About</span> Workforce <br />
               Deal Lab Africa
             </h2>

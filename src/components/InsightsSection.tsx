@@ -39,11 +39,11 @@ export default function InsightsSection() {
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Top Header Row */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-14">
-          <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-neutral-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 tracking-tight">
             Ideas for what comes <span className="text-[#F5A623]">next.</span>
           </h2>
           <Link
-            href="#all-insights"
+            href="/insights"
             className="text-xs uppercase font-bold tracking-[0.1em] text-neutral-900 inline-flex items-center gap-2 border-b-2 border-neutral-900 pb-1 hover:text-[#F5A623] hover:border-[#F5A623] transition-all whitespace-nowrap"
           >
             View All Insights

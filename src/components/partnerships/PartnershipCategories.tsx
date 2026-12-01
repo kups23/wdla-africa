@@ -129,7 +129,7 @@ export default function PartnershipCategories() {
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
             Why partner?
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-4">
             Find where you <span className="text-[#F5A623]">fit</span>
           </h2>
           <p className="text-neutral-300 text-base sm:text-lg font-normal">
@@ -184,7 +184,7 @@ export default function PartnershipCategories() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Left Column: Title, Summary, CTA */}
             <div className="lg:col-span-7">
-              <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white tracking-tight leading-snug mb-4">
+              <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-snug mb-4">
                 {activeCategory.name}
               </h3>
               <p className="text-neutral-300 text-base sm:text-lg leading-relaxed font-normal mb-8 max-w-xl">

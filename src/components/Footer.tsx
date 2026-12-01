@@ -87,7 +87,7 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
-                <Link href="#insights" className="hover:text-white transition-colors">
+                <Link href="/insights" className="hover:text-white transition-colors">
                   Insights & News
                 </Link>
               </li>

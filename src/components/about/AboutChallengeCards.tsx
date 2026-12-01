@@ -40,7 +40,7 @@ export default function AboutChallengeCards() {
           B · THE CHALLENGE
         </p>
 
-        <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight mb-4 max-w-4xl">
+        <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold text-neutral-900 leading-[1.12] tracking-tight mb-4 max-w-4xl">
           <span className="text-[#F5A623]">The challenge</span> is not simply access to education.
           It is what happens next.
         </h2>

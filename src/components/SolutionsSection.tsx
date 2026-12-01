@@ -49,10 +49,11 @@ export default function SolutionsSection() {
     <section id="solutions" className="bg-[#F4F1EA] py-28 border-t border-neutral-200">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Main Headline */}
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 mb-14 leading-[1.08] tracking-tight">
-          Discover the Solutions Shaping <br />
-          Africa’s <span className="text-[#F5A623]">Education-to-</span> <br />
-          <span className="text-[#F5A623]">Employment</span> Landscape.
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 mb-14 leading-[1.1] tracking-tight">
+          Discover the Solutions Shaping <br className="hidden md:inline" />
+          Africa’s <span className="text-[#F5A623]">Education-to-Employment</span>{" "}
+          <br className="hidden md:inline" />
+          Landscape.
         </h2>
 
         {/* 5 Category Cards */}

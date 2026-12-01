@@ -168,7 +168,7 @@ export default function InsightsHero() {
 
       {/* 2. Hero Center Content */}
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 my-auto text-center flex flex-col items-center justify-center">
-        <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-bold text-white tracking-tight leading-[1.06] mb-4">
+        <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold text-white tracking-tight leading-[1.08] mb-4">
           Insights and News
         </h1>
 

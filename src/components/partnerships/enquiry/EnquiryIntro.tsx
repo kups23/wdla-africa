@@ -48,7 +48,7 @@ export default function EnquiryIntro() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Heading & Intro Copy */}
           <div className="lg:col-span-7 relative z-10">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
               Tell us <span className="text-[#F5A623]">how</span> you’d like <br />
               to help.
             </h2>

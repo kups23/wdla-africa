@@ -25,7 +25,7 @@ export default function AgendaSection() {
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Headline */}
         <div className="text-center max-w-4xl mx-auto mb-10">
-          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-white leading-[1.08] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[50px] xl:text-[54px] font-bold text-white leading-[1.1] tracking-tight mb-4">
             Three days. <br />
             <span className="text-[#F5A623]">One</span> shared agenda.
           </h2>

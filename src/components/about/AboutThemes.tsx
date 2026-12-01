@@ -50,7 +50,7 @@ export default function AboutThemes() {
           E · KEY AREAS OF FOCUS
         </p>
 
-        <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight mb-3">
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight mb-3">
           Six themes, <span className="text-[#F5A623]">one conversation</span>
         </h2>
 

@@ -80,7 +80,7 @@ export default function RegisterHero() {
             </Link>
           </div>
           <Link
-            href="/#insights"
+            href="/insights"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Insights
@@ -148,7 +148,7 @@ export default function RegisterHero() {
             Partnerships
           </Link>
           <Link
-            href="/#insights"
+            href="/insights"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -168,7 +168,7 @@ export default function RegisterHero() {
 
       {/* 2. Hero Center Content */}
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 my-auto text-center flex flex-col items-center justify-center">
-        <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-bold text-white tracking-tight leading-[1.06] mb-4">
+        <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold text-white tracking-tight leading-[1.08] mb-4">
           Register Interest
         </h1>
 

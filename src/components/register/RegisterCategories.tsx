@@ -124,7 +124,7 @@ export default function RegisterCategories({ onSelectCategory }: RegisterCategor
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-3">
             Registration options
           </p>
-          <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
             Suggested participation <span className="text-[#F5A623]">categories</span>
           </h2>
         </div>

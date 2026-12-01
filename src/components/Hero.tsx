@@ -137,7 +137,7 @@ export default function Hero() {
             </Link>
           </div>
           <Link
-            href="#insights"
+            href="/insights"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Insights
@@ -208,7 +208,7 @@ export default function Hero() {
             Partnerships
           </Link>
           <Link
-            href="#insights"
+            href="/insights"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -234,7 +234,7 @@ export default function Hero() {
         </p>
 
         {/* Main Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.06] mb-5 max-w-5xl mx-auto uppercase">
+        <h1 className="text-[clamp(1.5rem,3.6vw,3.35rem)] font-bold text-white tracking-tight leading-[1.12] mb-5 max-w-7xl mx-auto uppercase">
           THE EDUCATION-TO-EMPLOYMENT <br className="hidden sm:inline" />
           SOLUTIONS SUMMIT
         </h1>

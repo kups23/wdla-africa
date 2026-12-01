@@ -21,7 +21,7 @@ export default function SpeakersSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
           {/* Left Column: Heading, Graphic Overlay (back.png), and Description */}
           <div className="lg:col-span-5 relative">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] mb-8 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] mb-8 tracking-tight">
               Meet Our <span className="text-[#F5A623]">Special</span> <br />
               Speakers
             </h2>

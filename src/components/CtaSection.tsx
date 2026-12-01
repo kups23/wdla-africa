@@ -6,8 +6,8 @@ export default function CtaSection() {
     <section className="bg-[#0B1F33] text-white py-32 text-center border-b border-white/15">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Big Dual-Color Headline */}
-        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] mb-7 max-w-5xl mx-auto">
-          Be part of the conversation. <br />
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.12] mb-7 max-w-6xl mx-auto">
+          Be part of the conversation. <br className="hidden sm:inline" />
           <span className="text-[#8EB7AA]">Help shape what comes next.</span>
         </h2>
 

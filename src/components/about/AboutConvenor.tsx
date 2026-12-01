@@ -11,7 +11,7 @@ export default function AboutConvenor() {
             <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
               G · THE CONVENOR
             </p>
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
               Convened by <br className="hidden sm:inline" />
               <span className="text-[#F5A623]">Nanaade</span>
             </h2>

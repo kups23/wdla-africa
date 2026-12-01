@@ -66,7 +66,7 @@ export default function InsightsGrid() {
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Section Heading */}
         <div className="max-w-2xl mb-14 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-neutral-900 leading-[1.1] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 leading-[1.12] tracking-tight mb-4">
             <span className="text-[#F5A623]">Articles</span> and Announcements.
           </h2>
           <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">

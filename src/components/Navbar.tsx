@@ -65,7 +65,7 @@ export default function Navbar() {
             </Link>
           </div>
           <Link
-            href="#insights"
+            href="/insights"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
           >
             Insights
@@ -139,7 +139,7 @@ export default function Navbar() {
             Partnerships
           </Link>
           <Link
-            href="#insights"
+            href="/insights"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-neutral-800"
           >

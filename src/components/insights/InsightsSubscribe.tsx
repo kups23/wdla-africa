@@ -17,7 +17,7 @@ export default function InsightsSubscribe() {
   return (
     <section
       id="subscribe-insights"
-      className="bg-[#0B1F33] py-20 sm:py-24 scroll-mt-10"
+      className="bg-[#0B1F33] py-20 sm:py-24 scroll-mt-10 border-b border-white/15"
     >
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -26,7 +26,7 @@ export default function InsightsSubscribe() {
             <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
               Stay informed
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-white leading-[1.1] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white leading-[1.12] tracking-tight">
               Get new insights in <span className="text-[#F5A623]">your <br />inbox.</span>
             </h2>
           </div>

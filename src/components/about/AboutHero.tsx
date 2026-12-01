@@ -80,7 +80,7 @@ export default function AboutHero() {
             </Link>
           </div>
           <Link
-            href="/#insights"
+            href="/insights"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Insights
@@ -147,7 +147,7 @@ export default function AboutHero() {
             Partnerships
           </Link>
           <Link
-            href="/#insights"
+            href="/insights"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -168,7 +168,7 @@ export default function AboutHero() {
       {/* 2. Hero Center Content - Positioned nicely so the bridge reflections show below */}
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 my-auto text-center flex flex-col items-center justify-center">
         {/* Main Page Title */}
-        <h1 className="text-5xl sm:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.06] mb-4">
+        <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold text-white tracking-tight leading-[1.08] mb-4">
           About
         </h1>
 

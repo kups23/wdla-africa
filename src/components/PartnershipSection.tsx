@@ -23,7 +23,7 @@ export default function PartnershipSection() {
     <section id="partnerships" className="bg-white py-28 border-t border-neutral-200 text-center">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Headline */}
-        <h2 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-neutral-900 mb-5 tracking-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-[54px] font-bold text-neutral-900 mb-5 tracking-tight">
           Built Through <span className="text-[#F5A623]">Partnership</span>.
         </h2>
         <p className="text-neutral-600 text-base md:text-lg max-w-3xl mx-auto mb-16 leading-relaxed font-normal">

@@ -10,7 +10,7 @@ export default function SignatureComponents() {
         <p className="text-xs uppercase tracking-[0.2em] text-neutral-600 font-semibold mb-3">
           THE SUMMIT FORMAT
         </p>
-        <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-neutral-900 mb-4 tracking-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 mb-4 tracking-tight">
           Three signature <span className="text-[#F5A623]">components</span>
         </h2>
         <p className="text-neutral-700 text-lg md:text-[20px] max-w-4xl mb-14 leading-relaxed font-normal">

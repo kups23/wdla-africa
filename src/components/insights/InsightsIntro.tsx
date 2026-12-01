@@ -29,7 +29,7 @@ export default function InsightsIntro() {
       {/* Main Content */}
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
         <div className="max-w-2xl">
-          <h2 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold text-neutral-900 leading-[1.06] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-neutral-900 leading-[1.08] tracking-tight">
             Ideas for what <br />
             comes <span className="text-[#F5A623]">next</span>.
           </h2>

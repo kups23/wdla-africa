@@ -8,7 +8,7 @@ export default function VenueSection() {
           {/* Left Column: Heading and 3 Info Cards */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.08] tracking-tight mb-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold leading-[1.1] tracking-tight mb-2">
                 <span className="text-[#F5A623]">Glee Hotels</span> <br />
                 <span className="text-neutral-900">Nairobi, Kenya</span>
               </h2>

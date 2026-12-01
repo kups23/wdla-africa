@@ -6,7 +6,7 @@ export default function PartnershipCta() {
     <section id="enquiry" className="bg-[#0B1F33] py-24 sm:py-32 scroll-mt-20">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 text-center max-w-4xl mx-auto">
         {/* Main Headline */}
-        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] mb-6 text-white">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.1] mb-6 text-white">
           Tell us how you’d like <br />
           <span className="text-[#8EB7AA]">to help.</span>
         </h2>

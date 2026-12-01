@@ -24,7 +24,7 @@ export default function AboutMoreThanConference() {
               A · ABOUT THE SUMMIT
             </p>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight mb-8">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-8">
               <span className="text-[#F5A623]">More</span> than a conference
             </h2>
 

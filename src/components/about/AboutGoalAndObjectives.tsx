@@ -42,7 +42,7 @@ export default function AboutGoalAndObjectives() {
             <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
               C · OUR GOAL
             </p>
-            <h2 className="text-4xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.08] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-white leading-[1.12] tracking-tight">
               <span className="text-[#F5A623]">One platform</span> to examine, share and advance.
             </h2>
           </div>
@@ -64,7 +64,7 @@ export default function AboutGoalAndObjectives() {
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
             D · OBJECTIVES
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-[50px] font-extrabold text-white leading-[1.08] tracking-tight mb-14">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-white leading-[1.12] tracking-tight mb-14">
             What the <span className="text-[#F5A623]">summit</span> sets out to do
           </h2>
 

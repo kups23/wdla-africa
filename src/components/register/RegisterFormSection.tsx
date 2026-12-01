@@ -98,7 +98,7 @@ export default function RegisterFormSection({ selectedCategory = "" }: RegisterF
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Top Heading above left column */}
         <div className="mb-10 sm:mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
             Tell Us About <br />
             <span className="text-[#F5A623]">Yourself</span>
           </h2>

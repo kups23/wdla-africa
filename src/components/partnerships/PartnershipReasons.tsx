@@ -55,7 +55,7 @@ export default function PartnershipReasons() {
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
             Why partner?
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
             Six <span className="text-[#F5A623]">reasons</span> to be part of it
           </h2>
         </div>
