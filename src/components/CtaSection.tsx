@@ -20,7 +20,7 @@ export default function CtaSection() {
         {/* Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
           <Link
-            href="#register"
+            href="/register-interest"
             className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-3.5 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md"
           >
             Register Interest

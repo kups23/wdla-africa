@@ -82,7 +82,7 @@ export default function Navbar() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="#register"
+            href="/register-interest"
             className="bg-[#F5A623] hover:bg-[#e09419] text-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-all inline-flex items-center gap-2 shadow-sm"
           >
             Register Interest
@@ -154,7 +154,7 @@ export default function Navbar() {
               Partner With Us →
             </Link>
             <Link
-              href="#register"
+              href="/register-interest"
               onClick={() => setMobileMenuOpen(false)}
               className="bg-[#F5A623] text-white text-center py-2.5 text-xs font-bold uppercase tracking-wider"
             >

@@ -121,7 +121,7 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
-                <Link href="#register" className="hover:text-white transition-colors">
+                <Link href="/register-interest" className="hover:text-white transition-colors">
                   Register Interest
                 </Link>
               </li>

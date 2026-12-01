@@ -147,7 +147,7 @@ export default function Hero() {
         {/* Right Action: Register Interest */}
         <div className="hidden md:flex items-center">
           <Link
-            href="#register"
+            href="/register-interest"
             className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-2 shadow-md"
           >
             Register Interest
@@ -212,7 +212,7 @@ export default function Hero() {
           </Link>
           <div className="pt-4 border-t border-white/10">
             <Link
-              href="#register"
+              href="/register-interest"
               onClick={() => setMobileMenuOpen(false)}
               className="block bg-[#F5A623] text-neutral-950 font-bold text-center py-2.5 text-xs uppercase tracking-wider rounded-lg"
             >
@@ -246,7 +246,7 @@ export default function Hero() {
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-14">
           <Link
-            href="#register"
+            href="/register-interest"
             className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-3.5 rounded-md transition-all inline-flex items-center gap-2.5 shadow-md"
           >
             Register Interest
