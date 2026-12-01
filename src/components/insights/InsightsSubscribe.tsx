@@ -1,0 +1,80 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+export default function InsightsSubscribe() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+  };
+
+  return (
+    <section
+      id="subscribe-insights"
+      className="bg-[#0B1F33] py-20 sm:py-24 scroll-mt-10"
+    >
+      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Stay Informed Heading */}
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
+              Stay informed
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-white leading-[1.1] tracking-tight">
+              Get new insights in <span className="text-[#F5A623]">your <br />inbox.</span>
+            </h2>
+          </div>
+
+          {/* Right Column: Email Subscription Input & Gold Arrow Button */}
+          <div className="lg:col-span-6">
+            {subscribed ? (
+              <div className="bg-white/10 border border-[#F5A623]/50 rounded-2xl p-6 flex items-center gap-4">
+                <CheckCircle2 className="w-6 h-6 text-[#F5A623] shrink-0" />
+                <div>
+                  <p className="text-white font-bold text-sm">You’re subscribed!</p>
+                  <p className="text-neutral-300 text-xs mt-0.5">
+                    We’ll send new Workforce DealLab Africa insights and summit updates straight to
+                    your inbox.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="w-full">
+                <label
+                  htmlFor="insights-email"
+                  className="block text-sm font-medium text-white mb-2.5"
+                >
+                  Email Address
+                </label>
+                <div className="flex items-center gap-3">
+                  <input
+                    id="insights-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    className="flex-1 bg-white text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-4 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe to insights"
+                    className="w-14 h-[52px] bg-[#F5A623] hover:bg-[#e09419] text-white rounded-xl flex items-center justify-center shrink-0 transition-all shadow-md cursor-pointer"
+                  >
+                    <ArrowRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

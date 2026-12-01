@@ -161,7 +161,11 @@ export default function Hero() {
           className="lg:hidden p-2 text-white hover:text-[#F5A623] transition-colors"
           aria-label="Toggle Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <Menu className="w-6 h-6" />
+          )}
         </button>
       </header>
 
@@ -279,7 +283,9 @@ export default function Hero() {
               <p className="text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
                 DATE
               </p>
-              <p className="text-sm sm:text-base font-bold text-white">19–21 May 2027</p>
+              <p className="text-sm sm:text-base font-bold text-white">
+                19–21 May 2027
+              </p>
             </div>
           </div>
 
@@ -292,7 +298,9 @@ export default function Hero() {
               <p className="text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
                 LOCATION
               </p>
-              <p className="text-sm sm:text-base font-bold text-white">Nairobi, Kenya</p>
+              <p className="text-sm sm:text-base font-bold text-white">
+                Nairobi, Kenya
+              </p>
             </div>
           </div>
 
@@ -305,7 +313,9 @@ export default function Hero() {
               <p className="text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
                 FORMAT
               </p>
-              <p className="text-sm sm:text-base font-bold text-white">Three-day summit</p>
+              <p className="text-sm sm:text-base font-bold text-white">
+                Three-day summit
+              </p>
             </div>
           </div>
 
@@ -318,7 +328,9 @@ export default function Hero() {
               <p className="text-[10px] font-bold tracking-[0.1em] text-neutral-400 uppercase">
                 CONVENOR
               </p>
-              <p className="text-sm sm:text-base font-bold text-white">Nanaade</p>
+              <p className="text-sm sm:text-base font-bold text-white">
+                Nanaade
+              </p>
             </div>
           </div>
         </div>
@@ -330,7 +342,10 @@ export default function Hero() {
           {/* First track */}
           <div className="flex items-center gap-16 sm:gap-20 md:gap-24 shrink-0 pr-16 sm:pr-20 md:pr-24">
             {marqueeTrackLogos.map((logo, idx) => (
-              <div key={`track-1-${idx}`} className="flex items-center shrink-0">
+              <div
+                key={`track-1-${idx}`}
+                className="flex items-center shrink-0"
+              >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
@@ -348,7 +363,10 @@ export default function Hero() {
             aria-hidden="true"
           >
             {marqueeTrackLogos.map((logo, idx) => (
-              <div key={`track-2-${idx}`} className="flex items-center shrink-0">
+              <div
+                key={`track-2-${idx}`}
+                className="flex items-center shrink-0"
+              >
                 <Image
                   src={logo.src}
                   alt=""
