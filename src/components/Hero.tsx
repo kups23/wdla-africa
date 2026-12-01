@@ -16,13 +16,51 @@ import {
 } from "lucide-react";
 
 const scrollLogos = [
-  "/images/scroll01.png",
-  "/images/scrool02.png",
-  "/images/scroll03.png",
-  "/images/scroll04.png",
-  "/images/scroll05.png",
-  "/images/scroll06.png",
+  {
+    src: "/images/scroll01.png",
+    alt: "Sinus",
+    width: 294,
+    height: 97,
+    sizeClass: "h-9 sm:h-10 md:h-11",
+  },
+  {
+    src: "/images/scrool02.png",
+    alt: "Connect",
+    width: 346,
+    height: 55,
+    sizeClass: "h-6 sm:h-[26px] md:h-7",
+  },
+  {
+    src: "/images/scroll03.png",
+    alt: "Fuse",
+    width: 325,
+    height: 152,
+    sizeClass: "h-9 sm:h-10 md:h-11",
+  },
+  {
+    src: "/images/scroll04.png",
+    alt: "Search",
+    width: 370,
+    height: 66,
+    sizeClass: "h-7 sm:h-8 md:h-9",
+  },
+  {
+    src: "/images/scroll05.png",
+    alt: "Hide Design",
+    width: 224,
+    height: 110,
+    sizeClass: "h-9 sm:h-10 md:h-11",
+  },
+  {
+    src: "/images/scroll06.png",
+    alt: "Signal",
+    width: 306,
+    height: 89,
+    sizeClass: "h-8 sm:h-9 md:h-10",
+  },
 ];
+
+const marqueeTrackLogos = [...scrollLogos, ...scrollLogos];
 
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,7 +98,7 @@ export default function Hero() {
         {/* Center: Navigation Links in White */}
         <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
           <Link
-            href="#about"
+            href="/about"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             About
@@ -91,7 +129,7 @@ export default function Hero() {
           </div>
           <div className="relative group flex items-center gap-1 cursor-pointer">
             <Link
-              href="#partnerships"
+              href="/partnerships"
               className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 group-hover:text-[#F5A623] transition-colors flex items-center gap-1"
             >
               Partnerships
@@ -131,7 +169,7 @@ export default function Hero() {
       {mobileMenuOpen && (
         <div className="relative z-30 lg:hidden bg-[#0B1F33]/95 backdrop-blur-xl border-b border-white/10 px-6 py-6 space-y-4">
           <Link
-            href="#about"
+            href="/about"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -159,7 +197,7 @@ export default function Hero() {
             Solutions Showcase
           </Link>
           <Link
-            href="#partnerships"
+            href="/partnerships"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -287,33 +325,36 @@ export default function Hero() {
       </div>
 
       {/* 3. Gold Scrolling Logos Bar at Hero Bottom - Infinite Unending Marquee */}
-      <div className="relative z-10 w-full bg-[#F5A623] h-16 sm:h-20 flex items-center overflow-hidden shadow-inner">
+      <div className="relative z-10 w-full bg-[#F5A623] h-[68px] sm:h-[76px] md:h-[80px] flex items-center overflow-hidden shadow-inner">
         <div className="flex w-max animate-marquee">
           {/* First track */}
           <div className="flex items-center gap-16 sm:gap-20 md:gap-24 shrink-0 pr-16 sm:pr-20 md:pr-24">
-            {scrollLogos.map((logo, idx) => (
-              <div key={`track-1-${idx}`} className="h-9 sm:h-10 md:h-11 flex items-center shrink-0">
+            {marqueeTrackLogos.map((logo, idx) => (
+              <div key={`track-1-${idx}`} className="flex items-center shrink-0">
                 <Image
-                  src={logo}
-                  alt="Partner Brand"
-                  width={200}
-                  height={44}
-                  className="h-8 sm:h-9 md:h-10 w-auto max-w-[200px] object-contain filter brightness-0"
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  className={`${logo.sizeClass} w-auto object-contain`}
                 />
               </div>
             ))}
           </div>
 
           {/* Second track for continuous unending loop */}
-          <div className="flex items-center gap-16 sm:gap-20 md:gap-24 shrink-0 pr-16 sm:pr-20 md:pr-24" aria-hidden="true">
-            {scrollLogos.map((logo, idx) => (
-              <div key={`track-2-${idx}`} className="h-9 sm:h-10 md:h-11 flex items-center shrink-0">
+          <div
+            className="flex items-center gap-16 sm:gap-20 md:gap-24 shrink-0 pr-16 sm:pr-20 md:pr-24"
+            aria-hidden="true"
+          >
+            {marqueeTrackLogos.map((logo, idx) => (
+              <div key={`track-2-${idx}`} className="flex items-center shrink-0">
                 <Image
-                  src={logo}
-                  alt="Partner Brand"
-                  width={200}
-                  height={44}
-                  className="h-8 sm:h-9 md:h-10 w-auto max-w-[200px] object-contain filter brightness-0"
+                  src={logo.src}
+                  alt=""
+                  width={logo.width}
+                  height={logo.height}
+                  className={`${logo.sizeClass} w-auto object-contain`}
                 />
               </div>
             ))}

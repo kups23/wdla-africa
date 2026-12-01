@@ -1,0 +1,96 @@
+import Image from "next/image";
+
+interface ReasonCardProps {
+  icon: string;
+  bgColor: string;
+  title: string;
+  description: string;
+}
+
+const REASONS: ReasonCardProps[] = [
+  {
+    icon: "/images/partnerships/iconrow.png",
+    bgColor: "bg-[#E7F6ED]",
+    title: "Join a continental conversation",
+    description: "Contribute to a significant discussion on Africa’s workforce.",
+  },
+  {
+    icon: "/images/partnerships/iconrow1.png",
+    bgColor: "bg-[#EFF1F4]",
+    title: "Reach the right people",
+    description: "Engage employers, governments, universities and development partners.",
+  },
+  {
+    icon: "/images/partnerships/iconrow2.png",
+    bgColor: "bg-[#FDF2F8]",
+    title: "Share practical knowledge",
+    description: "Bring your experience to people who can use it.",
+  },
+  {
+    icon: "/images/partnerships/iconrow3.png",
+    bgColor: "bg-[#FEF7EC]",
+    title: "Demonstrate solutions",
+    description: "Show technologies and approaches that work.",
+  },
+  {
+    icon: "/images/partnerships/iconrow2.png",
+    bgColor: "bg-[#FDF2F8]",
+    title: "Build relationships",
+    description: "Develop institutional relationships that last beyond the summit.",
+  },
+  {
+    icon: "/images/partnerships/iconrow4.png",
+    bgColor: "bg-[#EEF4FF]",
+    title: "Explore collaboration",
+    description: "Identify future partnerships and shared work.",
+  },
+];
+
+export default function PartnershipReasons() {
+  return (
+    <section className="bg-white py-20 sm:py-28 border-t border-neutral-100">
+      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
+        {/* Section Header */}
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
+            Why partner?
+          </p>
+          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 leading-[1.08] tracking-tight">
+            Six <span className="text-[#F5A623]">reasons</span> to be part of it
+          </h2>
+        </div>
+
+        {/* 6 Themed Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {REASONS.map((card, idx) => (
+            <div
+              key={idx}
+              className={`${card.bgColor} rounded-[26px] p-8 sm:p-9 min-h-[250px] flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300`}
+            >
+              {/* Card Icon */}
+              <div className="w-12 h-12 relative mb-6">
+                <Image
+                  src={card.icon}
+                  alt={card.title}
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              {/* Title & Description */}
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 leading-snug tracking-tight mb-2.5">
+                  {card.title}
+                </h3>
+                <p className="text-[15px] sm:text-base text-neutral-600 leading-relaxed font-normal">
+                  {card.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -48,32 +48,32 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
-                <Link href="#home" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="#programme" className="hover:text-white transition-colors">
+                <Link href="/#programme" className="hover:text-white transition-colors">
                   Programme
                 </Link>
               </li>
               <li>
-                <Link href="#speakers" className="hover:text-white transition-colors">
+                <Link href="/#speakers" className="hover:text-white transition-colors">
                   Speakers
                 </Link>
               </li>
               <li>
-                <Link href="#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   Solutions Showcase
                 </Link>
               </li>
               <li>
-                <Link href="#partnerships" className="hover:text-white transition-colors">
+                <Link href="/partnerships" className="hover:text-white transition-colors">
                   Partnerships
                 </Link>
               </li>
@@ -131,7 +131,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#partnerships" className="hover:text-white transition-colors">
+                <Link href="/partnerships" className="hover:text-white transition-colors">
                   Partner With Us
                 </Link>
               </li>

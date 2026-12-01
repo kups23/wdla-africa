@@ -2,7 +2,9 @@
 
 @theme {
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-syne), system-ui, -apple-system, sans-serif;
   --font-manrope: var(--font-manrope);
+  --font-syne: var(--font-syne);
   --color-brand-gold: #F5A623;
   --color-brand-gold-hover: #E09419;
   --color-brand-navy: #0B1F33;
@@ -13,6 +15,18 @@
 
 :root {
   --font-family-base: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-family-heading: var(--font-syne), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-syne), system-ui, -apple-system, sans-serif;
+  }
 }
 
 body {
@@ -42,5 +56,5 @@ html {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 20s linear infinite;
+  animation: marquee 32s linear infinite;
 }
