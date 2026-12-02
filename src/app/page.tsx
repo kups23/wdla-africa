@@ -39,7 +39,7 @@ export default function HomePage() {
         {/* 8. Discover the Solutions Shaping Africa's Education-to-Employment */}
         <SolutionsSection />
 
-        {/* 9. Glee Hotels Nairobi, Kenya (with 2x2 grid of hotel images) */}
+        {/* 9. The Venue: Glee Hotels Nairobi, Kenya (gleehot.png background & frosted info cards) */}
         <VenueSection />
 
         {/* 10. Ideas For What Comes Next */}
