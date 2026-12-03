@@ -31,12 +31,12 @@ export default function PartnershipHero() {
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center">
           <Image
-            src="/images/logoupdate.png"
+            src="/images/dla.svg"
             alt="Workforce DealLab Africa"
-            width={240}
-            height={36}
+            width={266}
+            height={29}
             priority
-            className="h-8 sm:h-9 w-auto object-contain"
+            className="h-7 sm:h-8 w-auto object-contain"
           />
         </Link>
 

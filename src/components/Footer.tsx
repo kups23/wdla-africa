@@ -14,11 +14,11 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Link href="/" className="inline-block">
               <Image
-                src="/images/logoupdate.png"
+                src="/images/dla.svg"
                 alt="Workforce DealLab Africa"
-                width={240}
-                height={36}
-                className="h-8 w-auto object-contain"
+                width={266}
+                height={29}
+                className="h-7 sm:h-8 w-auto object-contain"
               />
             </Link>
             <p className="text-[13px] text-neutral-400 mt-7 mb-7 leading-relaxed max-w-sm font-normal">
