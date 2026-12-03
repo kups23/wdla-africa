@@ -14,6 +14,17 @@ interface CategoryData {
 
 const CATEGORIES: CategoryData[] = [
   {
+    id: "hospitality",
+    name: "Hospitality and Venue Partners",
+    summary:
+      "Hotels, venue operators, logistics providers and hospitality management partners.",
+    points: [
+      "Deliver premier summit experiences and facilities",
+      "Host VIP and executive networking sessions",
+      "Provide seamless delegate operations",
+    ],
+  },
+  {
     id: "research",
     name: "Research and Knowledge Partners",
     summary:
@@ -80,17 +91,6 @@ const CATEGORIES: CategoryData[] = [
     ],
   },
   {
-    id: "hospitality",
-    name: "Hospitality and Venue Partners",
-    summary:
-      "Hotels, venue operators, logistics providers and hospitality management partners.",
-    points: [
-      "Deliver premier summit experiences and facilities",
-      "Host VIP and executive networking sessions",
-      "Provide seamless delegate operations",
-    ],
-  },
-  {
     id: "solutions",
     name: "Solutions Showcase and Exhibition Partners",
     summary:
@@ -115,17 +115,17 @@ const CATEGORIES: CategoryData[] = [
 ];
 
 export default function PartnershipCategories() {
-  // Row 1, Card 2 (Education and Skills Partners) is selected by default as in the mockup
+  // Education and Skills Partners selected by default matching mockup
   const [selectedId, setSelectedId] = useState<string>("education");
 
   const activeCategory =
-    CATEGORIES.find((cat) => cat.id === selectedId) || CATEGORIES[1];
+    CATEGORIES.find((cat) => cat.id === selectedId) || CATEGORIES[2];
 
   return (
     <section id="categories" className="bg-[#0B1F33] py-24 sm:py-32 scroll-mt-20">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
+        <div className="max-w-3xl mb-12 sm:mb-14">
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
             Why partner?
           </p>
@@ -137,86 +137,89 @@ export default function PartnershipCategories() {
           </p>
         </div>
 
-        {/* 9 Category Cards Grid (3 Rows of 3 Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-          {CATEGORIES.map((cat) => {
-            const isSelected = selectedId === cat.id;
+        {/* Two-Column Layout: Left Vertically Stacked Category Cards + Right Full Detail Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: 9 Category Cards Stacked Vertically */}
+          <div className="lg:col-span-4 flex flex-col gap-3">
+            {CATEGORIES.map((cat) => {
+              const isSelected = selectedId === cat.id;
 
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedId(cat.id)}
-                className={`text-left w-full rounded-[22px] px-6 py-5 sm:px-7 sm:py-6 min-h-[114px] flex items-center gap-5 sm:gap-6 transition-all duration-200 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#3A3A30] border-2 border-[#F5A623] shadow-lg shadow-black/25"
-                    : "bg-[#3C4C5C] border-2 border-transparent hover:bg-[#465768] hover:border-white/10"
-                }`}
-              >
-                {/* Icon Badge:
-                    - When NOT selected: particon.png (blue-grey badge)
-                    - When SELECTED: particon_active.png (gold outline badge with matching proportions) */}
-                <span className="w-[56px] h-[56px] sm:w-[62px] sm:h-[62px] relative shrink-0 block pointer-events-none">
-                  <Image
-                    src={
-                      isSelected
-                        ? "/images/partnerships/particon_active.png"
-                        : "/images/partnerships/particon.png"
-                    }
-                    alt={cat.name}
-                    width={64}
-                    height={64}
-                    className="w-full h-full object-contain"
-                  />
-                </span>
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedId(cat.id)}
+                  className={`text-left w-full rounded-[18px] px-5 py-3.5 min-h-[64px] flex items-center gap-4 transition-all duration-200 cursor-pointer ${
+                    isSelected
+                      ? "bg-[#3A3A30] border border-[#F5A623] shadow-lg shadow-black/25"
+                      : "bg-[#3C4C5C]/90 border border-transparent hover:bg-[#465768] hover:border-white/15"
+                  }`}
+                >
+                  {/* Compact Icon Badge */}
+                  <span className="w-9 h-9 relative shrink-0 block pointer-events-none">
+                    <Image
+                      src={
+                        isSelected
+                          ? "/images/partnerships/particon_active.png"
+                          : "/images/partnerships/particon.png"
+                      }
+                      alt={cat.name}
+                      width={40}
+                      height={40}
+                      className="w-full h-full object-contain"
+                    />
+                  </span>
 
-                {/* Category Title: Always positioned beside the icon */}
-                <span className="text-[16px] sm:text-[18px] font-bold text-white leading-snug tracking-tight pointer-events-none">
-                  {cat.name}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  {/* Category Title */}
+                  <span className="text-sm sm:text-[15px] font-semibold text-white leading-snug tracking-tight pointer-events-none">
+                    {cat.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Dynamic Detail Card Display Below Grid */}
-        <div className="bg-[#233547] border border-white/10 rounded-[28px] p-8 sm:p-12 shadow-2xl transition-all duration-300">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Left Column: Title, Summary, CTA */}
-            <div className="lg:col-span-7">
-              <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-snug mb-4">
-                {activeCategory.name}
-              </h3>
-              <p className="text-neutral-300 text-base sm:text-lg leading-relaxed font-normal mb-8 max-w-xl">
-                {activeCategory.summary}
-              </p>
-              <Link
-                href={`/partnerships/enquiry?category=${activeCategory.id}`}
-                className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md"
-              >
-                Enquire as this Partner
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* Right Column: 3 Numbered Contribution Bullets */}
-            <div className="lg:col-span-5 space-y-5">
-              {activeCategory.points.map((point, index) => {
-                const numeral = `0${index + 1}`;
-                return (
-                  <div
-                    key={index}
-                    className="flex items-start gap-5 border-b border-white/10 pb-5 last:border-b-0 last:pb-0"
+          {/* Right Column: Full Interactive Detail Card */}
+          <div className="lg:col-span-8">
+            <div className="bg-[#1B2F44] border border-white/10 rounded-[24px] p-8 sm:p-10 lg:p-12 shadow-2xl transition-all duration-300">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+                {/* Left Content inside Card: Title, Summary, CTA */}
+                <div className="md:col-span-7">
+                  <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-snug mb-4">
+                    {activeCategory.name}
+                  </h3>
+                  <p className="text-neutral-300 text-base sm:text-[17px] leading-relaxed font-normal mb-8 max-w-lg">
+                    {activeCategory.summary}
+                  </p>
+                  <Link
+                    href={`/partnerships/enquiry?category=${activeCategory.id}`}
+                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md"
                   >
-                    <span className="text-xs font-mono font-bold text-[#F5A623] tracking-widest pt-1 shrink-0">
-                      {numeral}
-                    </span>
-                    <p className="text-neutral-200 text-[15px] sm:text-base font-medium leading-relaxed">
-                      {point}
-                    </p>
-                  </div>
-                );
-              })}
+                    Enquire as this Partner
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {/* Right Content inside Card: 3 Numbered Contribution Bullets */}
+                <div className="md:col-span-5 space-y-5 border-t md:border-t border-white/10 pt-5">
+                  {activeCategory.points.map((point, index) => {
+                    const numeral = `0${index + 1}`;
+                    return (
+                      <div
+                        key={index}
+                        className="flex items-start gap-4 border-b border-white/10 pb-5 last:border-b-0 last:pb-0"
+                      >
+                        <span className="text-xs font-mono font-bold text-[#F5A623] tracking-widest pt-1 shrink-0">
+                          {numeral}
+                        </span>
+                        <p className="text-neutral-200 text-sm sm:text-[15px] font-medium leading-relaxed">
+                          {point}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
