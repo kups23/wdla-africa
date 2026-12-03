@@ -83,7 +83,7 @@ export default function SignatureComponents() {
                 </p>
               </div>
               <Link
-                href="#solutions"
+                href="/solutions"
                 className="text-xs uppercase tracking-[0.1em] font-bold text-neutral-900 inline-flex items-center gap-2 hover:text-[#F5A623] transition-colors"
               >
                 EXPLORE THE SHOWCASE

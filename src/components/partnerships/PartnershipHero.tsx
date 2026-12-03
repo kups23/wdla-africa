@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
+import SolutionsDropdown from "@/components/SolutionsDropdown";
+import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
 
 export default function PartnershipHero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -61,15 +63,7 @@ export default function PartnershipHero() {
           >
             Speakers
           </Link>
-          <div className="relative group flex items-center gap-1 cursor-pointer">
-            <Link
-              href="/#solutions"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 group-hover:text-[#F5A623] transition-colors flex items-center gap-1"
-            >
-              Solutions Showcase
-              <ChevronDown className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
-            </Link>
-          </div>
+          <SolutionsDropdown />
           <div className="relative group flex items-center gap-1 cursor-pointer">
             <Link
               href="/partnerships"
@@ -132,13 +126,27 @@ export default function PartnershipHero() {
           >
             Speakers
           </Link>
-          <Link
-            href="/#solutions"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold uppercase tracking-wider text-white"
-          >
-            Solutions Showcase
-          </Link>
+          <div className="space-y-2">
+            <Link
+              href="/solutions"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold uppercase tracking-wider text-white hover:text-[#F5A623]"
+            >
+              Solutions Showcase
+            </Link>
+            <div className="pl-4 space-y-2 border-l border-white/15">
+              {SOLUTIONS_MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-xs tracking-wide text-white/80 hover:text-[#F5A623]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link
             href="/partnerships"
             onClick={() => setMobileMenuOpen(false)}

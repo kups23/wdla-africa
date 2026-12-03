@@ -68,7 +68,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/solutions" className="hover:text-white transition-colors">
                   Solutions Showcase
                 </Link>
               </li>
@@ -126,7 +126,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#solutions" className="hover:text-white transition-colors">
+                <Link href="/solutions" className="hover:text-white transition-colors">
                   Apply to Exhibit
                 </Link>
               </li>
