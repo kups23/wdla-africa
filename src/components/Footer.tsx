@@ -58,12 +58,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#programme" className="hover:text-white transition-colors">
+                <Link href="/programme" className="hover:text-white transition-colors">
                   Programme
                 </Link>
               </li>
               <li>
-                <Link href="/#speakers" className="hover:text-white transition-colors">
+                <Link href="/speakers" className="hover:text-white transition-colors">
                   Speakers
                 </Link>
               </li>
@@ -126,7 +126,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/solutions" className="hover:text-white transition-colors">
+                <Link href="/solutions/apply-to-exhibit" className="hover:text-white transition-colors">
                   Apply to Exhibit
                 </Link>
               </li>
@@ -136,7 +136,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>

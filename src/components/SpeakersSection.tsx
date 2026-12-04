@@ -4,12 +4,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function SpeakersSection() {
   return (
-    <section id="speakers" className="bg-white py-28">
+    <section id="speakers" className="bg-white pt-28 pb-14">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Top Button */}
         <div className="flex justify-end mb-6">
           <Link
-            href="#become-speaker"
+            href="/speakers#express-interest-speaker"
             className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-all shadow-sm"
           >
             Become a Speaker
@@ -45,7 +45,7 @@ export default function SpeakersSection() {
               </p>
 
               <Link
-                href="#all-speakers"
+                href="/speakers"
                 className="relative z-10 text-base font-bold text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors"
               >
                 View All Speakers
@@ -80,12 +80,14 @@ export default function SpeakersSection() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Dark Callout Banner */}
-        <div className="w-full bg-[#0B1F33] text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 rounded-none">
+      {/* Full-Width Dark Callout Banner */}
+      <div className="w-full bg-[#0B1F33] text-white">
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
             <h4 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 tracking-tight">
-              Speak at Workforce DealLab Africa
+              Speak at Workforce Deal Lab Africa
             </h4>
             <p className="text-neutral-300 text-[15px] max-w-3xl leading-relaxed font-normal">
               Practitioners, researchers and institutional leaders with practical experience of
@@ -93,8 +95,8 @@ export default function SpeakersSection() {
             </p>
           </div>
           <Link
-            href="#express-interest-speaker"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-8 py-4 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-lg"
+            href="/speakers#express-interest-speaker"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
           >
             Express Interest to Speak
             <ArrowRight className="w-3.5 h-3.5" />

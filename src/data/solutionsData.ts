@@ -1,7 +1,7 @@
 export interface SolutionsMenuItem {
   label: string;
   href: string;
-  slug: SolutionsCategorySlug;
+  slug: string;
 }
 
 export type SolutionsCategorySlug =
@@ -83,6 +83,11 @@ export const SOLUTIONS_MENU_ITEMS: SolutionsMenuItem[] = [
     label: "University-Industry Collab",
     href: "/solutions/university-industry-collab",
     slug: "university-industry-collab",
+  },
+  {
+    label: "Apply to Exhibit",
+    href: "/solutions/apply-to-exhibit",
+    slug: "apply-to-exhibit",
   },
 ];
 
@@ -183,7 +188,7 @@ export const SOLUTIONS_CATEGORIES: Record<
       "Technologies and tools applied to learning, skills and workforce challenges across Africa.",
     heroTitleLines: ["AI and Technology"],
     breadcrumbLabel: "AI and Technology",
-    heroImage: "/images/solutions/ai.png",
+    heroImage: "/images/solutions/aiandtech.png",
     introHeadingGold: "Technologies",
     introHeadingLines: [
       {
@@ -239,7 +244,7 @@ export const SOLUTIONS_CATEGORIES: Record<
       "Programmes, platforms and approaches that build job-relevant skills across Africa.",
     heroTitleLines: ["Education and Skills"],
     breadcrumbLabel: "Education and Skills",
-    heroImage: "/images/solutions/ed.png",
+    heroImage: "/images/solutions/educationandskills.png",
     introHeadingGold: "Programmes",
     introHeadingLines: [
       {
@@ -343,7 +348,7 @@ export const SOLUTIONS_CATEGORIES: Record<
       "Solutions that connect people and employers to talent across Africa.",
     heroTitleLines: ["Jobs and Talent"],
     breadcrumbLabel: "Jobs and Talent",
-    heroImage: "/images/solutions/jb.png",
+    heroImage: "/images/solutions/jobandtalent.png",
     introHeadingGold: "talent.",
     introHeadingLines: [
       {
@@ -397,7 +402,7 @@ export const SOLUTIONS_CATEGORIES: Record<
       "Models that help universities and employers design, teach and hire together.",
     heroTitleLines: ["University-industry", "collaboration"],
     breadcrumbLabel: "University–industry collaboration",
-    heroImage: "/images/solutions/un.png",
+    heroImage: "/images/solutions/university-industry.png",
     introHeadingGold: "together.",
     introHeadingLines: [
       {

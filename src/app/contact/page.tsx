@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import ContactContent from "@/components/contact/ContactContent";
+import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Contact | Workforce DealLab Africa",
+  description:
+    "Have a question about attending, exhibiting, partnering or speaking? Contact the Workforce DealLab Africa team.",
+};
+
+export default function ContactPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-white">
+      <main className="flex-1">
+        <PageHero
+          backgroundImage="/images/program/cot.png"
+          titleLines={["Contact"]}
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        />
+
+        <ContactContent />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

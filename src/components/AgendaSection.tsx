@@ -258,7 +258,19 @@ function AgendaSessionCard({ session }: { session: AgendaSession }) {
   );
 }
 
-export default function AgendaSection() {
+interface AgendaSectionProps {
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+export default function AgendaSection({
+  primaryLabel = "Explore the Programme",
+  primaryHref = "/programme",
+  secondaryLabel = "Download the Programme",
+  secondaryHref = "/programme",
+}: AgendaSectionProps = {}) {
   const [activeDay, setActiveDay] = useState<number>(1);
   const currentDay =
     AGENDA_DAYS.find((item) => item.day === activeDay) ?? AGENDA_DAYS[0];
@@ -362,17 +374,17 @@ export default function AgendaSection() {
           {/* Bottom Two Action Buttons */}
           <div className="pt-8 flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5">
             <Link
-              href="#full-programme"
+              href={primaryHref}
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-md"
             >
-              <span>Explore the Programme</span>
+              <span>{primaryLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
-              href="#download-programme"
+              href={secondaryHref}
               className="bg-[#0B1F33]/50 hover:bg-white/10 border border-white/75 text-white font-semibold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-xl inline-flex items-center transition-all"
             >
-              Download the Programme
+              {secondaryLabel}
             </Link>
           </div>
         </div>

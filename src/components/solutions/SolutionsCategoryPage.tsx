@@ -54,7 +54,7 @@ function PresentSolutionCta() {
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Link
-          href="/register-interest"
+          href="/solutions/apply-to-exhibit"
           className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all shadow-md"
         >
           Apply to Exhibit
@@ -135,7 +135,7 @@ export default function SolutionsCategoryPage({
               </p>
 
               <Link
-                href="/register-interest"
+                href="/solutions/apply-to-exhibit"
                 className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center transition-all shadow-md"
               >
                 Apply to Exhibit

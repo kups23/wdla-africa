@@ -34,39 +34,39 @@ export default function PartnershipSection() {
           will be recognised here as collaborations are confirmed.
         </p>
 
-        {/* 2 Rows of 5 Partner Logos at full mockup scale */}
-        <div className="space-y-12 sm:space-y-14 mb-20 max-w-[1320px] mx-auto">
+        {/* 2 Rows of 5 Partner Logos filling full responsive row width with minimal side padding */}
+        <div className="space-y-10 sm:space-y-14 mb-20 w-full px-0 sm:px-2">
           {/* Row 1: 01 to 05 */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12 items-center justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 lg:gap-10 items-center justify-items-center">
             {partnerLogosRow1.map((logo, idx) => (
               <div
                 key={`row1-${idx}`}
-                className="flex items-center justify-center px-2 py-2 min-h-[72px]"
+                className="w-full flex items-center justify-center py-2"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
                   width={logo.width}
                   height={logo.height}
-                  className="w-auto h-auto max-w-[180px] sm:max-w-[210px] lg:max-w-[235px] max-h-[76px] object-contain hover:scale-105 transition-transform"
+                  className="w-full max-w-[185px] sm:max-w-[215px] lg:max-w-[240px] h-auto max-h-[78px] object-contain hover:scale-105 transition-transform"
                 />
               </div>
             ))}
           </div>
 
           {/* Row 2: 06 to 10 */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12 items-center justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 lg:gap-10 items-center justify-items-center">
             {partnerLogosRow2.map((logo, idx) => (
               <div
                 key={`row2-${idx}`}
-                className="flex items-center justify-center px-2 py-2 min-h-[72px]"
+                className="w-full flex items-center justify-center py-2"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
                   width={logo.width}
                   height={logo.height}
-                  className="w-auto h-auto max-w-[180px] sm:max-w-[210px] lg:max-w-[235px] max-h-[76px] object-contain hover:scale-105 transition-transform"
+                  className="w-full max-w-[185px] sm:max-w-[215px] lg:max-w-[240px] h-auto max-h-[78px] object-contain hover:scale-105 transition-transform"
                 />
               </div>
             ))}

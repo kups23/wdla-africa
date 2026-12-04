@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
+import ProgrammeDropdown, {
+  PROGRAMME_MENU_ITEMS,
+} from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
 
@@ -48,17 +51,9 @@ export default function AboutHero() {
           >
             About
           </Link>
-          <div className="relative group flex items-center gap-1 cursor-pointer">
-            <Link
-              href="/#programme"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 group-hover:text-[#F5A623] transition-colors flex items-center gap-1"
-            >
-              Programme
-              <ChevronDown className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
-            </Link>
-          </div>
+          <ProgrammeDropdown />
           <Link
-            href="/#speakers"
+            href="/speakers"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Speakers
@@ -112,15 +107,29 @@ export default function AboutHero() {
           >
             About
           </Link>
+          <div className="space-y-2">
+            <Link
+              href="/programme"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold uppercase tracking-wider text-white hover:text-[#F5A623]"
+            >
+              Programme
+            </Link>
+            <div className="pl-4 space-y-2 border-l border-white/15">
+              {PROGRAMME_MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-xs tracking-wide text-white/80 hover:text-[#F5A623]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link
-            href="/#programme"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold uppercase tracking-wider text-white"
-          >
-            Programme
-          </Link>
-          <Link
-            href="/#speakers"
+            href="/speakers"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >

@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
+import ProgrammeDropdown, {
+  PROGRAMME_MENU_ITEMS,
+} from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
 
@@ -60,17 +63,9 @@ export default function SolutionsHero({
           >
             About
           </Link>
-          <div className="relative group flex items-center gap-1 cursor-pointer">
-            <Link
-              href="/#programme"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 group-hover:text-[#F5A623] transition-colors flex items-center gap-1"
-            >
-              Programme
-              <ChevronDown className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
-            </Link>
-          </div>
+          <ProgrammeDropdown />
           <Link
-            href="/#speakers"
+            href="/speakers"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Speakers
@@ -113,7 +108,11 @@ export default function SolutionsHero({
           className="lg:hidden p-2 text-white hover:text-[#F5A623] transition-colors"
           aria-label="Toggle Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <Menu className="w-6 h-6" />
+          )}
         </button>
       </header>
 
@@ -127,15 +126,29 @@ export default function SolutionsHero({
           >
             About
           </Link>
+          <div className="space-y-2">
+            <Link
+              href="/programme"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold uppercase tracking-wider text-white hover:text-[#F5A623]"
+            >
+              Programme
+            </Link>
+            <div className="pl-4 space-y-2 border-l border-white/15">
+              {PROGRAMME_MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-xs tracking-wide text-white/80 hover:text-[#F5A623]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link
-            href="/#programme"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold uppercase tracking-wider text-white"
-          >
-            Programme
-          </Link>
-          <Link
-            href="/#speakers"
+            href="/speakers"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -205,7 +218,10 @@ export default function SolutionsHero({
 
         {/* Breadcrumb */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 text-base sm:text-lg font-bold">
-          <Link href="/" className="text-white hover:text-[#F5A623] transition-colors">
+          <Link
+            href="/"
+            className="text-white hover:text-[#F5A623] transition-colors"
+          >
             Home
           </Link>
           <span className="text-[#F5A623] font-bold">&gt;</span>

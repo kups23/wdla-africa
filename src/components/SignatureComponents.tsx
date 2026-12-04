@@ -47,7 +47,7 @@ export default function SignatureComponents() {
                 </p>
               </div>
               <Link
-                href="#programme"
+                href="/programme"
                 className="text-xs uppercase tracking-[0.1em] font-bold text-neutral-900 inline-flex items-center gap-2 hover:text-[#F5A623] transition-colors"
               >
                 EXPLORE THE PROGRAMME
@@ -120,7 +120,7 @@ export default function SignatureComponents() {
                 </p>
               </div>
               <Link
-                href="#partner-labs"
+                href="/programme/partner-labs"
                 className="text-xs uppercase tracking-[0.1em] font-bold text-neutral-900 inline-flex items-center gap-2 hover:text-[#F5A623] transition-colors"
               >
                 LEARN ABOUT PARTNER LABS

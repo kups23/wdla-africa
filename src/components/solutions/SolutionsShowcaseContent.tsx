@@ -123,7 +123,7 @@ const TAKE_PART_ROLES = [
       "Present your solution, programme or technology to the summit audience.",
     badge: "Best for organizations with a solution to demonstrate",
     ctaLabel: "Apply to Exhibit",
-    ctaHref: "/register-interest",
+    ctaHref: "/solutions/apply-to-exhibit",
     primary: true,
   },
   {
@@ -228,7 +228,7 @@ export default function SolutionsShowcaseContent() {
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/register-interest"
+                href="/solutions/apply-to-exhibit"
                 className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center transition-all shadow-md"
               >
                 Apply to Exhibit
@@ -582,7 +582,7 @@ export default function SolutionsShowcaseContent() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/register-interest"
+              href="/solutions/apply-to-exhibit"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all shadow-md"
             >
               Apply to Exhibit

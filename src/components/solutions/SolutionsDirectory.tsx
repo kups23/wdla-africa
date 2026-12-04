@@ -103,7 +103,7 @@ export default function SolutionsDirectory({
               organisations listed.
             </p>
             <Link
-              href="/register-interest"
+              href="/solutions/apply-to-exhibit"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center justify-center transition-all shadow-sm"
             >
               Apply to Exhibit

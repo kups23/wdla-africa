@@ -14,6 +14,9 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import ProgrammeDropdown, {
+  PROGRAMME_MENU_ITEMS,
+} from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
 
@@ -105,17 +108,9 @@ export default function Hero() {
           >
             About
           </Link>
-          <div className="relative group flex items-center gap-1 cursor-pointer">
-            <Link
-              href="#programme"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 group-hover:text-[#F5A623] transition-colors flex items-center gap-1"
-            >
-              Programme
-              <ChevronDown className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
-            </Link>
-          </div>
+          <ProgrammeDropdown />
           <Link
-            href="#speakers"
+            href="/speakers"
             className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Speakers
@@ -173,15 +168,29 @@ export default function Hero() {
           >
             About
           </Link>
+          <div className="space-y-2">
+            <Link
+              href="/programme"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold uppercase tracking-wider text-white hover:text-[#F5A623]"
+            >
+              Programme
+            </Link>
+            <div className="pl-4 space-y-2 border-l border-white/15">
+              {PROGRAMME_MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-xs tracking-wide text-white/80 hover:text-[#F5A623]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link
-            href="#programme"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold uppercase tracking-wider text-white"
-          >
-            Programme
-          </Link>
-          <Link
-            href="#speakers"
+            href="/speakers"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-sm font-semibold uppercase tracking-wider text-white"
           >
@@ -237,7 +246,7 @@ export default function Hero() {
       {/* 2. Hero Center Content */}
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-12 pb-16 text-center">
         {/* Eyebrow */}
-        <p className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#5AA7EE] uppercase mb-6">
+        <p className="text-[11px] sm:text-xs font-medium tracking-[0.22em] text-white/95 uppercase mb-5">
           WORKFORCE DEAL LAB AFRICA
         </p>
 
@@ -248,10 +257,10 @@ export default function Hero() {
         </h1>
 
         {/* Subtitles */}
-        <p className="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight">
+        <p className="text-lg sm:text-xl md:text-[22px] font-normal text-white mb-2 tracking-normal">
           Bridging the Education-to-Employment Gap
         </p>
-        <p className="text-sm sm:text-base md:text-lg text-neutral-200 mb-10 max-w-3xl mx-auto font-normal">
+        <p className="text-sm sm:text-base md:text-[17px] text-white/85 mb-10 max-w-3xl mx-auto font-light">
           Turning Workforce Challenges Into Solutions, Partnerships And Impact.
         </p>
 
@@ -265,14 +274,14 @@ export default function Hero() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="#partnerships"
+            href="/partnerships"
             className="bg-transparent border border-white text-white hover:bg-white/10 font-bold text-xs uppercase tracking-[0.1em] px-7 py-3.5 rounded-md inline-flex items-center gap-2 transition-all"
           >
             Partner With Us
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="#solutions"
+            href="/solutions/apply-to-exhibit"
             className="bg-transparent border border-white text-white hover:bg-white/10 font-bold text-xs uppercase tracking-[0.1em] px-7 py-3.5 rounded-md inline-flex items-center gap-2 transition-all"
           >
             Apply to Exhibit
