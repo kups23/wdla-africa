@@ -5,11 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ArrowRight, Menu, X, Check } from "lucide-react";
-import ProgrammeDropdown, {
-  PROGRAMME_MENU_ITEMS,
-} from "@/components/ProgrammeDropdown";
+import ProgrammeDropdown from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
-import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
+import PartnershipsDropdown from "@/components/PartnershipsDropdown";
+import MobileNavDrawer from "@/components/MobileNavDrawer";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 
 const STAKEHOLDER_CATEGORIES = [
@@ -117,14 +116,14 @@ export default function RegisterInterestFlow() {
       <header className="relative z-30 w-full bg-white">
         <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-10 h-24 flex items-center justify-between">
           {/* Left: Crisp Dark Vector Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/images/dla-dark.svg"
               alt="Workforce DealLab Africa"
               width={266}
               height={29}
               priority
-              className="h-7 sm:h-8 w-auto object-contain"
+              className="h-6 sm:h-8 w-auto max-w-[205px] sm:max-w-none object-contain"
             />
           </Link>
 
@@ -144,13 +143,7 @@ export default function RegisterInterestFlow() {
               Speakers
             </Link>
             <SolutionsDropdown variant="light" />
-            <Link
-              href="/partnerships"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors inline-flex items-center gap-1"
-            >
-              Partnerships
-              <ChevronDown className="w-3.5 h-3.5 text-neutral-600" />
-            </Link>
+            <PartnershipsDropdown variant="light" />
             <Link
               href="/insights"
               className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
@@ -170,81 +163,13 @@ export default function RegisterInterestFlow() {
           </button>
         </div>
 
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-y border-neutral-200 px-6 py-6 space-y-4 shadow-lg">
-            <Link
-              href="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-            >
-              About
-            </Link>
-            <div className="space-y-2">
-              <Link
-                href="/programme"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-              >
-                Programme
-              </Link>
-              <div className="pl-4 space-y-2 border-l border-neutral-200">
-                {PROGRAMME_MENU_ITEMS.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block text-xs text-neutral-600 hover:text-[#F5A623]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Link
-              href="/speakers"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-            >
-              Speakers
-            </Link>
-            <div className="space-y-2">
-              <Link
-                href="/solutions"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-              >
-                Solutions Showcase
-              </Link>
-              <div className="pl-4 space-y-2 border-l border-neutral-200">
-                {SOLUTIONS_MENU_ITEMS.map((item) => (
-                  <Link
-                    key={item.slug}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block text-xs text-neutral-600 hover:text-[#F5A623]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Link
-              href="/partnerships"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-            >
-              Partnerships
-            </Link>
-            <Link
-              href="/insights"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold uppercase tracking-wider text-neutral-900"
-            >
-              Insights
-            </Link>
-          </div>
-        )}
+        {/* Full-Screen Scrollable Mobile Drawer */}
+        <MobileNavDrawer
+          open={mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+          variant="light"
+          hideRegisterButton
+        />
       </header>
 
       {/* 2. Main Centered Pre-Registration Event Card (NO Footer) */}
@@ -349,7 +274,7 @@ export default function RegisterInterestFlow() {
       {/* 3. RSVP Popup Modal matching Register interest form.png */}
       {rsvpModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-start lg:items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="WDLA Pre-Registration Form"

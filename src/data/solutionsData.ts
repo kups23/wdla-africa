@@ -26,7 +26,16 @@ export interface DirectorySolution {
   description: string;
   categoryKey: DirectoryCategoryKey;
   categoryBadge: string;
+  areaPillLabel: string;
+  stagePillLabel: string;
   accentColor: string;
+  lightBgColor: string;
+  avatarBgColor: string;
+  problem: string;
+  solution: string;
+  whoItServes: string;
+  evidence: string;
+  collaboration: string;
   href: string;
 }
 
@@ -113,7 +122,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "Short, job-ready courses co-designed with local employers.",
     categoryKey: "education-and-skills",
     categoryBadge: "EDUCATION",
+    areaPillLabel: "Education and Skills",
+    stagePillLabel: "Early Implementation",
     accentColor: "#F5A623",
+    lightBgColor: "#FEF3DE",
+    avatarBgColor: "#F9CE82",
+    problem:
+      "Graduates leave training without the practical skills local employers are hiring for.",
+    solution:
+      "Eight-week courses built with employer panels and assessed on real workplace tasks.",
+    whoItServes: "Young jobseekers and TVET graduates.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Looking for employers to co-design courses and training providers to adopt the model.",
     href: "/solutions/education-and-skills",
   },
   {
@@ -124,7 +145,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
     description: "A blended learning platform built for TVET colleges.",
     categoryKey: "education-and-skills",
     categoryBadge: "EDUCATION",
+    areaPillLabel: "Education and Skills",
+    stagePillLabel: "Established and Scaling",
     accentColor: "#F5A623",
+    lightBgColor: "#FEF3DE",
+    avatarBgColor: "#F9CE82",
+    problem:
+      "TVET colleges struggle to scale hands-on digital learning and track practical mastery across campuses.",
+    solution:
+      "A blended learning platform combining offline-ready modules, instructor toolkits and employer-aligned assessments.",
+    whoItServes: "TVET colleges, technical instructors and vocational students.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Seeking TVET networks, curriculum bodies and industry sponsors to expand regional deployment.",
     href: "/solutions/education-and-skills",
   },
   {
@@ -136,7 +169,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "Short, job-ready courses co-designed with local employers.",
     categoryKey: "university-industry-collab",
     categoryBadge: "UNIVERSITY-INDUSTRY",
+    areaPillLabel: "University–industry Collaboration",
+    stagePillLabel: "Prototype or Pilot",
     accentColor: "#14A800",
+    lightBgColor: "#E5F7E6",
+    avatarBgColor: "#B7E9BA",
+    problem:
+      "Universities and local employers rarely have a shared studio model to co-create applied learning projects.",
+    solution:
+      "Joint university–employer studio sprints where students solve real industry briefs with practitioner mentorship.",
+    whoItServes: "University faculties, final-year students and regional employers.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Looking for partner universities and host employers to pilot joint studio cohorts.",
     href: "/solutions/university-industry-collab",
   },
   {
@@ -148,7 +193,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "An AI coach that gives first-time jobseekers CV and interview feedback.",
     categoryKey: "ai-and-tech",
     categoryBadge: "AI AND TECHNOLOGY",
+    areaPillLabel: "AI and Technology",
+    stagePillLabel: "Early Implementation",
     accentColor: "#7E228B",
+    lightBgColor: "#F3E5F7",
+    avatarBgColor: "#D9B3E3",
+    problem:
+      "First-time jobseekers often lack access to personalised career coaching, CV guidance and interview preparation.",
+    solution:
+      "A responsible AI career coach providing structured CV reviews, mock interviews and tailored job-readiness feedback.",
+    whoItServes: "University graduates, first-time jobseekers and career centres.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Looking for university career centres and youth employment programmes to integrate the tool.",
     href: "/solutions/ai-and-tech",
   },
   {
@@ -160,7 +217,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "Paid placements linking universities and growing employers.",
     categoryKey: "university-industry-collab",
     categoryBadge: "UNIVERSITY-INDUSTRY",
+    areaPillLabel: "University–industry Collaboration",
+    stagePillLabel: "Prototype or Pilot",
     accentColor: "#14A800",
+    lightBgColor: "#E5F7E6",
+    avatarBgColor: "#B7E9BA",
+    problem:
+      "Students struggle to secure structured, paid workplace experience while growing businesses lack reliable placement pipelines.",
+    solution:
+      "A coordinated university–employer placement network managing matching, supervision and workplace assessments.",
+    whoItServes: "Universities, undergraduate students and growing SMEs.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Seeking employer associations and higher education institutions to expand placement slots.",
     href: "/solutions/university-industry-collab",
   },
   {
@@ -172,7 +241,19 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "Short, job-ready courses co-designed with local employers.",
     categoryKey: "enterprise-and-innovation",
     categoryBadge: "ENTERPRISE",
+    areaPillLabel: "Enterprise and Innovation",
+    stagePillLabel: "Early Implementation",
     accentColor: "#EB2FBD",
+    lightBgColor: "#FDE6F7",
+    avatarBgColor: "#F7B5E7",
+    problem:
+      "Early-stage young entrepreneurs lack practical venture-building training, mentorship and market linkages.",
+    solution:
+      "Practical enterprise bootcamps paired with peer mentorship, micro-enterprise toolkits and local market access.",
+    whoItServes: "Young founders, micro-entrepreneurs and innovation hubs.",
+    evidence: "Results appear here when the organisation provides them.",
+    collaboration:
+      "Looking for enterprise funders, incubators and ecosystem partners across Southern Africa.",
     href: "/solutions/enterprise-and-innovation",
   },
 ];

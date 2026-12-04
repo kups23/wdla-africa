@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import {
   DIRECTORY_FILTER_TABS,
   DIRECTORY_SOLUTIONS,
   type DirectoryCategoryKey,
+  type DirectorySolution,
 } from "@/data/solutionsData";
 
 interface SolutionsDirectoryProps {
@@ -21,6 +22,22 @@ export default function SolutionsDirectory({
   const [activeFilter, setActiveFilter] = useState<"all" | DirectoryCategoryKey>(
     fixedCategory ?? "all"
   );
+  const [selectedSolution, setSelectedSolution] =
+    useState<DirectorySolution | null>(null);
+
+  // Lock body scroll & support Escape key when modal is open
+  useEffect(() => {
+    if (!selectedSolution) return;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedSolution(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedSolution]);
 
   const effectiveFilter = fixedCategory ?? activeFilter;
 
@@ -164,15 +181,16 @@ export default function SolutionsDirectory({
                       </p>
                     </div>
 
-                    {/* View Solution Link */}
-                    <Link
-                      href={sol.href}
+                    {/* View Solution Trigger Button */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSolution(sol)}
                       style={{ color: sol.accentColor }}
-                      className="text-xs sm:text-[13px] font-semibold inline-flex items-center gap-2 hover:opacity-80 transition-opacity self-start"
+                      className="text-xs sm:text-[13px] font-semibold inline-flex items-center gap-2 hover:opacity-80 transition-opacity self-start cursor-pointer"
                     >
                       <span>View Solution</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </button>
                   </article>
                 ))}
               </div>
@@ -180,6 +198,158 @@ export default function SolutionsDirectory({
           </>
         )}
       </div>
+
+      {/* Solution Detail Modal Popup matching skill.png, dynamically colored per card */}
+      {selectedSolution && (
+        <div
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedSolution.name}
+          onClick={() => setSelectedSolution(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[760px] rounded-[20px] overflow-hidden bg-white shadow-2xl my-auto"
+          >
+            {/* Colored Header Banner */}
+            <div
+              style={{ backgroundColor: selectedSolution.accentColor }}
+              className="px-6 sm:px-9 py-6 sm:py-7 flex items-center gap-4 sm:gap-5"
+            >
+              {/* Light-tinted Avatar Box with Card Accent Initials */}
+              <div
+                style={{
+                  backgroundColor: selectedSolution.avatarBgColor,
+                  color: selectedSolution.accentColor,
+                }}
+                className="w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-xl border border-white/80 flex items-center justify-center text-lg sm:text-xl font-bold tracking-tight shrink-0"
+              >
+                {selectedSolution.initials}
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-xl sm:text-[28px] font-bold text-white leading-tight tracking-tight">
+                  {selectedSolution.name}
+                </h3>
+                <p className="text-xs sm:text-[15px] text-white/95 font-normal mt-1">
+                  {selectedSolution.locationStage}
+                </p>
+              </div>
+            </div>
+
+            {/* White Modal Content Body */}
+            <div className="px-6 sm:px-9 py-6 sm:py-8">
+              {/* 3 Pills Row */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7">
+                <span
+                  style={{
+                    backgroundColor: selectedSolution.lightBgColor,
+                    borderColor: selectedSolution.accentColor,
+                    color: selectedSolution.accentColor,
+                  }}
+                  className="rounded-full border px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium"
+                >
+                  {selectedSolution.areaPillLabel}
+                </span>
+                <span className="rounded-full border border-neutral-500 bg-white text-neutral-700 px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium">
+                  {selectedSolution.stagePillLabel}
+                </span>
+                <span className="rounded-full border border-neutral-500 bg-white text-neutral-700 px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium">
+                  Open to Collaboration
+                </span>
+              </div>
+
+              {/* Lead Summary */}
+              <p className="text-base sm:text-[18px] font-medium text-neutral-950 leading-snug mb-6">
+                {selectedSolution.description}
+              </p>
+
+              {/* 5 Structured Detail Blocks */}
+              <div className="space-y-5 mb-8">
+                <div>
+                  <p
+                    style={{ color: selectedSolution.accentColor }}
+                    className="text-[11px] font-bold uppercase tracking-[0.1em] mb-1"
+                  >
+                    THE PROBLEM
+                  </p>
+                  <p className="text-sm sm:text-[15px] font-medium text-neutral-900 leading-relaxed">
+                    {selectedSolution.problem}
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    style={{ color: selectedSolution.accentColor }}
+                    className="text-[11px] font-bold uppercase tracking-[0.1em] mb-1"
+                  >
+                    THE SOLUTION
+                  </p>
+                  <p className="text-sm sm:text-[15px] font-medium text-neutral-900 leading-relaxed">
+                    {selectedSolution.solution}
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    style={{ color: selectedSolution.accentColor }}
+                    className="text-[11px] font-bold uppercase tracking-[0.1em] mb-1"
+                  >
+                    WHO IT SERVES
+                  </p>
+                  <p className="text-sm sm:text-[15px] font-medium text-neutral-900 leading-relaxed">
+                    {selectedSolution.whoItServes}
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    style={{ color: selectedSolution.accentColor }}
+                    className="text-[11px] font-bold uppercase tracking-[0.1em] mb-1"
+                  >
+                    EVIDENCE
+                  </p>
+                  <p className="text-sm sm:text-[15px] font-medium text-neutral-900 leading-relaxed">
+                    {selectedSolution.evidence}
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    style={{ color: selectedSolution.accentColor }}
+                    className="text-[11px] font-bold uppercase tracking-[0.1em] mb-1"
+                  >
+                    COLLABORATION
+                  </p>
+                  <p className="text-sm sm:text-[15px] font-medium text-neutral-900 leading-relaxed">
+                    {selectedSolution.collaboration}
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
+                <Link
+                  href="/contact"
+                  onClick={() => setSelectedSolution(null)}
+                  style={{ backgroundColor: selectedSolution.accentColor }}
+                  className="hover:opacity-90 text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center justify-center transition-opacity shadow-sm min-w-[160px] sm:min-w-[175px]"
+                >
+                  Get in Touch
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSolution(null)}
+                  className="bg-white border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer min-w-[160px] sm:min-w-[175px]"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

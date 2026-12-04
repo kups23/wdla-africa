@@ -48,7 +48,10 @@ const REASONS: ReasonCardProps[] = [
 
 export default function PartnershipReasons() {
   return (
-    <section className="bg-white py-20 sm:py-28 border-t border-neutral-100">
+    <section
+      id="why-partner"
+      className="bg-white py-20 sm:py-28 border-t border-neutral-100 scroll-mt-20"
+    >
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
