@@ -70,7 +70,7 @@ export default function MobileNavDrawer({
         <Link href="/" onClick={onClose} className="flex items-center">
           <Image
             src={isLight ? "/images/dla-dark.svg" : "/images/dla.svg"}
-            alt="Workforce DealLab Africa"
+            alt="Workforce Deal Lab Africa"
             width={266}
             height={29}
             className="h-6 sm:h-7 w-auto max-w-[215px] object-contain"
@@ -292,19 +292,15 @@ export default function MobileNavDrawer({
           )}
         </div>
 
-        <Link
-          href="/insights"
+        <button
+          type="button"
           onClick={onClose}
-          className={`block py-3.5 text-sm uppercase tracking-[0.08em] border-b ${
+          className={`block w-full text-left py-3.5 text-sm font-semibold uppercase tracking-[0.08em] border-b ${
             isLight ? "border-neutral-100" : "border-white/10"
-          } ${
-            activeNav === "insights"
-              ? "font-bold text-[#F5A623]"
-              : "font-semibold"
           }`}
         >
-          Insights
-        </Link>
+          Venue and Travel
+        </button>
 
         <Link
           href="/contact"

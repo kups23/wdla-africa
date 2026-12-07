@@ -18,7 +18,7 @@ export default function HomePage() {
         {/* 1. Hero with floating header navigation & scrolling logos banner */}
         <Hero />
 
-        {/* 2. Why Workforce DealLab Africa */}
+        {/* 2. Why Workforce Deal Lab Africa */}
         <WhySection />
 
         {/* 3. Three Signature Components (Cards 01, 02, 03) */}

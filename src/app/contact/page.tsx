@@ -4,9 +4,9 @@ import ContactContent from "@/components/contact/ContactContent";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact | Workforce DealLab Africa",
+  title: "Contact | Workforce Deal Lab Africa",
   description:
-    "Have a question about attending, exhibiting, partnering or speaking? Contact the Workforce DealLab Africa team.",
+    "Have a question about attending, exhibiting, partnering or speaking? Contact the Workforce Deal Lab Africa team.",
 };
 
 export default function ContactPage() {

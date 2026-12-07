@@ -17,7 +17,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center">
           <Image
             src="/images/logo.png"
-            alt="Workforce DealLab Africa"
+            alt="Workforce Deal Lab Africa"
             width={235}
             height={36}
             priority
@@ -58,12 +58,12 @@ export default function Navbar() {
               <ChevronDown className="w-3.5 h-3.5 text-neutral-600 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
             </Link>
           </div>
-          <Link
-            href="/insights"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
+          <button
+            type="button"
+            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors cursor-pointer"
           >
-            Insights
-          </Link>
+            Venue and Travel
+          </button>
         </nav>
 
         {/* Right Actions */}
@@ -146,13 +146,13 @@ export default function Navbar() {
           >
             Partnerships
           </Link>
-          <Link
-            href="/insights"
+          <button
+            type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold uppercase tracking-wider text-neutral-800"
+            className="block text-left text-sm font-semibold uppercase tracking-wider text-neutral-800"
           >
-            Insights
-          </Link>
+            Venue and Travel
+          </button>
           <div className="pt-4 border-t border-neutral-100 flex flex-col gap-3">
             <Link
               href="#partnerships"

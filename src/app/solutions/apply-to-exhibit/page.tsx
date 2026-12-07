@@ -4,9 +4,9 @@ import ApplyToExhibitContent from "@/components/solutions/ApplyToExhibitContent"
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Apply to Exhibit | Solutions Showcase | Workforce DealLab Africa",
+  title: "Apply to Exhibit | Solutions Showcase | Workforce Deal Lab Africa",
   description:
-    "Present your solution at the Workforce DealLab Africa Solutions Showcase. Applications are reviewed against the five Showcase areas.",
+    "Present your solution at the Workforce Deal Lab Africa Solutions Showcase. Applications are reviewed against the five Showcase areas.",
 };
 
 export default function ApplyToExhibitPage() {

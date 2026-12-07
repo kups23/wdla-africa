@@ -17,15 +17,27 @@ export default function AboutConvenor() {
             </h2>
           </div>
 
-          {/* Right Column: Paragraph and Link */}
+          {/* Right Column: About Nanaade Heading, Copy and Link */}
           <div className="lg:col-span-7">
-            <p className="text-neutral-200 text-base sm:text-lg lg:text-[19px] leading-relaxed font-normal">
-              Nanaade is the organisation that convenes Workforce DealLab Africa. Nanaade is an
-              AI-powered career platform connecting students and jobseekers with opportunities, and
-              helping employers and universities find and develop relevant talent. The summit extends
-              that mission by bringing the wider ecosystem together. Workforce DealLab Africa has its
-              own identity, programme and partners. Nanaade’s role is to convene.
-            </p>
+            <h3 className="text-lg sm:text-xl font-bold text-[#F5A623] tracking-tight mb-4">
+              About Nanaade
+            </h3>
+
+            <div className="space-y-4 text-neutral-200 text-base sm:text-lg lg:text-[19px] leading-relaxed font-normal">
+              <p>
+                Workforce Deal Lab Africa is an initiative of Nanaade, an African technology
+                company incubated at the Harvard Innovation Labs, building AI-powered solutions to
+                strengthen the transition from education to employment. Nanaade develops technology
+                to improve career guidance, skills assessment, talent development and connections
+                between employers and job seekers.
+              </p>
+              <p>
+                Recognizing that technology alone cannot address the broader
+                education-to-employment challenge, Nanaade is committed to strengthening
+                institutional collaboration, improving alignment between education and industry,
+                and advancing solutions that respond to real workforce needs.
+              </p>
+            </div>
 
             <div className="mt-8">
               <Link

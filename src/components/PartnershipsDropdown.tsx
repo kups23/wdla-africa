@@ -14,6 +14,16 @@ export const PARTNERSHIPS_MENU_ITEMS = [
     href: "/partnerships/enquiry",
     slug: "enquiry",
   },
+  {
+    label: "Sponsorship Enquiry",
+    href: "/partnerships/sponsorship-enquiry",
+    slug: "sponsorship-enquiry",
+  },
+  {
+    label: "Volunteer with Us",
+    href: "/partnerships/volunteer",
+    slug: "volunteer",
+  },
 ];
 
 interface PartnershipsDropdownProps {

@@ -63,7 +63,7 @@ export default function PageHero({
         <Link href="/" className="flex items-center shrink-0">
           <Image
             src="/images/dla.svg"
-            alt="Workforce DealLab Africa"
+            alt="Workforce Deal Lab Africa"
             width={266}
             height={29}
             priority
@@ -110,16 +110,12 @@ export default function PageHero({
             activeSubSlug={activeNav === "partnerships" ? activeSubSlug : undefined}
           />
 
-          <Link
-            href="/insights"
-            className={`text-[13px] uppercase tracking-[0.05em] transition-colors ${
-              activeNav === "insights"
-                ? "font-bold text-[#F5A623]"
-                : "font-semibold text-white/90 hover:text-[#F5A623]"
-            }`}
+          <button
+            type="button"
+            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors cursor-pointer"
           >
-            Insights
-          </Link>
+            Venue and Travel
+          </button>
         </nav>
 
         {/* Right Action: Register Interest */}

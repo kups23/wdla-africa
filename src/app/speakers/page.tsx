@@ -4,7 +4,7 @@ import SpeakersContent from "@/components/speakers/SpeakersContent";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Speakers | Workforce DealLab Africa",
+  title: "Speakers | Workforce Deal Lab Africa",
   description:
     "Meet the voices shaping the conversation on Africa's education-to-employment transition, or express interest to speak.",
 };

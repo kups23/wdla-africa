@@ -4,7 +4,7 @@ import SolutionsShowcaseContent from "@/components/solutions/SolutionsShowcaseCo
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Solutions Showcase | Workforce DealLab Africa",
+  title: "Solutions Showcase | Workforce Deal Lab Africa",
   description:
     "Discover the solutions shaping Africa's education-to-employment landscape across five curated exhibition areas.",
 };

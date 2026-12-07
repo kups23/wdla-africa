@@ -11,7 +11,7 @@ import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About | Workforce DealLab Africa",
+  title: "About | Workforce Deal Lab Africa",
   description:
     "A continental platform turning education-to-employment challenges into solutions, partnerships and impact.",
 };

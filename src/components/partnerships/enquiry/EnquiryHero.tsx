@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 export default function EnquiryHero() {
   return (
     <PageHero
-      backgroundImage="/images/partnerships/partnerenqiryimage.png"
+      backgroundImage="/images/partnerships/enquiry-hero.png"
       titleLines={["Partnership enquiry"]}
       breadcrumbs={[
         { label: "Home", href: "/" },
@@ -14,7 +14,7 @@ export default function EnquiryHero() {
       ]}
       activeNav="partnerships"
       activeSubSlug="enquiry"
-      overlayClassName="bg-[#0B1F33]/55"
+      overlayClassName="bg-[#0B1F33]/25"
     />
   );
 }

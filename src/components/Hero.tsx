@@ -74,7 +74,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/images/homeimage.png"
-          alt="Workforce DealLab Africa Summit Hall"
+          alt="Workforce Deal Lab Africa Summit Hall"
           fill
           priority
           className="object-cover object-center"
@@ -90,7 +90,7 @@ export default function Hero() {
         <Link href="/" className="flex items-center shrink-0">
           <Image
             src="/images/dla.svg"
-            alt="Workforce DealLab Africa"
+            alt="Workforce Deal Lab Africa"
             width={266}
             height={29}
             priority
@@ -115,12 +115,12 @@ export default function Hero() {
           </Link>
           <SolutionsDropdown />
           <PartnershipsDropdown />
-          <Link
-            href="/insights"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
+          <button
+            type="button"
+            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors cursor-pointer"
           >
-            Insights
-          </Link>
+            Venue and Travel
+          </button>
         </nav>
 
         {/* Right Action: Register Interest */}

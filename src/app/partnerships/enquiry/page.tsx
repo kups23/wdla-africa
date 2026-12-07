@@ -6,7 +6,7 @@ import EnquiryFormSection from "@/components/partnerships/enquiry/EnquiryFormSec
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Partnership Enquiry | Workforce DealLab Africa",
+  title: "Partnership Enquiry | Workforce Deal Lab Africa",
   description:
     "Tell us who you are and how your organisation would like to contribute to Africa's education-to-employment agenda. The partnerships team will follow up.",
 };

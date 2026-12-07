@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Workforce DealLab Africa | The Education-To-Employment Solutions Summit",
+  title: "Workforce Deal Lab Africa | The Education-To-Employment Solutions Summit",
   description:
     "Bridging the Education-to-Employment Gap. Turning Workforce Challenges Into Solutions, Partnerships And Impact.",
   icons: {

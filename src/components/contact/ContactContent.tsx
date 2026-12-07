@@ -94,7 +94,7 @@ export default function ContactContent() {
                   Have a question about attending, exhibiting, partnering or speaking?
                   Send us a message and the right team will get back to you. Whether you
                   represent a government, an employer, a university or a startup, we’d
-                  like to hear how you want to be part of Workforce DealLab Africa.
+                  like to hear how you want to be part of Workforce Deal Lab Africa.
                 </p>
 
                 {/* Address, Phone, E-mail */}
@@ -204,7 +204,7 @@ export default function ContactContent() {
                     Message Sent
                   </h3>
                   <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                    Thank you, {fullName}. The right team at Workforce DealLab Africa will
+                    Thank you, {fullName}. The right team at Workforce Deal Lab Africa will
                     get back to you shortly.
                   </p>
                   <button

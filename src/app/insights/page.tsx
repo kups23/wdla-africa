@@ -6,7 +6,7 @@ import InsightsSubscribe from "@/components/insights/InsightsSubscribe";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Insights and News | Workforce DealLab Africa",
+  title: "Insights and News | Workforce Deal Lab Africa",
   description:
     "Thinking, evidence and updates on Africa's education-to-employment transition, from the summit and the wider community.",
 };

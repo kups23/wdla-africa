@@ -9,7 +9,7 @@ interface CategoryData {
   id: string;
   name: string;
   summary: string;
-  points: [string, string, string];
+  points: string[];
 }
 
 const CATEGORIES: CategoryData[] = [
@@ -17,22 +17,24 @@ const CATEGORIES: CategoryData[] = [
     id: "hospitality",
     name: "Hospitality and Venue Partners",
     summary:
-      "Hotels, venue operators, logistics providers and hospitality management partners.",
+      "Help create a welcoming and well-organized experience for Summit participants, speakers and partners.",
     points: [
-      "Deliver premier summit experiences and facilities",
-      "Host VIP and executive networking sessions",
-      "Provide seamless delegate operations",
+      "Provide conference venues, meeting rooms and exhibition spaces.",
+      "Offer accommodation, catering and hospitality packages.",
+      "Support local transport, logistics and participant services.",
+      "Provide discounted rates or in-kind services for the Summit.",
     ],
   },
   {
     id: "research",
     name: "Research and Knowledge Partners",
     summary:
-      "Think tanks, academic institutions, research bodies and policy institutes.",
+      "Bring evidence, research and practical insights into conversations on education, skills and employment across Africa.",
     points: [
-      "Share evidence, datasets and research findings",
-      "Lead thematic analytical sessions and keynotes",
-      "Publish post-summit insights and policy papers",
+      "Share research, labour market data and workforce insights.",
+      "Contribute experts and speakers to Summit sessions.",
+      "Lead technical discussions, workshops or knowledge sessions.",
+      "Collaborate on research briefs, policy recommendations and post-Summit knowledge products.",
     ],
   },
   {
@@ -50,66 +52,72 @@ const CATEGORIES: CategoryData[] = [
     id: "technology",
     name: "Technology and Innovation Ecosystem Partners",
     summary:
-      "Tech companies, hubs, incubators, accelerators and infrastructure providers.",
+      "Show how technology, digital tools and innovation can improve how young people prepare for and access employment opportunities.",
     points: [
-      "Showcase digital platforms and tools",
-      "Connect innovators with institutions",
-      "Facilitate hands-on technical workshops",
+      "Demonstrate EdTech, AI and workforce technology solutions.",
+      "Showcase digital platforms, products and emerging innovations.",
+      "Contribute technical experts to panels, workshops and demonstrations.",
+      "Explore collaboration on technology-enabled skills development, career guidance and talent matching.",
     ],
   },
   {
     id: "industry",
     name: "Industry and Employer Partners",
     summary:
-      "Corporates, SMEs, business associations, industry councils and sector leaders.",
+      "Bring the voice of employers into the education-to-employment conversation and help shape practical talent pathways.",
     points: [
-      "Define required workforce competencies",
-      "Offer apprenticeship and job pipelines",
-      "Participate in employer roundtables",
+      "Share current and emerging workforce needs and skills gaps.",
+      "Identify opportunities for internships, apprenticeships and work-based learning.",
+      "Participate in talent engagement, recruitment and employer discussions.",
+      "Explore partnerships with universities and training institutions to strengthen graduate readiness.",
     ],
   },
   {
     id: "development",
     name: "Development, Foundation and Impact Partners",
     summary:
-      "Philanthropic foundations, bilateral agencies, development finance and NGOs.",
+      "Support initiatives that improve access to relevant skills, decent work and economic opportunities for young people.",
     points: [
-      "Support catalytic workforce initiatives",
-      "Scale verified high-impact training models",
-      "Co-host strategic outcome sessions",
+      "Provide financial or in-kind support for Summit activities.",
+      "Support participation by universities, young people and relevant stakeholders.",
+      "Share evidence and lessons from workforce and education programmes.",
+      "Explore partnerships to develop, test and scale solutions with measurable impact.",
     ],
   },
   {
     id: "government",
     name: "Public Policy and Government Partners",
     summary:
-      "Ministries of education, labour, youth, science and regional regulatory agencies.",
+      "Help shape the policy environment and strengthen collaboration between government, education institutions and the private sector.",
     points: [
-      "Shape policy and regulatory frameworks",
-      "Align national skills development agendas",
-      "Champion continental cross-border mobility",
+      "Share national and regional priorities on education, skills and employment.",
+      "Contribute policymakers and technical experts to Summit discussions.",
+      "Highlight relevant policies, reforms and public-sector initiatives.",
+      "Support dialogue on public-private partnerships and policy actions that improve workforce readiness.",
     ],
   },
   {
     id: "solutions",
     name: "Solutions Showcase and Exhibition Partners",
     summary:
-      "Exhibitors, innovative ventures, learning solution creators and service vendors.",
+      "Use the Summit as a platform to present practical solutions, products and programmes addressing education-to-employment challenges.",
     points: [
-      "Live demonstration of cutting-edge solutions",
-      "Direct engagement with buyers and partners",
-      "Brand visibility across exhibition floors",
+      "Exhibit products, services, technologies and workforce solutions.",
+      "Demonstrate tools and approaches to employers, universities and development partners.",
+      "Engage potential clients, collaborators, investors and institutional partners.",
+      "Share practical results, lessons and opportunities for wider adoption.",
     ],
   },
   {
     id: "media",
     name: "Media and Communications Partners",
     summary:
-      "Broadcasters, digital publications, journalists and African media networks.",
+      "Help bring the Summit’s conversations, ideas and outcomes to wider audiences across Africa and beyond.",
     points: [
-      "Amplify summit coverage across the continent",
-      "Broadcast keynotes and panel highlights",
-      "Lead media briefings and press discussions",
+      "Provide media coverage before, during and after the Summit.",
+      "Support interviews, speaker features and event reporting.",
+      "Amplify Summit announcements, discussions and partnership opportunities.",
+      "Collaborate on digital campaigns, storytelling and post-Summit communications.",
     ],
   },
 ];
@@ -182,7 +190,7 @@ export default function PartnershipCategories() {
           {/* Right Column: Full Interactive Detail Card */}
           <div className="lg:col-span-8">
             <div className="bg-[#1B2F44] border border-white/10 rounded-[24px] p-8 sm:p-10 lg:p-12 shadow-2xl transition-all duration-300">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
                 {/* Left Content inside Card: Title, Summary, CTA */}
                 <div className="md:col-span-7">
                   <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-snug mb-4">
@@ -195,7 +203,7 @@ export default function PartnershipCategories() {
                     href={`/partnerships/enquiry?category=${activeCategory.id}`}
                     className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md"
                   >
-                    Enquire as this Partner
+                    Submit a Partnership Enquiry Form
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

@@ -39,7 +39,7 @@ export default function InsightsSubscribe() {
                 <div>
                   <p className="text-white font-bold text-sm">You’re subscribed!</p>
                   <p className="text-neutral-300 text-xs mt-0.5">
-                    We’ll send new Workforce DealLab Africa insights and summit updates straight to
+                    We’ll send new Workforce Deal Lab Africa insights and summit updates straight to
                     your inbox.
                   </p>
                 </div>

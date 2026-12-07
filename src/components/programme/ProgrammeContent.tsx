@@ -160,7 +160,7 @@ export default function ProgrammeContent() {
                 <div className="relative w-[300px] sm:w-[355px] lg:w-[375px] aspect-[395/593] mx-auto sm:mr-0 sm:ml-auto rounded-2xl overflow-hidden shadow-lg">
                   <Image
                     src="/images/program/pr.png"
-                    alt="Workforce DealLab Africa Programme"
+                    alt="Workforce Deal Lab Africa Programme"
                     fill
                     className="object-cover object-center"
                     sizes="(max-width: 640px) 300px, 375px"

@@ -30,7 +30,7 @@ export default function AboutMoreThanConference() {
 
             <div className="space-y-6 text-neutral-300 text-base sm:text-lg leading-relaxed font-normal">
               <p>
-                Workforce DealLab Africa is a continental education-to-employment solutions summit
+                Workforce Deal Lab Africa is a continental education-to-employment solutions summit
                 convened by Nanaade. It exists because the move from learning to meaningful work is
                 still a significant challenge.
               </p>

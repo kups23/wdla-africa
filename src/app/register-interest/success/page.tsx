@@ -4,9 +4,9 @@ import Link from "next/link";
 import { X } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Details Received | Register Interest | Workforce DealLab Africa",
+  title: "Details Received | Register Interest | Workforce Deal Lab Africa",
   description:
-    "Thank you for your interest in Workforce DealLab Africa. We have received your details.",
+    "Thank you for your interest in Workforce Deal Lab Africa. We have received your details.",
 };
 
 export default function RegisterInterestSuccessPage() {
@@ -16,7 +16,7 @@ export default function RegisterInterestSuccessPage() {
       <div className="absolute inset-x-0 top-0 h-[44vh] min-h-[340px] z-0 overflow-hidden">
         <Image
           src="/images/register/hero.png"
-          alt="Workforce DealLab Africa Venue"
+          alt="Workforce Deal Lab Africa Venue"
           fill
           priority
           className="object-cover object-center"

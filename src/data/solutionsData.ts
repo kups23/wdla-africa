@@ -264,7 +264,7 @@ export const SOLUTIONS_CATEGORIES: Record<
 > = {
   "ai-and-tech": {
     slug: "ai-and-tech",
-    metaTitle: "AI and Technology | Solutions Showcase | Workforce DealLab Africa",
+    metaTitle: "AI and Technology | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
       "Technologies and tools applied to learning, skills and workforce challenges across Africa.",
     heroTitleLines: ["AI and Technology"],
@@ -320,7 +320,7 @@ export const SOLUTIONS_CATEGORIES: Record<
   "education-and-skills": {
     slug: "education-and-skills",
     metaTitle:
-      "Education and Skills | Solutions Showcase | Workforce DealLab Africa",
+      "Education and Skills | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
       "Programmes, platforms and approaches that build job-relevant skills across Africa.",
     heroTitleLines: ["Education and Skills"],
@@ -373,7 +373,7 @@ export const SOLUTIONS_CATEGORIES: Record<
   "enterprise-and-innovation": {
     slug: "enterprise-and-innovation",
     metaTitle:
-      "Enterprise and Innovation | Solutions Showcase | Workforce DealLab Africa",
+      "Enterprise and Innovation | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
       "Approaches that support entrepreneurship, enterprise growth and new markets across Africa.",
     heroTitleLines: ["Enterprise and Innovation"],
@@ -424,7 +424,7 @@ export const SOLUTIONS_CATEGORIES: Record<
   "jobs-and-talent": {
     slug: "jobs-and-talent",
     metaTitle:
-      "Jobs and Talent | Solutions Showcase | Workforce DealLab Africa",
+      "Jobs and Talent | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
       "Solutions that connect people and employers to talent across Africa.",
     heroTitleLines: ["Jobs and Talent"],
@@ -478,7 +478,7 @@ export const SOLUTIONS_CATEGORIES: Record<
   "university-industry-collab": {
     slug: "university-industry-collab",
     metaTitle:
-      "University-Industry Collaboration | Solutions Showcase | Workforce DealLab Africa",
+      "University-Industry Collaboration | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
       "Models that help universities and employers design, teach and hire together.",
     heroTitleLines: ["University-industry", "collaboration"],

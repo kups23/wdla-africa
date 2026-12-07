@@ -119,7 +119,7 @@ export default function RegisterInterestFlow() {
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src="/images/dla-dark.svg"
-              alt="Workforce DealLab Africa"
+              alt="Workforce Deal Lab Africa"
               width={266}
               height={29}
               priority
@@ -144,12 +144,12 @@ export default function RegisterInterestFlow() {
             </Link>
             <SolutionsDropdown variant="light" />
             <PartnershipsDropdown variant="light" />
-            <Link
-              href="/insights"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
+            <button
+              type="button"
+              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors cursor-pointer"
             >
-              Insights
-            </Link>
+              Venue and Travel
+            </button>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -218,7 +218,7 @@ export default function RegisterInterestFlow() {
               </h3>
 
               <p className="text-sm sm:text-[15px] text-neutral-600 leading-[1.65] font-normal mb-5 max-w-2xl">
-                Workforce DealLab Africa, the Education-to-Employment Solutions Summit,
+                Workforce Deal Lab Africa, the Education-to-Employment Solutions Summit,
                 brings senior leaders from government, industry, education and technology
                 together with the next generation to turn workforce challenges into
                 solutions, partnerships and action.

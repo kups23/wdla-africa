@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Main Conference | Programme | Workforce DealLab Africa",
+  title: "Main Conference | Programme | Workforce Deal Lab Africa",
   description:
     "The shared stage of the summit. Leadership dialogues, keynotes, expert discussions and practical conversations on the future of education, skills and employment.",
 };

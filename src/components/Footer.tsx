@@ -15,7 +15,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src="/images/dla.svg"
-                alt="Workforce DealLab Africa"
+                alt="Workforce Deal Lab Africa"
                 width={266}
                 height={29}
                 className="h-7 sm:h-8 w-auto object-contain"
@@ -176,12 +176,12 @@ export default function Footer() {
 
         {/* Bottom Legal / Copyright Bar */}
         <div className="pt-10 flex flex-col md:flex-row items-start md:items-center justify-between text-xs text-neutral-400 gap-5">
-          <p>© 2026 Workforce DealLab Africa. All rights reserved.</p>
+          <p>© 2026 Workforce Deal Lab Africa. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-neutral-400">
-            <Link href="#privacy" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="#terms" className="hover:text-white transition-colors">
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms and Conditions
             </Link>
             <Link href="#cookies" className="hover:text-white transition-colors">

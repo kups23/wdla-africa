@@ -4,7 +4,7 @@ import ProgrammeContent from "@/components/programme/ProgrammeContent";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Programme | Workforce DealLab Africa",
+  title: "Programme | Workforce Deal Lab Africa",
   description:
     "Three days, one shared agenda. Understand the challenge, advance solutions and partnerships, and turn shared priorities into collective action.",
 };

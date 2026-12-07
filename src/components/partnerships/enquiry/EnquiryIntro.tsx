@@ -66,7 +66,7 @@ export default function EnquiryIntro() {
               <div className="relative w-full sm:w-[460px] lg:w-[498px] aspect-[498/332] ml-auto rounded-2xl overflow-hidden shadow-md">
                 <Image
                   src="/images/partnerships/patner.png"
-                  alt="Workforce DealLab Africa Partners"
+                  alt="Workforce Deal Lab Africa Partners"
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 640px) 100vw, 498px"

@@ -64,7 +64,7 @@ export default function WhoShouldAttend() {
               the <span className="text-[#F5A623]">summit</span>?
             </h2>
             <p className="text-neutral-300 text-base md:text-[17px] leading-relaxed max-w-xl font-normal">
-              Workforce DealLab Africa is for everyone who shapes how Africa moves from learning to
+              Workforce Deal Lab Africa is for everyone who shapes how Africa moves from learning to
               meaningful work.
             </p>
           </div>

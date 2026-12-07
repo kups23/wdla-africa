@@ -69,7 +69,7 @@ export default function PartnershipIntro() {
               <div className="relative w-[290px] sm:w-[340px] lg:w-[355px] aspect-[341/510] mx-auto sm:mr-0 sm:ml-auto rounded-2xl overflow-hidden shadow-lg">
                 <Image
                   src="/images/partnerships/im.png"
-                  alt="Workforce DealLab Africa Partner"
+                  alt="Workforce Deal Lab Africa Partner"
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 640px) 290px, 355px"

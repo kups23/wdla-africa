@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Partner Labs | Programme | Workforce DealLab Africa",
+  title: "Partner Labs | Programme | Workforce Deal Lab Africa",
   description:
     "Where conversation becomes commitment. Facilitated working sessions bringing together selected institutions to explore shared challenges and advance follow-through.",
 };

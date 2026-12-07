@@ -8,7 +8,7 @@ import PartnershipCta from "@/components/partnerships/PartnershipCta";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Partnerships | Workforce DealLab Africa",
+  title: "Partnerships | Workforce Deal Lab Africa",
   description:
     "Partner with us to advance Africa's education-to-employment agenda across research, education, technology, industry, impact, and public policy.",
 };

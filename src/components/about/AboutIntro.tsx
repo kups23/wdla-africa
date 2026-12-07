@@ -65,7 +65,7 @@ export default function AboutIntro() {
             <div className="relative w-full max-w-[513px] aspect-[513/579] group drop-shadow-xl">
               <Image
                 src="/images/about/newimageabout.png"
-                alt="Workforce DealLab Africa Diverse Professionals"
+                alt="Workforce Deal Lab Africa Diverse Professionals"
                 fill
                 priority
                 className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
