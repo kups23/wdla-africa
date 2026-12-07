@@ -28,6 +28,7 @@ const SPEAKER_CATEGORIES = [
 ];
 
 export default function SpeakersContent() {
+  const [activeSpeakerId, setActiveSpeakerId] = useState<number | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -85,75 +86,109 @@ export default function SpeakersContent() {
 
           {/* 3x3 Speaker Cards Grid */}
           <div className="max-w-[1260px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
-            {SPEAKERS.map((speaker) => (
-              <div
-                key={speaker.id}
-                className="relative rounded-[20px] overflow-hidden aspect-[4/4.6] bg-neutral-200 shadow-md group cursor-pointer"
-              >
-                <Image
-                  src={speaker.image}
-                  alt={speaker.name}
-                  fill
-                  className="object-cover object-top transition-all duration-300 group-hover:scale-105 group-hover:blur-[4px]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
+            {SPEAKERS.map((speaker) => {
+              const isActive = activeSpeakerId === speaker.id;
+              return (
+                <div
+                  key={speaker.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isActive}
+                  aria-label={`Toggle social links for ${speaker.name}`}
+                  onClick={() =>
+                    setActiveSpeakerId((prev) =>
+                      prev === speaker.id ? null : speaker.id
+                    )
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveSpeakerId((prev) =>
+                        prev === speaker.id ? null : speaker.id
+                      );
+                    }
+                  }}
+                  className="relative rounded-[20px] overflow-hidden aspect-[4/4.6] bg-neutral-200 shadow-md group cursor-pointer select-none"
+                >
+                  <Image
+                    src={speaker.image}
+                    alt={speaker.name}
+                    fill
+                    className={`object-cover object-top transition-all duration-300 group-hover:scale-105 group-hover:blur-[4px] ${
+                      isActive ? "scale-105 blur-[4px]" : ""
+                    }`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
 
-                {/* Hover Blur Overlay with yi.png, yi2.png, yi3.png */}
-                <div className="absolute inset-0 bg-[#0B1F33]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-5 z-10">
-                  <Link
-                    href="https://linkedin.com"
-                    target="_blank"
-                    aria-label={`${speaker.name} on LinkedIn`}
-                    className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
+                  {/* Hover (Desktop) & Tap-to-Toggle (Mobile) Blur Overlay with yi.png, yi2.png, yi3.png */}
+                  <div
+                    className={`absolute inset-0 bg-[#0B1F33]/55 transition-opacity duration-300 flex items-center justify-center gap-5 z-10 ${
+                      isActive
+                        ? "opacity-100 pointer-events-auto"
+                        : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
+                    }`}
                   >
-                    <Image
-                      src="/images/program/yi.png"
-                      alt="LinkedIn"
-                      width={56}
-                      height={56}
-                      className="w-13 h-13 object-contain"
-                    />
-                  </Link>
-                  <Link
-                    href="https://facebook.com"
-                    target="_blank"
-                    aria-label={`${speaker.name} on Facebook`}
-                    className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
-                  >
-                    <Image
-                      src="/images/program/yi2.png"
-                      alt="Facebook"
-                      width={56}
-                      height={56}
-                      className="w-13 h-13 object-contain"
-                    />
-                  </Link>
-                  <Link
-                    href="https://x.com"
-                    target="_blank"
-                    aria-label={`${speaker.name} on X`}
-                    className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
-                  >
-                    <Image
-                      src="/images/program/yi3.png"
-                      alt="X"
-                      width={56}
-                      height={56}
-                      className="w-13 h-13 object-contain"
-                    />
-                  </Link>
-                </div>
+                    <Link
+                      href="https://linkedin.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`${speaker.name} on LinkedIn`}
+                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
+                    >
+                      <Image
+                        src="/images/program/yi.png"
+                        alt="LinkedIn"
+                        width={56}
+                        height={56}
+                        className="w-13 h-13 object-contain"
+                      />
+                    </Link>
+                    <Link
+                      href="https://facebook.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`${speaker.name} on Facebook`}
+                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
+                    >
+                      <Image
+                        src="/images/program/yi2.png"
+                        alt="Facebook"
+                        width={56}
+                        height={56}
+                        className="w-13 h-13 object-contain"
+                      />
+                    </Link>
+                    <Link
+                      href="https://x.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`${speaker.name} on X`}
+                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
+                    >
+                      <Image
+                        src="/images/program/yi3.png"
+                        alt="X"
+                        width={56}
+                        height={56}
+                        className="w-13 h-13 object-contain"
+                      />
+                    </Link>
+                  </div>
 
-                {/* Bottom Gradient Nameplate */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1F33] via-[#0B1F33]/85 to-transparent pt-14 pb-6 px-5 text-center flex flex-col items-center justify-end z-20 pointer-events-none">
-                  <h3 className="text-lg font-bold text-white mb-0.5">
-                    {speaker.name}
-                  </h3>
-                  <p className="text-xs text-neutral-300 mb-3">{speaker.role}</p>
-                  <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full" />
+                  {/* Bottom Gradient Nameplate */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1F33] via-[#0B1F33]/85 to-transparent pt-14 pb-6 px-5 text-center flex flex-col items-center justify-end z-20 pointer-events-none">
+                    <h3 className="text-lg font-bold text-white mb-0.5">
+                      {speaker.name}
+                    </h3>
+                    <p className="text-xs text-neutral-300 mb-3">{speaker.role}</p>
+                    <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full" />
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
