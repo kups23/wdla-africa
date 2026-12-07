@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SOLUTIONS_MENU_ITEMS } from "@/data/solutionsData";
 
 interface SolutionsDropdownProps {
@@ -52,11 +52,12 @@ export default function SolutionsDropdown({
         >
           {SOLUTIONS_MENU_ITEMS.map((item) => {
             const isSubActive = activeSubSlug === item.slug;
+            const isApplyToExhibit = item.slug === "apply-to-exhibit";
             return (
               <Link
                 key={item.slug}
                 href={item.href}
-                className={`block px-4 py-2.5 text-[13px] transition-colors ${
+                className={`px-4 py-2.5 text-[13px] transition-colors flex items-center justify-between gap-2 ${
                   isSubActive
                     ? "text-[#F5A623] font-bold bg-white/10"
                     : isLight
@@ -64,7 +65,8 @@ export default function SolutionsDropdown({
                     : "text-white/90 hover:bg-white/10 hover:text-[#F5A623] font-medium"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {isApplyToExhibit && <ArrowRight className="w-3.5 h-3.5 shrink-0" />}
               </Link>
             );
           })}

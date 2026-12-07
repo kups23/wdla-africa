@@ -58,12 +58,12 @@ export default function Navbar() {
               <ChevronDown className="w-3.5 h-3.5 text-neutral-600 group-hover:text-[#F5A623] transition-transform group-hover:translate-y-0.5" />
             </Link>
           </div>
-          <button
-            type="button"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors cursor-pointer"
+          <Link
+            href="/venue-and-travel"
+            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
           >
             Venue and Travel
-          </button>
+          </Link>
         </nav>
 
         {/* Right Actions */}
@@ -132,9 +132,12 @@ export default function Navbar() {
                   key={item.slug}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-xs tracking-wide text-neutral-600 hover:text-[#F5A623]"
+                  className="flex items-center justify-between gap-2 text-xs tracking-wide text-neutral-600 hover:text-[#F5A623]"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.slug === "apply-to-exhibit" && (
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  )}
                 </Link>
               ))}
             </div>
@@ -146,13 +149,13 @@ export default function Navbar() {
           >
             Partnerships
           </Link>
-          <button
-            type="button"
+          <Link
+            href="/venue-and-travel"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-left text-sm font-semibold uppercase tracking-wider text-neutral-800"
+            className="block text-sm font-semibold uppercase tracking-wider text-neutral-800"
           >
             Venue and Travel
-          </button>
+          </Link>
           <div className="pt-4 border-t border-neutral-100 flex flex-col gap-3">
             <Link
               href="#partnerships"

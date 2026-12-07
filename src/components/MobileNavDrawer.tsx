@@ -220,7 +220,7 @@ export default function MobileNavDrawer({
                   key={item.slug}
                   href={item.href}
                   onClick={onClose}
-                  className={`block py-1 text-sm ${
+                  className={`flex items-center justify-between gap-2 py-1 text-sm ${
                     activeSubSlug === item.slug
                       ? "text-[#F5A623] font-bold"
                       : isLight
@@ -228,7 +228,10 @@ export default function MobileNavDrawer({
                       : "text-white/80 hover:text-[#F5A623]"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.slug === "apply-to-exhibit" && (
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  )}
                 </Link>
               ))}
             </div>
@@ -292,15 +295,19 @@ export default function MobileNavDrawer({
           )}
         </div>
 
-        <button
-          type="button"
+        <Link
+          href="/venue-and-travel"
           onClick={onClose}
-          className={`block w-full text-left py-3.5 text-sm font-semibold uppercase tracking-[0.08em] border-b ${
+          className={`block py-3.5 text-sm uppercase tracking-[0.08em] border-b ${
             isLight ? "border-neutral-100" : "border-white/10"
+          } ${
+            activeNav === "venue-and-travel"
+              ? "font-bold text-[#F5A623]"
+              : "font-semibold"
           }`}
         >
           Venue and Travel
-        </button>
+        </Link>
 
         <Link
           href="/contact"

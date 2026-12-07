@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { COUNTRIES, type CountryOption } from "@/data/countries";
 
 const WHAT_WE_LOOK_FOR = [
   "Practical experience of education-to-employment challenges",
@@ -18,20 +20,16 @@ const ORGANIZATION_TYPES = [
   "Development Partner / Foundation",
   "Government / Public Agency",
   "Research Institute / Think Tank",
+  "Training Provider / Skills Organisation",
+  "Other",
 ];
 
-const SOLUTION_CATEGORIES = [
+const SHOWCASE_AREAS = [
   "Education and Skills",
   "Jobs and Talent",
   "AI and Technology",
-  "University–industry Collaboration",
+  "University–Industry Collaboration",
   "Enterprise and Innovation",
-];
-
-const PARTICIPATION_TYPES = [
-  "Showcase Exhibitor",
-  "Showcase Mobilization Partner",
-  "Showcase Infrastructure Partner",
 ];
 
 export default function ApplyToExhibitContent() {
@@ -39,24 +37,72 @@ export default function ApplyToExhibitContent() {
   const [website, setWebsite] = useState("");
   const [contactName, setContactName] = useState("");
   const [email, setEmail] = useState("");
+
+  // Phone country flag + phone number
+  const [phoneCountry, setPhoneCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [phoneDropdownOpen, setPhoneDropdownOpen] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
+
+  // Country flag + autocomplete input
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+
   const [orgType, setOrgType] = useState("");
-  const [country, setCountry] = useState("");
-  const [orgRole, setOrgRole] = useState("");
-  const [solutionTitle, setSolutionTitle] = useState("");
-  const [solutionCategory, setSolutionCategory] = useState("");
-  const [problemAddressed, setProblemAddressed] = useState("");
-  const [shortDesc, setShortDesc] = useState("");
-  const [targetUsers, setTargetUsers] = useState("");
-  const [demoReqs, setDemoReqs] = useState("");
-  const [participationType, setParticipationType] = useState("");
-  const [infraSupport, setInfraSupport] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [showcaseTitle, setShowcaseTitle] = useState("");
+  const [productDescription, setProductDescription] = useState("");
+  const [solutionArea, setSolutionArea] = useState("");
+  const [needsPhysicalSpace, setNeedsPhysicalSpace] = useState<"YES" | "NO" | null>(null);
+  const [interestedInDemo, setInterestedInDemo] = useState<"YES" | "NO" | null>(null);
+  const [agreedTerms, setAgreedTerms] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const countryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (phoneRef.current && !phoneRef.current.contains(e.target as Node)) {
+        setPhoneDropdownOpen(false);
+      }
+      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+        setCountryDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (!showSuccessModal) return;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowSuccessModal(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showSuccessModal]);
+
+  const filteredCountries = COUNTRIES.filter((c) => {
+    const q = countryQuery.trim().toLowerCase();
+    if (!q || q === selectedCountry.name.toLowerCase()) return true;
+    return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+  });
+
+  const handleSelectCountry = (country: CountryOption) => {
+    setSelectedCountry(country);
+    setCountryQuery(country.name);
+    setCountryDropdownOpen(false);
+  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!orgName.trim() || !email.trim() || !consent) return;
-    setSubmitted(true);
+    if (!orgName.trim() || !email.trim() || !agreedTerms) return;
+    setShowSuccessModal(true);
   };
 
   return (
@@ -164,7 +210,7 @@ export default function ApplyToExhibitContent() {
         </div>
       </section>
 
-      {/* 3. Application Form Section (di.png background + almost-transparent form + What we look for) */}
+      {/* 3. Application Form Section (di.png background + frosted glass form + What we look for) */}
       <section className="relative w-full py-20 sm:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
@@ -180,308 +226,435 @@ export default function ApplyToExhibitContent() {
         <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
           <div className="mb-10 sm:mb-12">
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-              Express interest <br />
-              to <span className="text-[#F5A623]">speak</span>
+              Apply to Exhibit at the <br />
+              <span className="text-[#F5A623]">Solutions Showcase</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: Almost-Transparent Frosted Glass Form Card */}
+            {/* Left Column: Frosted Glass Form Card matching Apply to Exhibit.png */}
             <div className="lg:col-span-7 bg-[#1A2B3C]/60 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
-              {submitted ? (
-                <div className="py-12 text-center flex flex-col items-center">
-                  <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    Application Submitted
-                  </h3>
-                  <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                    Thank you for applying on behalf of {orgName}. Our team will review your
-                    solution against the five Showcase areas and send a confirmation email.
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Part 1: Your Organization */}
+                <div className="space-y-5">
+                  <p className="text-xs font-bold text-[#F5A623] tracking-wide">
+                    Your Organization
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setOrgName("");
-                      setWebsite("");
-                      setContactName("");
-                      setEmail("");
-                      setOrgType("");
-                      setCountry("");
-                      setOrgRole("");
-                      setSolutionTitle("");
-                      setSolutionCategory("");
-                      setProblemAddressed("");
-                      setShortDesc("");
-                      setTargetUsers("");
-                      setDemoReqs("");
-                      setParticipationType("");
-                      setInfraSupport("");
-                      setConsent(false);
-                    }}
-                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
-                  >
-                    Submit Another Application
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Part 1: Your Organization */}
-                  <div className="space-y-5">
-                    <p className="text-xs font-bold text-[#F5A623] tracking-wide">
-                      Your Organization
-                    </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Organization Name
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={orgName}
-                          onChange={(e) => setOrgName(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Website
-                        </label>
-                        <input
-                          type="text"
-                          value={website}
-                          onChange={(e) => setWebsite(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Contact person’s name
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={contactName}
-                          onChange={(e) => setContactName(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Email
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Organization type
-                        </label>
-                        <select
-                          value={orgType}
-                          onChange={(e) => setOrgType(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-800 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        >
-                          <option value="">Select...</option>
-                          {ORGANIZATION_TYPES.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Country
-                        </label>
-                        <input
-                          type="text"
-                          value={country}
-                          onChange={(e) => setCountry(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                    </div>
-
+                  {/* Row 1: Organization name & Website */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Organisation and Role
-                      </label>
-                      <input
-                        type="text"
-                        value={orgRole}
-                        onChange={(e) => setOrgRole(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Part 2: Your Solution */}
-                  <div className="space-y-5 pt-2">
-                    <p className="text-xs font-bold text-[#F5A623] tracking-wide">
-                      Your Solution
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Solution Title
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={solutionTitle}
-                          onChange={(e) => setSolutionTitle(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-white mb-2">
-                          Solution Category
-                        </label>
-                        <select
-                          value={solutionCategory}
-                          onChange={(e) => setSolutionCategory(e.target.value)}
-                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-800 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                        >
-                          <option value="">Select...</option>
-                          {SOLUTION_CATEGORIES.map((cat) => (
-                            <option key={cat} value={cat}>
-                              {cat}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Problem being addressed
-                      </label>
-                      <textarea
-                        rows={5}
-                        value={problemAddressed}
-                        onChange={(e) => setProblemAddressed(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Short description of the problem
-                      </label>
-                      <textarea
-                        rows={5}
-                        value={shortDesc}
-                        onChange={(e) => setShortDesc(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Target Users
-                      </label>
-                      <input
-                        type="text"
-                        value={targetUsers}
-                        onChange={(e) => setTargetUsers(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Part 3: Your Solution - Demonstration & Participation */}
-                  <div className="space-y-5 pt-2">
-                    <p className="text-xs font-bold text-[#F5A623] tracking-wide">
-                      Your Solution
-                    </p>
-
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Demonstration Requirements{" "}
-                        <span className="text-white/60 font-normal">(Optional)</span>
-                      </label>
-                      <textarea
-                        rows={5}
-                        value={demoReqs}
-                        onChange={(e) => setDemoReqs(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Preferred Participation Type
-                      </label>
-                      <select
-                        value={participationType}
-                        onChange={(e) => setParticipationType(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-800 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                      <label
+                        htmlFor="exhibit-org-name"
+                        className="block text-sm font-medium text-white mb-2"
                       >
-                        <option value="">Select...</option>
-                        {PARTICIPATION_TYPES.map((type) => (
-                          <option key={type} value={type}>
+                        Organization name
+                      </label>
+                      <input
+                        id="exhibit-org-name"
+                        type="text"
+                        required
+                        value={orgName}
+                        onChange={(e) => setOrgName(e.target.value)}
+                        className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="exhibit-website"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Website
+                      </label>
+                      <input
+                        id="exhibit-website"
+                        type="text"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Contact person's name & Email address */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="exhibit-contact"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Contact person’s name
+                      </label>
+                      <input
+                        id="exhibit-contact"
+                        type="text"
+                        required
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="exhibit-email"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Email address
+                      </label>
+                      <input
+                        id="exhibit-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Phone number & Country (flag selectors) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div ref={phoneRef} className="relative">
+                      <label
+                        htmlFor="exhibit-phone"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Phone number
+                      </label>
+                      <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+                        <button
+                          type="button"
+                          onClick={() => setPhoneDropdownOpen((prev) => !prev)}
+                          className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+                          aria-label="Select phone country code"
+                        >
+                          <span className="text-base leading-none">{phoneCountry.flag}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+                        </button>
+                        <input
+                          id="exhibit-phone"
+                          type="tel"
+                          required
+                          placeholder="800-0000-000"
+                          value={phoneNumber}
+                          onChange={(e) => setPhoneNumber(e.target.value)}
+                          className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+                        />
+                      </div>
+
+                      {phoneDropdownOpen && (
+                        <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-xl border border-neutral-200 shadow-xl max-h-56 overflow-y-auto py-1">
+                          {COUNTRIES.map((c) => (
+                            <button
+                              key={`ephone-${c.code}`}
+                              type="button"
+                              onClick={() => {
+                                setPhoneCountry(c);
+                                setPhoneDropdownOpen(false);
+                              }}
+                              className={`w-full px-3.5 py-2 text-left text-sm flex items-center gap-2.5 hover:bg-neutral-100 transition-colors cursor-pointer ${
+                                phoneCountry.code === c.code
+                                  ? "bg-[#F5A623]/10 text-[#0B1F33] font-semibold"
+                                  : "text-neutral-800"
+                              }`}
+                            >
+                              <span className="text-base leading-none">{c.flag}</span>
+                              <span className="truncate">{c.name}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div ref={countryRef} className="relative">
+                      <label
+                        htmlFor="exhibit-country"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Country
+                      </label>
+                      <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+                        <button
+                          type="button"
+                          onClick={() => setCountryDropdownOpen((prev) => !prev)}
+                          className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+                          aria-label="Toggle country list"
+                        >
+                          <span className="text-base leading-none">{selectedCountry.flag}</span>
+                          <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+                        </button>
+                        <input
+                          id="exhibit-country"
+                          type="text"
+                          required
+                          value={countryQuery}
+                          onFocus={() => setCountryDropdownOpen(true)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setCountryQuery(val);
+                            setCountryDropdownOpen(true);
+                            const exact = COUNTRIES.find(
+                              (c) => c.name.toLowerCase() === val.trim().toLowerCase()
+                            );
+                            if (exact) setSelectedCountry(exact);
+                          }}
+                          className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+                        />
+                      </div>
+
+                      {countryDropdownOpen && (
+                        <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-xl border border-neutral-200 shadow-xl max-h-56 overflow-y-auto py-1">
+                          {filteredCountries.length === 0 ? (
+                            <p className="px-4 py-2.5 text-xs text-neutral-500">
+                              No matching country
+                            </p>
+                          ) : (
+                            filteredCountries.map((c) => (
+                              <button
+                                key={`ecountry-${c.code}`}
+                                type="button"
+                                onClick={() => handleSelectCountry(c)}
+                                className={`w-full px-3.5 py-2 text-left text-sm flex items-center gap-2.5 hover:bg-neutral-100 transition-colors cursor-pointer ${
+                                  selectedCountry.code === c.code
+                                    ? "bg-[#F5A623]/10 text-[#0B1F33] font-semibold"
+                                    : "text-neutral-800"
+                                }`}
+                              >
+                                <span className="text-base leading-none">{c.flag}</span>
+                                <span className="truncate">{c.name}</span>
+                              </button>
+                            ))
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 4: Organization type (Full Width) */}
+                  <div>
+                    <label
+                      htmlFor="exhibit-org-type"
+                      className="block text-sm font-medium text-white mb-2"
+                    >
+                      Organization type
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="exhibit-org-type"
+                        required
+                        value={orgType}
+                        onChange={(e) => setOrgType(e.target.value)}
+                        className={`w-full appearance-none rounded-xl bg-white px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                          orgType ? "text-neutral-900" : "text-neutral-500"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select...
+                        </option>
+                        {ORGANIZATION_TYPES.map((type) => (
+                          <option key={type} value={type} className="text-neutral-900">
                             {type}
                           </option>
                         ))}
                       </select>
+                      <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                     </div>
+                  </div>
+                </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-white mb-2">
-                        Interested in exhibition infrastructure or support?{" "}
-                        <span className="text-white/60 font-normal">(optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={infraSupport}
-                        onChange={(e) => setInfraSupport(e.target.value)}
-                        className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                      />
+                {/* Part 2: Your Showcase */}
+                <div className="space-y-5 pt-2">
+                  <p className="text-xs font-bold text-[#F5A623] tracking-wide">
+                    Your Showcase
+                  </p>
+
+                  {/* Row 5: What would you like to showcase? */}
+                  <div>
+                    <label
+                      htmlFor="exhibit-showcase-title"
+                      className="block text-sm font-medium text-white mb-2"
+                    >
+                      What would you like to showcase?
+                    </label>
+                    <input
+                      id="exhibit-showcase-title"
+                      type="text"
+                      required
+                      value={showcaseTitle}
+                      onChange={(e) => setShowcaseTitle(e.target.value)}
+                      className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                    />
+                  </div>
+
+                  {/* Row 6: Briefly describe your product, solution or initiative */}
+                  <div>
+                    <label
+                      htmlFor="exhibit-product-desc"
+                      className="block text-sm font-medium text-white mb-2"
+                    >
+                      Briefly describe your product, solution or initiative
+                    </label>
+                    <textarea
+                      id="exhibit-product-desc"
+                      rows={5}
+                      value={productDescription}
+                      onChange={(e) => setProductDescription(e.target.value)}
+                      className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
+                    />
+                  </div>
+
+                  {/* Row 7: Which area does your solution address? */}
+                  <div>
+                    <label
+                      htmlFor="exhibit-area"
+                      className="block text-sm font-medium text-white mb-2"
+                    >
+                      Which area does your solution address?
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="exhibit-area"
+                        required
+                        value={solutionArea}
+                        onChange={(e) => setSolutionArea(e.target.value)}
+                        className={`w-full appearance-none rounded-xl bg-white px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                          solutionArea ? "text-neutral-900" : "text-neutral-500"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select...
+                        </option>
+                        {SHOWCASE_AREAS.map((area) => (
+                          <option key={area} value={area} className="text-neutral-900">
+                            {area}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                     </div>
                   </div>
 
-                  <label className="flex items-center gap-3 text-xs sm:text-sm text-white/90 cursor-pointer pt-1">
+                  {/* Row 8: Would you require a physical exhibition space? (YES / NO) */}
+                  <div>
+                    <p className="block text-sm font-medium text-white mb-2.5">
+                      Would you require a physical exhibition space?
+                    </p>
+                    <div className="grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setNeedsPhysicalSpace("YES")}
+                        className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                          needsPhysicalSpace === "YES"
+                            ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                            : "bg-white text-neutral-700 hover:bg-neutral-50"
+                        }`}
+                      >
+                        YES
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setNeedsPhysicalSpace("NO")}
+                        className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                          needsPhysicalSpace === "NO"
+                            ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                            : "bg-white text-neutral-700 hover:bg-neutral-50"
+                        }`}
+                      >
+                        NO
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Row 9: Would you be interested in delivering a product demonstration? (YES / NO) */}
+                  <div>
+                    <p className="block text-sm font-medium text-white mb-2.5">
+                      Would you be interested in delivering a product demonstration?
+                    </p>
+                    <div className="grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setInterestedInDemo("YES")}
+                        className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                          interestedInDemo === "YES"
+                            ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                            : "bg-white text-neutral-700 hover:bg-neutral-50"
+                        }`}
+                      >
+                        YES
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setInterestedInDemo("NO")}
+                        className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                          interestedInDemo === "NO"
+                            ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                            : "bg-white text-neutral-700 hover:bg-neutral-50"
+                        }`}
+                      >
+                        NO
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Checkboxes with properly separated words & Deal Lab spacing */}
+                <div className="space-y-4 pt-1">
+                  <label className="flex items-start gap-3.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       required
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="w-4 h-4 rounded border-white/60 accent-[#F5A623]"
+                      checked={agreedTerms}
+                      onChange={(e) => setAgreedTerms(e.target.checked)}
+                      className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
                     />
-                    <span>
-                      I consent to registration and agree to the privacy terms.
+                    <span className="text-sm text-white/95 leading-relaxed">
+                      I have read and agree to the{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Privacy Policy
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Terms and Conditions
+                      </Link>
+                      . I understand how my information will be collected and used to process this
+                      submission.
                     </span>
                   </label>
 
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
-                    >
-                      <span>Submit</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </form>
-              )}
+                  <label className="flex items-start gap-3.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={receiveUpdates}
+                      onChange={(e) => setReceiveUpdates(e.target.checked)}
+                      className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+                    />
+                    <span className="text-sm text-white/95 leading-relaxed">
+                      I will also like to receive updates, news and future opportunities from
+                      Workforce Deal Lab Africa (optional).
+                    </span>
+                  </label>
+                </div>
+
+                {/* Submit Button */}
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  >
+                    <span>SUBMIT</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
             </div>
 
-            {/* Right Column: Semi-Transparent What We Look For Card with tick.png */}
+            {/* Right Column: Semi-Transparent What We Look For Card */}
             <div className="lg:col-span-5 bg-white/20 backdrop-blur-md border border-white/25 rounded-[20px] p-7 sm:p-8 shadow-xl">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-6">
                 What we look for
@@ -506,6 +679,86 @@ export default function ApplyToExhibitContent() {
           </div>
         </div>
       </section>
+
+      {/* Apply to Exhibit Confirmation Modal matching Apply to exhiit confirmation modal.png */}
+      {showSuccessModal && (
+        <div
+          className="fixed inset-0 z-50 bg-[#F7F7F5] overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Exhibition application submitted"
+        >
+          {/* Top Full-Width Hero Background Image (heor1.png) */}
+          <div className="relative w-full h-[270px] sm:h-[340px] lg:h-[380px] overflow-hidden">
+            <Image
+              src="/images/solutions/exhibit-modal-hero.png"
+              alt="Workforce Deal Lab Africa Solutions Showcase"
+              fill
+              className="object-cover object-center"
+              sizes="100vw"
+              priority
+            />
+          </div>
+
+          {/* Overlapping Centered Confirmation Card */}
+          <div className="px-4 sm:px-6 pb-16">
+            <div className="relative z-10 max-w-[780px] mx-auto -mt-32 sm:-mt-40 bg-[#FAF9F6] rounded-[24px] shadow-[0_18px_50px_rgba(11,31,51,0.16)] border border-neutral-200/80 px-6 sm:px-14 py-12 sm:py-16 text-center">
+              {/* Top-Right Close Button */}
+              <button
+                type="button"
+                onClick={() => setShowSuccessModal(false)}
+                aria-label="Close confirmation modal"
+                className="absolute top-5 right-5 sm:top-7 sm:right-7 w-10 h-10 rounded-lg border border-neutral-400/70 bg-white hover:bg-neutral-100 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {/* Green Tick Icon (tick.png) */}
+              <div className="mb-6 flex justify-center">
+                <Image
+                  src="/images/partnerships/tick.png"
+                  alt="Success"
+                  width={80}
+                  height={80}
+                  className="w-[74px] h-[74px] sm:w-20 sm:h-20 object-contain"
+                />
+              </div>
+
+              {/* Heading */}
+              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-neutral-950 leading-[1.2] tracking-tight">
+                Thank you for your interest in exhibiting at the{" "}
+                <span className="block text-[#F5A623] mt-1">
+                  Workforce Deal Lab Africa Solutions Showcase
+                </span>
+              </h2>
+
+              {/* Subtitle */}
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg mx-auto mt-4">
+                Our team will review your submission and contact you with information about
+                available exhibition opportunities, requirements and applicable fees.
+              </p>
+
+              {/* Bottom Two Buttons */}
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/"
+                  onClick={() => setShowSuccessModal(false)}
+                  className="bg-[#F5A623] hover:bg-[#e09419] text-white font-mono font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg transition-colors shadow-sm"
+                >
+                  BACK TO HOMEPAGE
+                </Link>
+                <Link
+                  href="/programme"
+                  onClick={() => setShowSuccessModal(false)}
+                  className="bg-white hover:bg-neutral-50 border border-neutral-700 text-neutral-900 font-mono font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg transition-colors"
+                >
+                  EXPLORE THE PROGRAMME
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

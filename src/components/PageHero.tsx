@@ -16,6 +16,7 @@ export type ActiveNavSection =
   | "solutions"
   | "partnerships"
   | "insights"
+  | "venue-and-travel"
   | "none";
 
 export interface BreadcrumbItem {
@@ -110,12 +111,16 @@ export default function PageHero({
             activeSubSlug={activeNav === "partnerships" ? activeSubSlug : undefined}
           />
 
-          <button
-            type="button"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors cursor-pointer"
+          <Link
+            href="/venue-and-travel"
+            className={`text-[13px] uppercase tracking-[0.05em] transition-colors ${
+              activeNav === "venue-and-travel"
+                ? "font-bold text-[#F5A623]"
+                : "font-semibold text-white/90 hover:text-[#F5A623]"
+            }`}
           >
             Venue and Travel
-          </button>
+          </Link>
         </nav>
 
         {/* Right Action: Register Interest */}

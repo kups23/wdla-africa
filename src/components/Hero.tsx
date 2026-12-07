@@ -115,12 +115,12 @@ export default function Hero() {
           </Link>
           <SolutionsDropdown />
           <PartnershipsDropdown />
-          <button
-            type="button"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors cursor-pointer"
+          <Link
+            href="/venue-and-travel"
+            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Venue and Travel
-          </button>
+          </Link>
         </nav>
 
         {/* Right Action: Register Interest */}

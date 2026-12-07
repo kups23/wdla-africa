@@ -144,12 +144,12 @@ export default function RegisterInterestFlow() {
             </Link>
             <SolutionsDropdown variant="light" />
             <PartnershipsDropdown variant="light" />
-            <button
-              type="button"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors cursor-pointer"
+            <Link
+              href="/venue-and-travel"
+              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
             >
               Venue and Travel
-            </button>
+            </Link>
           </nav>
 
           {/* Mobile Menu Toggle */}

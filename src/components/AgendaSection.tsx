@@ -575,9 +575,9 @@ export default function AgendaSection({
             </span>
           </div>
 
-          {/* Accordions */}
+          {/* Accordions (with Lunch and Networking bar between 1st and 2nd accordion) */}
           <div className="space-y-4">
-            {currentDay.groups.map((group) => {
+            {currentDay.groups.map((group, groupIdx) => {
               const isOpen = openAccordion === group.number;
               const currentSlide = slideIndices[group.number] ?? 0;
               const totalSlides = group.sessions.length;
@@ -705,21 +705,22 @@ export default function AgendaSection({
                       </div>
                     </div>
                   )}
+                  {/* Lunch and Networking Bar between 1st and 2nd accordion */}
+                  {groupIdx === 0 && (
+                    <div className="bg-white/45 backdrop-blur-sm rounded-full px-6 py-3 flex items-center gap-4 text-white text-sm sm:text-[15px] font-normal tracking-wide">
+                      <Image
+                        src="/images/doors.png"
+                        alt="Networking"
+                        width={18}
+                        height={20}
+                        className="w-[18px] h-5 object-contain shrink-0"
+                      />
+                      <span>Lunch and Networking</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
-          </div>
-
-          {/* Lunch and Networking Bar */}
-          <div className="bg-white/45 backdrop-blur-sm rounded-full px-6 py-3 flex items-center gap-4 text-white text-sm sm:text-[15px] font-normal tracking-wide">
-            <Image
-              src="/images/doors.png"
-              alt="Networking"
-              width={18}
-              height={20}
-              className="w-[18px] h-5 object-contain shrink-0"
-            />
-            <span>Lunch and Networking</span>
           </div>
 
           {/* Bottom Two Action Buttons */}
