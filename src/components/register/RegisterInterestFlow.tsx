@@ -114,7 +114,7 @@ export default function RegisterInterestFlow() {
     <div className="min-h-screen bg-white flex flex-col">
       {/* 1. Shared White Header (same logo & working menus as rest of site) */}
       <header className="relative z-30 w-full bg-white">
-        <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-10 h-24 flex items-center justify-between">
+        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-10 h-20 sm:h-24 flex items-center justify-between gap-3">
           {/* Left: Crisp Dark Vector Logo */}
           <Link href="/" className="flex items-center shrink-0">
             <Image
@@ -123,22 +123,22 @@ export default function RegisterInterestFlow() {
               width={266}
               height={29}
               priority
-              className="h-6 sm:h-8 w-auto max-w-[205px] sm:max-w-none object-contain"
+              className="h-5 sm:h-6 lg:h-[22px] xl:h-7 2xl:h-8 w-auto max-w-[185px] sm:max-w-none object-contain"
             />
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+          <nav className="hidden lg:flex items-center lg:gap-4 xl:gap-7 2xl:gap-9">
             <Link
               href="/about"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
+              className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-neutral-900 hover:text-[#F5A623] transition-colors"
             >
               About
             </Link>
             <ProgrammeDropdown variant="light" />
             <Link
               href="/speakers"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
+              className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-neutral-900 hover:text-[#F5A623] transition-colors"
             >
               Speakers
             </Link>
@@ -146,7 +146,7 @@ export default function RegisterInterestFlow() {
             <PartnershipsDropdown variant="light" />
             <Link
               href="/venue-and-travel"
-              className="text-[13px] font-semibold uppercase tracking-[0.05em] text-neutral-900 hover:text-[#F5A623] transition-colors"
+              className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-neutral-900 hover:text-[#F5A623] transition-colors"
             >
               Venue and Travel
             </Link>
@@ -225,9 +225,11 @@ export default function RegisterInterestFlow() {
               </p>
 
               <p className="text-sm sm:text-[15px] text-neutral-600 leading-[1.65] font-normal max-w-2xl">
-                This pre-registration signals your interest and puts the proposed dates in
-                your calendar ahead of the wider audience. A formal registration link and
-                more details will follow in the months before the summit.
+                We welcome diverse participation from across Africa and beyond, promoting inclusive
+                representation and meaningful engagement from individuals and institutions shaping
+                the future of work. This pre-registration signals your interest and puts the
+                proposed dates in your calendar ahead of the wider audience. A formal registration
+                link and more details will follow in the months before the summit.
               </p>
             </div>
 

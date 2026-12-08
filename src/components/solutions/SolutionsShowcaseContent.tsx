@@ -24,13 +24,13 @@ const WHAT_IT_IS_CARDS = [
   },
 ];
 
-const FIVE_AREAS_ROW1 = [
+const FIVE_AREAS_GRID = [
   {
     num: "01",
     icon: "/images/solutions/sit1.png",
     title: "Education and Skills",
     description:
-      "Programmes, platforms and approaches that build job-relevant skills.",
+      "Aligning education and skills with labour-market needs while expanding equitable access to STEM, digital and technical learning for girls and women.",
     href: "/solutions/education-and-skills",
     bgClass: "bg-[#FEF3DE]",
     borderClass: "border-[#F5A623]",
@@ -41,7 +41,8 @@ const FIVE_AREAS_ROW1 = [
     num: "02",
     icon: "/images/solutions/sit2.png",
     title: "Jobs and Talent",
-    description: "Solutions that connect people and employers to talent.",
+    description:
+      "Strengthening pathways into employment through internships, apprenticeships and decent work, while addressing barriers to women’s career progression.",
     href: "/solutions/jobs-and-talent",
     bgClass: "bg-[#DBE7FF]",
     borderClass: "border-[#3B82F6]",
@@ -53,39 +54,63 @@ const FIVE_AREAS_ROW1 = [
     icon: "/images/solutions/sit3.png",
     title: "AI and Technology",
     description:
-      "Technologies and tools applied to learning, skills and workforce challenges.",
+      "Exploring how AI and digital technologies can transform learning and careers while advancing women’s participation and addressing gender bias in technology.",
     href: "/solutions/ai-and-tech",
     bgClass: "bg-[#EFE1F5]",
     borderClass: "border-[#7E228B]",
     numColor: "text-[#B693C4]",
     linkColor: "text-[#7E228B]",
   },
-];
-
-const FIVE_AREAS_ROW2 = [
   {
     num: "04",
-    icon: "/images/solutions/sit4.png",
-    title: "University–industry Collaboration",
-    description:
-      "Models that help universities and employers design, teach and hire together.",
-    href: "/solutions/university-industry-collab",
-    bgClass: "bg-[#D8F3DA]",
-    borderClass: "border-[#14A800]",
-    numColor: "text-[#7ACF7C]",
-    linkColor: "text-[#14A800]",
-  },
-  {
-    num: "05",
     icon: "/images/solutions/sit5.png",
     title: "Enterprise and Innovation",
     description:
-      "Approaches that support entrepreneurship, enterprise growth and new markets.",
+      "Promoting entrepreneurship and innovation, with greater opportunities for women to access finance, markets, technology and business networks.",
     href: "/solutions/enterprise-and-innovation",
     bgClass: "bg-[#FCE0F5]",
     borderClass: "border-[#EB2FBD]",
     numColor: "text-[#F099D9]",
     linkColor: "text-[#EB2FBD]",
+  },
+];
+
+const FIFTH_AREA = {
+  num: "05",
+  icon: "/images/solutions/sit4.png",
+  title: "University–industry Collaboration",
+  description:
+    "Building university–employer partnerships that expand equitable access to mentorship, internships, work-based learning and employment opportunities for women and young people.",
+  href: "/solutions/university-industry-collab",
+  bgClass: "bg-[#D8F3DA]",
+  borderClass: "border-[#14A800]",
+  numColor: "text-[#7ACF7C]",
+  linkColor: "text-[#14A800]",
+};
+
+const WOMEN_INNOVATORS_LEFT = [
+  {
+    title: "Women-led Start-ups",
+    subtitle: "Building solutions that work",
+    image: "/images/solutions/pat.png",
+  },
+  {
+    title: "Girls in STEM",
+    subtitle: "Opening doors to technical careers",
+    image: "/images/solutions/pat1.png",
+  },
+];
+
+const WOMEN_INNOVATORS_RIGHT = [
+  {
+    title: "Female Tech Founders",
+    subtitle: "Innovating in technology",
+    image: "/images/solutions/pat2.png",
+  },
+  {
+    title: "Skills, jobs & entrepreneurship",
+    subtitle: "Widening women’s access",
+    image: "/images/solutions/pat3.png",
   },
 ];
 
@@ -287,18 +312,22 @@ export default function SolutionsShowcaseContent() {
       {/* 4. BROWSE THE SHOWCASE: Five areas, One floor. */}
       <section id="five-areas" className="bg-white py-20 sm:py-28 scroll-mt-20">
         <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
-          <div className="mb-12 sm:mb-14">
+          <div className="mb-12 sm:mb-14 max-w-3xl">
             <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-3">
               BROWSE THE SHOWCASE
             </p>
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight mb-4">
               <span className="text-[#F5A623]">Five</span> areas, One floor.
             </h2>
+            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
+              We particularly encourage applications from women-led startups, female technology
+              founders, organisations advancing girls’ participation in STEM.
+            </p>
           </div>
 
-          {/* Row 1: 3 Equal Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-            {FIVE_AREAS_ROW1.map((area) => (
+          {/* 2x2 Grid: 01, 02, 03, 04 matching Solutions Showcase.png */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+            {FIVE_AREAS_GRID.map((area) => (
               <div
                 key={area.num}
                 className={`${area.bgClass} ${area.borderClass} border rounded-[20px] p-7 sm:p-8 flex flex-col justify-between min-h-[250px] transition-transform hover:-translate-y-0.5`}
@@ -324,7 +353,7 @@ export default function SolutionsShowcaseContent() {
                   <h3 className="text-lg sm:text-xl font-bold text-neutral-950 mb-2 leading-snug">
                     {area.title}
                   </h3>
-                  <p className="text-neutral-700 text-sm sm:text-[15px] leading-relaxed font-normal mb-6">
+                  <p className="text-neutral-700 text-sm sm:text-[15px] leading-relaxed font-normal mb-6 max-w-xl">
                     {area.description}
                   </p>
                 </div>
@@ -340,48 +369,144 @@ export default function SolutionsShowcaseContent() {
             ))}
           </div>
 
-          {/* Row 2: 2 Equal Wide Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {FIVE_AREAS_ROW2.map((area) => (
-              <div
-                key={area.num}
-                className={`${area.bgClass} ${area.borderClass} border rounded-[20px] p-7 sm:p-8 flex flex-col justify-between min-h-[240px] transition-transform hover:-translate-y-0.5`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4 mb-6">
-                    <div className="w-12 h-12 relative shrink-0">
-                      <Image
-                        src={area.icon}
-                        alt={area.title}
-                        width={48}
-                        height={48}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <span
-                      className={`${area.numColor} text-4xl sm:text-5xl font-bold tracking-wider leading-none select-none font-heading`}
-                    >
-                      {area.num}
-                    </span>
-                  </div>
+          {/* Full-Width 5th Card: 05 University–industry Collaboration */}
+          <div
+            className={`${FIFTH_AREA.bgClass} ${FIFTH_AREA.borderClass} border rounded-[20px] p-7 sm:p-8 flex flex-col justify-between min-h-[220px] transition-transform hover:-translate-y-0.5`}
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="w-12 h-12 relative shrink-0">
+                  <Image
+                    src={FIFTH_AREA.icon}
+                    alt={FIFTH_AREA.title}
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span
+                  className={`${FIFTH_AREA.numColor} text-4xl sm:text-5xl font-bold tracking-wider leading-none select-none font-heading`}
+                >
+                  {FIFTH_AREA.num}
+                </span>
+              </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-neutral-950 mb-2 leading-snug">
-                    {area.title}
-                  </h3>
-                  <p className="text-neutral-700 text-sm sm:text-[15px] leading-relaxed font-normal mb-6 max-w-md">
-                    {area.description}
-                  </p>
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-950 mb-2 leading-snug">
+                {FIFTH_AREA.title}
+              </h3>
+              <p className="text-neutral-700 text-sm sm:text-[15px] leading-relaxed font-normal mb-6 max-w-3xl">
+                {FIFTH_AREA.description}
+              </p>
+            </div>
+
+            <Link
+              href={FIFTH_AREA.href}
+              className={`${FIFTH_AREA.linkColor} text-xs sm:text-[13px] font-semibold inline-flex items-center gap-2 hover:opacity-80 transition-opacity self-start`}
+            >
+              <span>Area Details</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4b. Where women innovators shape Africa's workforce matching Solutions Showcase.png */}
+      <section className="bg-white py-20 sm:py-24 lg:py-28 border-t border-neutral-200">
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+            {/* Left Column: Heading, Copy & Apply to Exhibit CTA */}
+            <div className="lg:col-span-6">
+              <h2 className="text-3xl sm:text-5xl lg:text-[50px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-6 max-w-xl">
+                Where <span className="text-[#F599D3]">women innovators</span> shape Africa&apos;s
+                workforce
+              </h2>
+              <div className="space-y-5 text-base sm:text-lg text-neutral-700 leading-[1.65] font-normal max-w-xl mb-8">
+                <p>
+                  The WDLA Solutions Showcase highlights innovative solutions in education,
+                  skills, employment, and enterprise across Africa. We especially welcome{" "}
+                  <strong className="font-semibold text-neutral-900">
+                    women-led startups, female tech founders
+                  </strong>
+                  , and innovators advancing{" "}
+                  <strong className="font-semibold text-neutral-900">
+                    girls&apos; participation in STEM
+                  </strong>{" "}
+                  and{" "}
+                  <strong className="font-semibold text-neutral-900">
+                    women&apos;s access to skills, jobs, and entrepreneurship.
+                  </strong>
+                </p>
+                <p>
+                  The Showcase increases visibility for women innovators and strengthens
+                  Africa&apos;s education-to-employment ecosystem.
+                </p>
+              </div>
+              <Link
+                href="/solutions/apply-to-exhibit"
+                className="bg-[#F5A623] hover:bg-[#e09419] text-white font-mono font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center transition-colors shadow-md"
+              >
+                APPLY TO EXHIBIT
+              </Link>
+            </div>
+
+            {/* Right Column: Staggered 2-Col Arch-Topped Cards (pat.png & pat1.png aligned top; pat2.png & pat3.png lower) */}
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 gap-4 sm:gap-5 max-w-[490px] mx-auto lg:ml-auto lg:mr-0">
+                {/* Left Sub-Column: starts aligned on the same line as heading */}
+                <div className="space-y-4 sm:space-y-5">
+                  {WOMEN_INNOVATORS_LEFT.map((card) => (
+                    <article
+                      key={card.title}
+                      className="relative rounded-t-full rounded-b-2xl overflow-hidden aspect-[4/5.2] border border-[#F599D3]/60 shadow-lg bg-neutral-100"
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.title}
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 640px) 48vw, 240px"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-left">
+                        <h3 className="text-sm sm:text-[15px] font-bold text-white leading-snug tracking-tight">
+                          {card.title}
+                        </h3>
+                        <p className="text-[11px] sm:text-xs text-white/90 mt-1 font-normal">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
                 </div>
 
-                <Link
-                  href={area.href}
-                  className={`${area.linkColor} text-xs sm:text-[13px] font-semibold inline-flex items-center gap-2 hover:opacity-80 transition-opacity self-start`}
-                >
-                  <span>Area Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                {/* Right Sub-Column: shifted downward below pat.png */}
+                <div className="space-y-4 sm:space-y-5 mt-12 sm:mt-20">
+                  {WOMEN_INNOVATORS_RIGHT.map((card) => (
+                    <article
+                      key={card.title}
+                      className="relative rounded-t-full rounded-b-2xl overflow-hidden aspect-[4/5.2] border border-[#F599D3]/60 shadow-lg bg-neutral-100"
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.title}
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 640px) 48vw, 240px"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-left">
+                        <h3 className="text-sm sm:text-[15px] font-bold text-white leading-snug tracking-tight">
+                          {card.title}
+                        </h3>
+                        <p className="text-[11px] sm:text-xs text-white/90 mt-1 font-normal">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>

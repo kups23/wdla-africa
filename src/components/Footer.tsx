@@ -22,21 +22,78 @@ export default function Footer() {
               />
             </Link>
             <p className="text-[13px] text-neutral-400 mt-7 mb-7 leading-relaxed max-w-sm font-normal">
-              A continental platform turning education-to-employment challenges into solutions,
-              partnerships and impact.
+              WDLA is committed to advancing inclusive education-to-employment pathways and
+              promoting equitable opportunities for women and men, girls and boys across
+              Africa&apos;s changing workforce.
             </p>
-            <p className="text-[13px] text-neutral-400 mb-2.5">An initiative convened by Nanaade</p>
-            <div className="text-[13px] text-neutral-400 flex items-center gap-3.5">
-              <Link href="https://linkedin.com" target="_blank" className="hover:text-white transition-colors">
-                LinkedIn
+            <p className="text-[13px] text-neutral-400 mb-3.5">An initiative convened by Nanaade</p>
+            <div className="flex items-center gap-3">
+              {/* LinkedIn */}
+              <Link
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Workforce Deal Lab Africa on LinkedIn"
+                className="w-8 h-8 rounded-full border border-white/75 hover:border-[#F5A623] text-white hover:text-[#F5A623] flex items-center justify-center transition-colors"
+              >
+                <svg
+                  className="w-3.5 h-3.5 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.96V17.34H8.34M7.15 9.19A1.38 1.38 0 1 0 7.15 6.43A1.38 1.38 0 0 0 7.15 9.19M18.04 17.34V13.4C18.04 11.29 16.92 10.02 15.16 10.02C13.84 10.02 13.09 10.74 12.74 11.33V10.17H10.37C10.4 10.84 10.37 17.34 10.37 17.34H12.74V13.33C12.74 13.11 12.76 12.9 12.82 12.75C12.99 12.32 13.38 11.88 14.04 11.88C14.9 11.88 15.32 12.53 15.32 13.49V17.34H18.04Z" />
+                </svg>
               </Link>
-              <span>·</span>
-              <Link href="https://x.com" target="_blank" className="hover:text-white transition-colors">
-                X
+
+              {/* Facebook */}
+              <Link
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Workforce Deal Lab Africa on Facebook"
+                className="w-8 h-8 rounded-full border border-white/75 hover:border-[#F5A623] text-white hover:text-[#F5A623] flex items-center justify-center transition-colors"
+              >
+                <svg
+                  className="w-3.5 h-3.5 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" />
+                </svg>
               </Link>
-              <span>·</span>
-              <Link href="https://youtube.com" target="_blank" className="hover:text-white transition-colors">
-                YouTube
+
+              {/* X */}
+              <Link
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Workforce Deal Lab Africa on X"
+                className="w-8 h-8 rounded-full border border-white/75 hover:border-[#F5A623] text-white hover:text-[#F5A623] flex items-center justify-center transition-colors"
+              >
+                <svg
+                  className="w-3.5 h-3.5 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
+                </svg>
+              </Link>
+
+              {/* YouTube */}
+              <Link
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Workforce Deal Lab Africa on YouTube"
+                className="w-8 h-8 rounded-full border border-white/75 hover:border-[#F5A623] text-white hover:text-[#F5A623] flex items-center justify-center transition-colors"
+              >
+                <svg
+                  className="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M21.582 6.186A2.506 2.506 0 0 0 19.818 4.41C18.254 4 12 4 12 4S5.746 4 4.182 4.41A2.506 2.506 0 0 0 2.418 6.186C2 7.756 2 12 2 12S2 16.244 2.418 17.814A2.506 2.506 0 0 0 4.182 19.59C5.746 20 12 20 12 20S18.254 20 19.818 19.59A2.506 2.506 0 0 0 21.582 17.814C22 16.244 22 12 22 12S22 7.756 21.582 6.186ZM10 15.464V8.536L16 12L10 15.464Z" />
+                </svg>
               </Link>
             </div>
           </div>

@@ -85,7 +85,7 @@ export default function Hero() {
       </div>
 
       {/* 1. Transparent Header on Hero */}
-      <header className="relative z-30 w-full px-4 sm:px-8 md:px-10 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-3">
+      <header className="relative z-30 w-full px-4 sm:px-6 lg:px-6 xl:px-10 2xl:px-12 h-20 sm:h-24 flex items-center justify-between gap-2 xl:gap-4">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
@@ -94,22 +94,22 @@ export default function Hero() {
             width={266}
             height={29}
             priority
-            className="h-6 sm:h-8 w-auto max-w-[205px] sm:max-w-none object-contain"
+            className="h-5 sm:h-6 lg:h-[22px] xl:h-7 2xl:h-8 w-auto max-w-[185px] sm:max-w-none object-contain"
           />
         </Link>
 
-        {/* Center: Navigation Links in White */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+        {/* Center: Navigation Links in White (scales down smoothly on smaller desktops to prevent wrapping) */}
+        <nav className="hidden lg:flex items-center lg:gap-3.5 xl:gap-6 2xl:gap-8">
           <Link
             href="/about"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
+            className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-white/90 hover:text-[#F5A623] transition-colors"
           >
             About
           </Link>
           <ProgrammeDropdown />
           <Link
             href="/speakers"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
+            className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Speakers
           </Link>
@@ -117,20 +117,20 @@ export default function Hero() {
           <PartnershipsDropdown />
           <Link
             href="/venue-and-travel"
-            className="text-[13px] font-semibold uppercase tracking-[0.05em] text-white/90 hover:text-[#F5A623] transition-colors"
+            className="lg:text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 text-white/90 hover:text-[#F5A623] transition-colors"
           >
             Venue and Travel
           </Link>
         </nav>
 
         {/* Right Action: Register Interest */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-2 shadow-md"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
           >
             Register Interest
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
         </div>
 
@@ -155,12 +155,7 @@ export default function Hero() {
       />
 
       {/* 2. Hero Center Content */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-12 pb-16 text-center">
-        {/* Eyebrow */}
-        <p className="text-[11px] sm:text-xs font-medium tracking-[0.22em] text-white/95 uppercase mb-5">
-          WORKFORCE DEAL LAB AFRICA
-        </p>
-
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-14 sm:pt-16 pb-16 text-center">
         {/* Main Headline */}
         <h1 className="text-[clamp(1.5rem,3.6vw,3.35rem)] font-bold text-white tracking-tight leading-[1.12] mb-5 max-w-7xl mx-auto uppercase">
           THE EDUCATION-TO-EMPLOYMENT <br className="hidden sm:inline" />

@@ -21,7 +21,7 @@ export default function SolutionsDropdown({
     <div className="relative group flex items-center">
       <Link
         href="/solutions"
-        className={`text-[13px] uppercase tracking-[0.05em] transition-colors flex items-center gap-1 py-2 ${
+        className={`lg:text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors flex items-center gap-1 py-2 ${
           active
             ? "font-bold text-[#F5A623]"
             : isLight

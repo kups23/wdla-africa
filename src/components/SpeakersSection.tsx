@@ -2,80 +2,78 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+const SPEAKER_PLACEHOLDERS = [
+  {
+    title: "Practitioners",
+    description: "People working directly on the move from education to employment.",
+  },
+  {
+    title: "Researchers",
+    description:
+      "People studying education-to-employment challenges, with practical experience of them.",
+  },
+  {
+    title: "Institutional Leaders",
+    description: "Leaders of institutions with first-hand experience of these challenges.",
+  },
+];
+
 export default function SpeakersSection() {
   return (
-    <section id="speakers" className="bg-white pt-28 pb-14">
-      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
-        {/* Top Button */}
-        <div className="flex justify-end mb-6">
-          <Link
-            href="/speakers#express-interest-speaker"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-all shadow-sm"
-          >
-            Become a Speaker
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+    <section id="speakers" className="bg-white pt-24 sm:pt-28 pb-0">
+      <div className="relative overflow-hidden pb-20 sm:pb-24">
+        {/* Decorative Rings on Left matching Speakers - Empty state.png */}
+        <div className="absolute -left-24 sm:-left-28 bottom-4 sm:bottom-0 w-[340px] sm:w-[440px] h-[300px] sm:h-[380px] pointer-events-none select-none opacity-85 z-0">
+          <Image
+            src="/images/about/aboutring.png"
+            alt="Decorative Ring Accent"
+            width={440}
+            height={380}
+            className="w-full h-full object-contain"
+          />
         </div>
 
-        {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
-          {/* Left Column: Heading, Graphic Overlay (back.png), and Description */}
-          <div className="lg:col-span-5 relative">
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] mb-8 tracking-tight">
-              Meet Our <span className="text-[#F5A623]">Special</span> <br />
-              Speakers
-            </h2>
+        <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left Column: Speakers Coming Soon + Copy + Register Interest */}
+            <div className="lg:col-span-5 pt-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-6">
+                Speakers <br />
+                <span className="text-[#F5A623]">Coming Soon</span>
+              </h2>
 
-            {/* Subtitle container with back.png overlay behind text */}
-            <div className="relative py-4 pr-4">
-              {/* Overlay graphic behind text with small blur as requested */}
-              <div className="absolute -left-6 -top-10 w-72 h-72 pointer-events-none select-none opacity-85">
-                <Image
-                  src="/images/back.png"
-                  alt="Graphic accent"
-                  width={280}
-                  height={280}
-                  className="object-contain"
-                />
-              </div>
-
-              <p className="relative z-10 text-neutral-700 text-lg sm:text-xl leading-relaxed mb-8 max-w-lg font-normal">
-                Join us as industry experts and thougth leaders share valuable insights, innovative
-                ideas, and real-world experiences shaping the future of their respective fields.
+              <p className="text-neutral-600 text-lg sm:text-xl leading-relaxed mb-8 max-w-md font-normal">
+                We&apos;re putting the lineup together. Register your interest to hear when the
+                first speakers are announced.
               </p>
 
               <Link
-                href="/speakers"
-                className="relative z-10 text-base font-bold text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors"
+                href="/register-interest"
+                className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
               >
-                View All Speakers
+                Register Interest
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
 
-          {/* Right Column: 6 Speaker Cards using meet.jpg */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {[...Array(6)].map((_, idx) => (
-                <div
-                  key={idx}
-                  className="relative rounded-2xl overflow-hidden aspect-[3/4] shadow-md group"
+            {/* Right Column: 3 Stacked Coming Soon Speaker Cards */}
+            <div className="lg:col-span-7 space-y-5">
+              {SPEAKER_PLACEHOLDERS.map((item) => (
+                <article
+                  key={item.title}
+                  className="bg-[#F7F6F1] rounded-2xl px-7 sm:px-9 py-8 sm:py-9"
                 >
-                  <Image
-                    src="/images/meet.jpg"
-                    alt="Divine Festus - CEO & Founder"
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                  {/* Bottom Gradient Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1F33] via-[#0B1F33]/80 to-transparent p-5 text-center flex flex-col items-center justify-end">
-                    <h4 className="text-lg font-bold text-white mb-0.5">Divine Festus</h4>
-                    <p className="text-xs text-neutral-300 mb-2.5">CEO & Founder</p>
-                    <div className="w-10 h-0.5 bg-[#F5A623] rounded-full" />
-                  </div>
-                </div>
+                  <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B1F33] mb-3">
+                    TO BE ANNOUNCED
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F33] tracking-tight mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                  <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-5" />
+                </article>
               ))}
             </div>
           </div>

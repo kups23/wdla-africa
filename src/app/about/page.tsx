@@ -4,6 +4,7 @@ import AboutIntro from "@/components/about/AboutIntro";
 import AboutMoreThanConference from "@/components/about/AboutMoreThanConference";
 import AboutChallengeCards from "@/components/about/AboutChallengeCards";
 import AboutGoalAndObjectives from "@/components/about/AboutGoalAndObjectives";
+import AboutGenderEquality from "@/components/about/AboutGenderEquality";
 import AboutThemes from "@/components/about/AboutThemes";
 import AboutFormat from "@/components/about/AboutFormat";
 import AboutConvenor from "@/components/about/AboutConvenor";
@@ -32,8 +33,11 @@ export default function AboutPage() {
         {/* 4. B · The challenge (4 connected gap pastel cards with dual icons) */}
         <AboutChallengeCards />
 
-        {/* 5. C · Our Goal & D · What the summit sets out to do (7-point numbered list) */}
+        {/* 5. C · Our Goal & D · What the summit sets out to do (8-point numbered list) */}
         <AboutGoalAndObjectives />
+
+        {/* 5b. Cross-Cutting Summit Objective: Gender Equality and Inclusive Participation */}
+        <AboutGenderEquality />
 
         {/* 6. E · Key areas of focus (Six themes, one conversation: 6 pastel themed cards) */}
         <AboutThemes />

@@ -3,14 +3,23 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-const SPEAKERS = Array.from({ length: 9 }, (_, i) => ({
-  id: i + 1,
-  name: "Divine Festus",
-  role: "CEO & Founder of MoneyLabs",
-  image: "/images/meet.jpg",
-}));
+const SPEAKER_PLACEHOLDERS = [
+  {
+    title: "Practitioners",
+    description: "People working directly on the move from education to employment.",
+  },
+  {
+    title: "Researchers",
+    description:
+      "People studying education-to-employment challenges, with practical experience of them.",
+  },
+  {
+    title: "Institutional Leaders",
+    description: "Leaders of institutions with first-hand experience of these challenges.",
+  },
+];
 
 const WHAT_WE_LOOK_FOR = [
   "Practical experience of education-to-employment challenges",
@@ -28,7 +37,6 @@ const SPEAKER_CATEGORIES = [
 ];
 
 export default function SpeakersContent() {
-  const [activeSpeakerId, setActiveSpeakerId] = useState<number | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -46,149 +54,82 @@ export default function SpeakersContent() {
 
   return (
     <>
-      {/* 2. Intro + 3x3 Speaker Cards Grid with Hover Social Overlay */}
-      <section className="relative bg-white py-20 sm:py-28 overflow-hidden">
-        {/* Top-Right Decorative Ring */}
-        <div className="absolute -right-24 sm:-right-32 lg:-right-36 -top-20 sm:-top-24 lg:-top-28 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0 rotate-180">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Top Right"
-            width={620}
-            height={430}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        {/* Left Accent Ring behind Speaker Cards */}
-        <div className="absolute -left-28 sm:-left-36 top-[460px] w-[420px] sm:w-[520px] h-[300px] sm:h-[380px] pointer-events-none select-none opacity-80 z-0">
+      {/* 2. Speakers Coming Soon Empty State matching Speakers - Empty state.png */}
+      <section className="relative bg-white pt-20 sm:pt-28 pb-0 overflow-hidden">
+        {/* Left Decorative Ring behind Speaker Cards */}
+        <div className="absolute -left-24 sm:-left-28 top-[320px] sm:top-[360px] w-[360px] sm:w-[460px] h-[320px] sm:h-[400px] pointer-events-none select-none opacity-85 z-0">
           <Image
             src="/images/about/aboutring.png"
             alt="Decorative Ring Left"
-            width={520}
-            height={380}
+            width={460}
+            height={400}
             className="w-full h-full object-contain"
           />
         </div>
 
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
-          {/* Centered Heading */}
-          <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-16">
-            <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-neutral-900 leading-[1.1] tracking-tight mb-5">
-              Meet the voices shaping the <br />
-              <span className="text-[#F5A623]">conversation.</span>
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10 pb-20 sm:pb-24">
+          {/* Centered Heading & Gender Representation Lead */}
+          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-5">
+              Speakers <br />
+              <span className="text-[#F5A623]">Coming Soon</span>
             </h2>
-            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-2xl mx-auto">
-              Facilitated working sessions bringing together selected institutions to
-              explore shared challenges, develop collaboration opportunities and advance
-              practical follow-through.
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-3xl mx-auto mb-7">
+              Workforce Deal Lab Africa promotes meaningful gender representation, ensuring
+              women&apos;s leadership, expertise and perspectives are reflected across all
+              sessions and programme activities. We&apos;re putting the lineup together. Register
+              your interest to hear when the first speakers are announced.
             </p>
+            <Link
+              href="/register-interest"
+              className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
+            >
+              Register Interest
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          {/* 3x3 Speaker Cards Grid */}
-          <div className="max-w-[1260px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
-            {SPEAKERS.map((speaker) => {
-              const isActive = activeSpeakerId === speaker.id;
-              return (
-                <div
-                  key={speaker.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isActive}
-                  aria-label={`Toggle social links for ${speaker.name}`}
-                  onClick={() =>
-                    setActiveSpeakerId((prev) =>
-                      prev === speaker.id ? null : speaker.id
-                    )
-                  }
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveSpeakerId((prev) =>
-                        prev === speaker.id ? null : speaker.id
-                      );
-                    }
-                  }}
-                  className="relative rounded-[20px] overflow-hidden aspect-[4/4.6] bg-neutral-200 shadow-md group cursor-pointer select-none"
-                >
-                  <Image
-                    src={speaker.image}
-                    alt={speaker.name}
-                    fill
-                    className={`object-cover object-top transition-all duration-300 group-hover:scale-105 group-hover:blur-[4px] ${
-                      isActive ? "scale-105 blur-[4px]" : ""
-                    }`}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+          {/* 3 Centered Stacked Coming Soon Cards */}
+          <div className="max-w-[740px] mx-auto space-y-5">
+            {SPEAKER_PLACEHOLDERS.map((item) => (
+              <article
+                key={item.title}
+                className="bg-[#F7F6F1] rounded-2xl px-7 sm:px-10 py-8 sm:py-9 text-left"
+              >
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B1F33] mb-3">
+                  TO BE ANNOUNCED
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F33] tracking-tight mb-2.5">
+                  {item.title}
+                </h3>
+                <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed font-normal">
+                  {item.description}
+                </p>
+                <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-5" />
+              </article>
+            ))}
+          </div>
+        </div>
 
-                  {/* Hover (Desktop) & Tap-to-Toggle (Mobile) Blur Overlay with yi.png, yi2.png, yi3.png */}
-                  <div
-                    className={`absolute inset-0 bg-[#0B1F33]/55 transition-opacity duration-300 flex items-center justify-center gap-5 z-10 ${
-                      isActive
-                        ? "opacity-100 pointer-events-auto"
-                        : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
-                    }`}
-                  >
-                    <Link
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${speaker.name} on LinkedIn`}
-                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
-                    >
-                      <Image
-                        src="/images/program/yi.png"
-                        alt="LinkedIn"
-                        width={56}
-                        height={56}
-                        className="w-13 h-13 object-contain"
-                      />
-                    </Link>
-                    <Link
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${speaker.name} on Facebook`}
-                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
-                    >
-                      <Image
-                        src="/images/program/yi2.png"
-                        alt="Facebook"
-                        width={56}
-                        height={56}
-                        className="w-13 h-13 object-contain"
-                      />
-                    </Link>
-                    <Link
-                      href="https://x.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${speaker.name} on X`}
-                      className="w-14 h-14 flex items-center justify-center transition-transform hover:scale-110"
-                    >
-                      <Image
-                        src="/images/program/yi3.png"
-                        alt="X"
-                        width={56}
-                        height={56}
-                        className="w-13 h-13 object-contain"
-                      />
-                    </Link>
-                  </div>
-
-                  {/* Bottom Gradient Nameplate */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1F33] via-[#0B1F33]/85 to-transparent pt-14 pb-6 px-5 text-center flex flex-col items-center justify-end z-20 pointer-events-none">
-                    <h3 className="text-lg font-bold text-white mb-0.5">
-                      {speaker.name}
-                    </h3>
-                    <p className="text-xs text-neutral-300 mb-3">{speaker.role}</p>
-                    <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full" />
-                  </div>
-                </div>
-              );
-            })}
+        {/* Full-Width Dark Callout Banner */}
+        <div className="w-full bg-[#0B1F33] text-white">
+          <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 tracking-tight">
+                Speak at Workforce Deal Lab Africa
+              </h3>
+              <p className="text-neutral-300 text-[15px] max-w-3xl leading-relaxed font-normal">
+                Practitioners, researchers and institutional leaders with practical experience of
+                education-to-employment challenges are invited to express interest.
+              </p>
+            </div>
+            <Link
+              href="#express-interest-speaker"
+              className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
+            >
+              Express Interest to Speak
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>

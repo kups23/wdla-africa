@@ -119,17 +119,15 @@ export default function MainConferencePage() {
               </div>
 
               <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-[560px] pb-4 sm:pb-8">
-                  <div className="relative w-[300px] sm:w-[355px] lg:w-[375px] aspect-[395/593] mx-auto sm:mr-0 sm:ml-auto rounded-2xl overflow-hidden shadow-lg">
-                    <Image
-                      src="/images/program/pr.png"
-                      alt="Main Conference"
-                      fill
-                      className="object-cover object-center"
-                      sizes="(max-width: 640px) 300px, 375px"
-                    />
-                  </div>
-                  <div className="relative sm:absolute sm:left-0 sm:bottom-0 -mt-12 sm:mt-0 mx-auto sm:mx-0 w-full max-w-[380px] bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.14)] border border-neutral-200/90 z-20">
+                <div className="relative w-full max-w-[430px] sm:max-w-[460px] min-h-[500px] sm:min-h-[560px] rounded-t-full rounded-b-[24px] overflow-hidden shadow-xl flex flex-col justify-end p-5 sm:p-6">
+                  <Image
+                    src="/images/program/pr.png"
+                    alt="Main Conference"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 640px) 100vw, 460px"
+                  />
+                  <div className="relative z-10 w-full bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.18)] border border-neutral-200/80">
                     <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.1em] mb-3">
                       COMPONENT 01 OF 03
                     </p>

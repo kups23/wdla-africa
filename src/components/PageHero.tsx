@@ -59,7 +59,7 @@ export default function PageHero({
       </div>
 
       {/* 1. Transparent Header on Hero */}
-      <header className="relative z-30 w-full px-4 sm:px-8 md:px-10 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-3">
+      <header className="relative z-30 w-full px-4 sm:px-6 lg:px-6 xl:px-10 2xl:px-12 h-20 sm:h-24 flex items-center justify-between gap-2 xl:gap-4">
         {/* Left: Crisp Vector Brand Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
@@ -68,15 +68,15 @@ export default function PageHero({
             width={266}
             height={29}
             priority
-            className="h-6 sm:h-8 w-auto max-w-[205px] sm:max-w-none object-contain"
+            className="h-5 sm:h-6 lg:h-[22px] xl:h-7 2xl:h-8 w-auto max-w-[185px] sm:max-w-none object-contain"
           />
         </Link>
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+        {/* Center: Navigation Links (scales down smoothly on smaller desktops to prevent wrapping) */}
+        <nav className="hidden lg:flex items-center lg:gap-3.5 xl:gap-6 2xl:gap-8">
           <Link
             href="/about"
-            className={`text-[13px] uppercase tracking-[0.05em] transition-colors ${
+            className={`lg:text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors ${
               activeNav === "about"
                 ? "font-bold text-[#F5A623]"
                 : "font-semibold text-white/90 hover:text-[#F5A623]"
@@ -92,7 +92,7 @@ export default function PageHero({
 
           <Link
             href="/speakers"
-            className={`text-[13px] uppercase tracking-[0.05em] transition-colors ${
+            className={`lg:text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors ${
               activeNav === "speakers"
                 ? "font-bold text-[#F5A623]"
                 : "font-semibold text-white/90 hover:text-[#F5A623]"
@@ -113,7 +113,7 @@ export default function PageHero({
 
           <Link
             href="/venue-and-travel"
-            className={`text-[13px] uppercase tracking-[0.05em] transition-colors ${
+            className={`lg:text-[11px] xl:text-[12px] 2xl:text-[13px] uppercase tracking-[0.03em] xl:tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors ${
               activeNav === "venue-and-travel"
                 ? "font-bold text-[#F5A623]"
                 : "font-semibold text-white/90 hover:text-[#F5A623]"
@@ -127,10 +127,10 @@ export default function PageHero({
         <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-5 lg:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-2 shadow-md"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
           >
             Register Interest
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
         </div>
 

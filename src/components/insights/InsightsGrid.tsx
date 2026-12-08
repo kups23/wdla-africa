@@ -1,63 +1,20 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-interface InsightArticle {
-  image: string;
-  category: string;
-  date: string;
-  title: string;
-  excerpt: string;
-}
-
-const BASE_INSIGHTS: InsightArticle[] = [
+const COMING_SOON_INSIGHTS = [
   {
-    image: "/images/beyound.png",
-    category: "WORKFORCE INSIGHTS",
-    date: "18 SEPTEMBER 2026",
-    title: "Beyond credentials: building pathways to meaningful work",
-    excerpt:
-      "What would it take to build stronger transitions between learning, skills and opportunity across Africa?",
+    title: "Workforce insights",
+    description: "Pathways from learning to meaningful work.",
   },
   {
-    image: "/images/ai.png",
-    category: "AI AND THE FUTURE OF WORK",
-    date: "04 SEPTEMBER 2026",
-    title: "AI is changing work. Skills systems must change with it.",
-    excerpt:
-      "A practical look at how institutions can prepare learners and workers for technology-enabled economies.",
+    title: "AI and the future of work",
+    description: "How skills systems can respond to changing work.",
   },
   {
-    image: "/images/nairobi.png",
-    category: "SUMMIT ANNOUNCEMENTS",
-    date: "22 AUGUST 2026",
-    title: "Why Nairobi is a natural meeting point for workforce innovation",
-    excerpt:
-      "A city where policy, enterprise, education and an ambitious technology ecosystem meet.",
+    title: "Employer perspectives",
+    description: "The skills and partnerships employers look for.",
   },
   {
-    image: "/images/nairobi.png",
-    category: "EMPLOYER PERSPECTIVES",
-    date: "08 AUGUST 2026",
-    title: "What employers expect from education institutions",
-    excerpt:
-      "Employer perspectives on the skills and partnerships that make education more relevant to work.",
+    title: "Summit announcements",
+    description: "Updates on the programme, speakers and partners.",
   },
-];
-
-// Row 1: Cards 1, 2, 3, 4 (exact homepage order)
-// Row 2: Cards 3, 4, 1, 2 (last two first, first two last)
-// Row 3: Card 2 (single card in first column matching mockup)
-const ALL_ARTICLES: InsightArticle[] = [
-  BASE_INSIGHTS[0],
-  BASE_INSIGHTS[1],
-  BASE_INSIGHTS[2],
-  BASE_INSIGHTS[3],
-  BASE_INSIGHTS[2],
-  BASE_INSIGHTS[3],
-  BASE_INSIGHTS[0],
-  BASE_INSIGHTS[1],
-  BASE_INSIGHTS[1],
 ];
 
 export default function InsightsGrid() {
@@ -65,8 +22,8 @@ export default function InsightsGrid() {
     <section className="bg-white py-20 sm:py-28">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Section Heading */}
-        <div className="max-w-2xl mb-14 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-900 leading-[1.12] tracking-tight mb-4">
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-950 leading-[1.12] tracking-tight mb-4">
             <span className="text-[#F5A623]">Articles</span> and Announcements.
           </h2>
           <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
@@ -75,45 +32,28 @@ export default function InsightsGrid() {
           </p>
         </div>
 
-        {/* 9 Article Cards in 4-Column Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-16">
-          {ALL_ARTICLES.map((item, idx) => (
-            <article key={idx} className="flex flex-col group">
-              {/* Thumbnail */}
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-              </div>
+        {/* Empty State Notice */}
+        <p className="text-sm sm:text-base font-bold text-[#0B1F33] mb-7">
+          No articles published yet. Here’s what we’ll be covering.
+        </p>
 
-              {/* Meta: Bold Category — Muted Date */}
-              <p className="text-[11px] font-bold tracking-[0.08em] uppercase mt-5 mb-2.5">
-                <span className="text-neutral-900">{item.category}</span>
-                <span className="text-neutral-400 font-medium"> — {item.date}</span>
+        {/* 4 Coming Soon Cards matching Insights empty state */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {COMING_SOON_INSIGHTS.map((item) => (
+            <article
+              key={item.title}
+              className="bg-[#F7F6F1] px-7 py-8 sm:px-8 sm:py-9 flex flex-col justify-start min-h-[250px]"
+            >
+              <p className="text-[11px] font-bold text-[#0B1F33] tracking-[0.08em] uppercase mb-5">
+                COMING SOON
               </p>
-
-              {/* Title (Syne via global h3 rule) */}
-              <h3 className="text-xl font-bold text-neutral-900 mb-3 leading-snug group-hover:text-[#F5A623] transition-colors">
+              <h3 className="text-2xl sm:text-[26px] font-normal text-neutral-950 leading-[1.2] tracking-tight mb-4">
                 {item.title}
               </h3>
-
-              {/* Excerpt */}
-              <p className="text-neutral-500 text-[13px] sm:text-sm leading-relaxed mb-5 flex-1 font-normal">
-                {item.excerpt}
+              <p className="text-neutral-600 text-sm leading-relaxed font-normal">
+                {item.description}
               </p>
-
-              {/* Read More */}
-              <Link
-                href="#subscribe-insights"
-                className="text-xs uppercase font-bold tracking-[0.1em] text-neutral-900 inline-flex items-center gap-2 group-hover:text-[#F5A623] transition-colors self-start border-b border-neutral-900 group-hover:border-[#F5A623] pb-1"
-              >
-                Read More
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-6" />
             </article>
           ))}
         </div>

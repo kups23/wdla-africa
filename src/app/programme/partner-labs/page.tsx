@@ -56,6 +56,15 @@ const LAB_STEPS = [
   },
 ];
 
+const COLLABORATION_AREAS = [
+  "Expanding women’s access to internships, apprenticeships and graduate recruitment.",
+  "Strengthening mentorship and career development opportunities for female students and graduates.",
+  "Increasing girls’ and young women’s participation in STEM, AI and digital skills.",
+  "Supporting women’s entry into traditionally male-dominated sectors, including cybersecurity, manufacturing, engineering and technology.",
+  "Strengthening support for women-led enterprises and access to markets.",
+  "Improving how institutions track women’s transitioning from education to employment.",
+];
+
 export default function PartnerLabsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -123,17 +132,15 @@ export default function PartnerLabsPage() {
               </div>
 
               <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-[560px] pb-4 sm:pb-8">
-                  <div className="relative w-[300px] sm:w-[355px] lg:w-[375px] aspect-[395/593] mx-auto sm:mr-0 sm:ml-auto rounded-2xl overflow-hidden shadow-lg">
-                    <Image
-                      src="/images/program/la.png"
-                      alt="Partner Labs"
-                      fill
-                      className="object-cover object-center"
-                      sizes="(max-width: 640px) 300px, 375px"
-                    />
-                  </div>
-                  <div className="relative sm:absolute sm:left-0 sm:bottom-0 -mt-12 sm:mt-0 mx-auto sm:mx-0 w-full max-w-[380px] bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.14)] border border-neutral-200/90 z-20">
+                <div className="relative w-full max-w-[430px] sm:max-w-[460px] min-h-[500px] sm:min-h-[560px] rounded-t-full rounded-b-[24px] overflow-hidden shadow-xl flex flex-col justify-end p-5 sm:p-6">
+                  <Image
+                    src="/images/program/la.png"
+                    alt="Partner Labs"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 640px) 100vw, 460px"
+                  />
+                  <div className="relative z-10 w-full bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.18)] border border-neutral-200/80">
                     <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.1em] mb-3">
                       COMPONENT 03 OF 03
                     </p>
@@ -145,6 +152,113 @@ export default function PartnerLabsPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2b. FEATURED PARTNER LABS: Building Stronger Education-to-Employment Pathways for Women and Girls */}
+        <section className="bg-[#FEF0F9] py-20 sm:py-24 overflow-x-clip">
+          <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
+            {/* Header */}
+            <div className="max-w-3xl mb-12">
+              <p className="text-xs font-mono font-semibold text-[#7D9B93] uppercase tracking-[0.14em] mb-4">
+                FEATURED PARTNER LABS
+              </p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-neutral-950 leading-[1.1] tracking-tight">
+                Building Stronger <br />
+                Education-to-Employment <br />
+                Pathways for <span className="text-[#F599D3]">Women and Girls</span>
+              </h2>
+            </div>
+
+            {/* Middle 2-Col Cards: THE CHALLENGE (purple) & AREAS FOR COLLABORATION (white) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+              {/* Left: Purple Gradient Card */}
+              <div className="lg:col-span-5 relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#8E43A4] via-[#A048AB] to-[#B84BB8] text-white p-8 sm:p-10 shadow-lg flex flex-col justify-between">
+                {/* Decorative Bottom-Right Semi-Circle Ring */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -bottom-14 w-56 h-56 rounded-full border-[22px] border-[#F599D3]/35"
+                />
+                <div className="relative z-10">
+                  <p className="text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-white mb-6">
+                    THE CHALLENGE
+                  </p>
+                  <div className="space-y-6 text-base sm:text-lg text-white/95 leading-relaxed font-normal">
+                    <p>
+                      Despite progress in education and skills development, many women and girls
+                      continue to face barriers in accessing technical skills, internships,
+                      employment, entrepreneurship and career advancement.
+                    </p>
+                    <p>
+                      This Partner Lab will bring together universities, employers, technology
+                      providers and organisations working on gender equality to explore practical
+                      approaches to addressing these challenges.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: White Card with 6 Pink Collaboration Pills */}
+              <div className="lg:col-span-7 bg-white rounded-[22px] border border-[#C67AD6]/70 p-6 sm:p-8 shadow-md">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#9A3FA8] mb-5">
+                  AREAS FOR COLLABORATION
+                </p>
+
+                <ul className="space-y-3.5">
+                  {COLLABORATION_AREAS.map((area) => (
+                    <li
+                      key={area}
+                      className="rounded-2xl border border-[#F599D3] bg-[#FFF4FA] px-5 py-3.5 flex items-center gap-4 text-sm text-neutral-800 leading-snug"
+                    >
+                      <span
+                        className="w-4 h-4 rounded-full bg-[#F599D3]/35 flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-[#F599D3]" />
+                      </span>
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Bottom Full-Width White Card: INTENDED OUTCOMES */}
+            <div className="bg-white rounded-[22px] p-7 sm:p-9 shadow-md border border-neutral-200/70">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#9A3FA8] mb-3">
+                INTENDED OUTCOMES
+              </p>
+              <p className="text-base sm:text-lg font-medium text-neutral-950 mb-6">
+                The Partner Lab will seek to advance practical commitments such as:
+              </p>
+
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <span className="inline-flex items-center rounded-xl border-2 border-dashed border-neutral-800 px-5 py-3 text-xs sm:text-sm font-medium text-neutral-900 -rotate-[1.5deg]">
+                    Employer-supported internships
+                  </span>
+                  <span className="inline-flex items-center rounded-xl border-2 border-dashed border-[#F599D3] px-5 py-3 text-xs sm:text-sm font-medium text-neutral-900 rotate-[1deg]">
+                    University–industry mentorship programmes
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <span className="inline-flex items-center rounded-xl border-2 border-dashed border-neutral-800 px-5 py-3 text-xs sm:text-sm font-medium text-neutral-900 -rotate-[1deg]">
+                    Targeted skills development
+                  </span>
+                  <span className="inline-flex items-center rounded-xl border-2 border-dashed border-[#F599D3] px-5 py-3 text-xs sm:text-sm font-medium text-neutral-900">
+                    Recruitment pathways
+                  </span>
+                  <span className="inline-flex items-center rounded-xl border-2 border-dashed border-neutral-800 px-5 py-3 text-xs sm:text-sm font-medium text-neutral-900 -rotate-[1.5deg]">
+                    Collaborative initiatives
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm font-mono text-neutral-600 mt-7">
+                ...that improve women&apos;s economic participation.
+              </p>
             </div>
           </div>
         </section>

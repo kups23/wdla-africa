@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import WhySection from "@/components/WhySection";
 import SignatureComponents from "@/components/SignatureComponents";
+import CrossCuttingCommitment from "@/components/CrossCuttingCommitment";
 import WhoShouldAttend from "@/components/WhoShouldAttend";
 import PartnershipSection from "@/components/PartnershipSection";
 import AgendaSection from "@/components/AgendaSection";
@@ -23,6 +24,9 @@ export default function HomePage() {
 
         {/* 3. Three Signature Components (Cards 01, 02, 03) */}
         <SignatureComponents />
+
+        {/* 3b. A Cross-Cutting Commitment (Gender Equality & Women's Economic Participation) */}
+        <CrossCuttingCommitment />
 
         {/* 4. Who Should Attend the Summit */}
         <WhoShouldAttend />

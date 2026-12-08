@@ -30,6 +30,10 @@ const rightObjectives = [
     num: "07",
     text: "Elevate research, evidence and practical experience.",
   },
+  {
+    num: "08",
+    text: "Advance gender equality and women’s economic participation.",
+  },
 ];
 
 export default function AboutGoalAndObjectives() {
