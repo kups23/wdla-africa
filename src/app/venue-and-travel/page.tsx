@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import PartnerHotelsGrid from "@/components/venue/PartnerHotelsGrid";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -318,7 +317,7 @@ export default function VenueAndTravelPage() {
         <section className="bg-white py-24 sm:py-28">
           <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
             {/* Top 2-Col Header */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
                 <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 leading-[1.08] tracking-tight">
                   Partner hotels, <br />
@@ -332,9 +331,6 @@ export default function VenueAndTravelPage() {
                 </p>
               </div>
             </div>
-
-            {/* 2x2 Partner Hotel Cards Grid */}
-            <PartnerHotelsGrid />
           </div>
         </section>
 

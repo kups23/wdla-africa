@@ -155,7 +155,7 @@ export default function Hero() {
       />
 
       {/* 2. Hero Center Content */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-14 sm:pt-16 pb-16 text-center">
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-14 sm:pt-16 pb-20 sm:pb-24 text-center">
         {/* Main Headline */}
         <h1 className="text-[clamp(1.5rem,3.6vw,3.35rem)] font-bold text-white tracking-tight leading-[1.12] mb-5 max-w-7xl mx-auto uppercase">
           THE EDUCATION-TO-EMPLOYMENT <br className="hidden sm:inline" />
@@ -259,7 +259,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* 3. Gold Scrolling Logos Bar at Hero Bottom - Infinite Unending Marquee */}
+      {/* 3. Gold Scrolling Logos Bar hidden per request */}
+      {false && (
       <div className="relative z-10 w-full bg-[#F5A623] h-[68px] sm:h-[76px] md:h-[80px] flex items-center overflow-hidden shadow-inner">
         <div className="flex w-max animate-marquee">
           {/* First track */}
@@ -302,6 +303,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }
