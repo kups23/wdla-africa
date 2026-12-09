@@ -3,8 +3,12 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
-import { submitSiteForm } from "@/lib/submitForm";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const SPEAKER_PLACEHOLDERS = [
   {
@@ -43,6 +47,7 @@ export default function SpeakersContent() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [gender, setGender] = useState<GenderOption | "">("");
   const [orgRole, setOrgRole] = useState("");
   const [category, setCategory] = useState("");
   const [topic, setTopic] = useState("");
@@ -53,7 +58,8 @@ export default function SpeakersContent() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !consent || isSubmitting) return;
+    if (!fullName.trim() || !email.trim() || !gender || !consent || isSubmitting)
+      return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -64,14 +70,20 @@ export default function SpeakersContent() {
         senderName: fullName.trim(),
         senderEmail: email.trim(),
         sourcePath: "/speakers",
+        gender,
+        agreedToTerms: consent,
         fields: [
           { label: "Full Name", value: fullName.trim() },
           { label: "Email Address", value: email.trim() },
+          { label: "Gender", value: gender },
           { label: "Phone Number", value: phone.trim() },
           { label: "Organisation and Role", value: orgRole.trim() },
           { label: "Speaker Category", value: category || "Not specified" },
           { label: "Proposed Topic / Contribution", value: topic.trim() },
-          { label: "Privacy Consent", value: "Agreed" },
+          {
+            label: "Terms and Privacy Policy Consent",
+            value: "Agreed to Terms and Conditions and Privacy Policy",
+          },
         ],
       });
 
@@ -215,6 +227,7 @@ export default function SpeakersContent() {
                       setFullName("");
                       setEmail("");
                       setPhone("");
+                      setGender("");
                       setOrgRole("");
                       setCategory("");
                       setTopic("");
@@ -269,6 +282,41 @@ export default function SpeakersContent() {
                         className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
                       />
                     </div>
+                    <div>
+                      <label
+                        htmlFor="speaker-gender"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Gender <span className="text-[#F5A623]">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="speaker-gender"
+                          required
+                          value={gender}
+                          onChange={(e) =>
+                            setGender(e.target.value as GenderOption | "")
+                          }
+                          className={`w-full appearance-none rounded-lg bg-white px-4 py-3.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] cursor-pointer ${
+                            gender ? "text-neutral-900" : "text-neutral-500"
+                          }`}
+                        >
+                          <option value="" disabled>
+                            Select...
+                          </option>
+                          {GENDER_OPTIONS.map((opt) => (
+                            <option
+                              key={opt}
+                              value={opt}
+                              className="text-neutral-900"
+                            >
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
+                    </div>
                   </div>
 
                   <div>
@@ -314,16 +362,36 @@ export default function SpeakersContent() {
                     />
                   </div>
 
-                  <label className="flex items-center gap-3 text-xs sm:text-sm text-white/90 cursor-pointer pt-1">
+                  <label className="flex items-start gap-3 text-xs sm:text-sm text-white/90 cursor-pointer pt-1 select-none">
                     <input
                       type="checkbox"
                       required
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="w-4 h-4 rounded border-white/60 accent-[#F5A623]"
+                      className="mt-0.5 w-4 h-4 rounded border-white/60 accent-[#F5A623] shrink-0 cursor-pointer"
                     />
-                    <span>
-                      I consent to registration and agree to the privacy terms.
+                    <span className="leading-relaxed">
+                      I consent to registration and agree to the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Terms and Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
                     </span>
                   </label>
 
@@ -339,8 +407,8 @@ export default function SpeakersContent() {
                   <div className="pt-4">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+                      disabled={!consent || isSubmitting}
+                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

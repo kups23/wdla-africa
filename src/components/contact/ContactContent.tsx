@@ -3,8 +3,12 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Compass, CheckCircle2, Loader2 } from "lucide-react";
-import { submitSiteForm } from "@/lib/submitForm";
+import { Compass, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const SOCIAL_LINKS = [
   { icon: "/images/program/s1.png", label: "X", href: "https://x.com" },
@@ -34,15 +38,24 @@ export default function ContactContent() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [gender, setGender] = useState<GenderOption | "">("");
   const [website, setWebsite] = useState("");
   const [message, setMessage] = useState("");
+  const [agreedTerms, setAgreedTerms] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !message.trim() || isSubmitting)
+    if (
+      !fullName.trim() ||
+      !email.trim() ||
+      !gender ||
+      !message.trim() ||
+      !agreedTerms ||
+      isSubmitting
+    )
       return;
 
     setIsSubmitting(true);
@@ -54,12 +67,19 @@ export default function ContactContent() {
         senderName: fullName.trim(),
         senderEmail: email.trim(),
         sourcePath: "/contact",
+        gender,
+        agreedToTerms: agreedTerms,
         fields: [
           { label: "Full Name", value: fullName.trim() },
           { label: "Email Address", value: email.trim() },
+          { label: "Gender", value: gender },
           { label: "Phone Number", value: phone.trim() },
           { label: "Website", value: website.trim() },
           { label: "Message", value: message.trim() },
+          {
+            label: "Terms and Privacy Policy Consent",
+            value: "Agreed to Terms and Conditions and Privacy Policy",
+          },
         ],
       });
 
@@ -269,8 +289,10 @@ export default function ContactContent() {
                       setFullName("");
                       setEmail("");
                       setPhone("");
+                      setGender("");
                       setWebsite("");
                       setMessage("");
+                      setAgreedTerms(false);
                     }}
                     className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg cursor-pointer"
                   >
@@ -322,20 +344,58 @@ export default function ContactContent() {
                     </div>
                   </div>
 
-                  {/* Website Optional */}
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-2">
-                      Website{" "}
-                      <span className="text-white/60 font-normal">
-                        (Optional)
-                      </span>
-                    </label>
-                    <input
-                      type="text"
-                      value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
-                      className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
-                    />
+                  {/* Gender (Required) & Website (Optional) */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label
+                        htmlFor="contact-gender"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Gender <span className="text-[#F5A623]">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="contact-gender"
+                          required
+                          value={gender}
+                          onChange={(e) =>
+                            setGender(e.target.value as GenderOption | "")
+                          }
+                          className={`w-full appearance-none rounded-lg bg-white px-4 py-3.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] cursor-pointer ${
+                            gender ? "text-neutral-900" : "text-neutral-500"
+                          }`}
+                        >
+                          <option value="" disabled>
+                            Select...
+                          </option>
+                          {GENDER_OPTIONS.map((opt) => (
+                            <option
+                              key={opt}
+                              value={opt}
+                              className="text-neutral-900"
+                            >
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-white mb-2">
+                        Website{" "}
+                        <span className="text-white/60 font-normal">
+                          (Optional)
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                      />
+                    </div>
                   </div>
 
                   {/* Message */}
@@ -352,6 +412,40 @@ export default function ContactContent() {
                     />
                   </div>
 
+                  {/* Required Terms & Privacy Checkbox */}
+                  <label className="flex items-start gap-3.5 cursor-pointer select-none pt-1">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={agreedTerms}
+                      onChange={(e) => setAgreedTerms(e.target.checked)}
+                      className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+                    />
+                    <span className="text-sm text-white/95 leading-relaxed">
+                      I have read and agree to the{" "}
+                      <Link
+                        href="/terms-and-conditions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Terms and Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </span>
+                  </label>
+
                   {submitError && (
                     <p
                       role="alert"
@@ -364,8 +458,8 @@ export default function ContactContent() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2 transition-all shadow-md cursor-pointer"
+                      disabled={!agreedTerms || isSubmitting}
+                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2 transition-all shadow-md cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

@@ -22,6 +22,18 @@ const MAX_FIELDS = 40;
 const MAX_FIELD_VALUE_LENGTH = 5000;
 const MAX_LABEL_LENGTH = 140;
 
+const ALLOWED_GENDERS = new Set(["Male", "Female", "Rather not say"]);
+
+const FORMS_REQUIRING_GENDER_AND_CONSENT = new Set<FormType>([
+  "register-interest",
+  "partnership-enquiry",
+  "sponsorship-enquiry",
+  "volunteer",
+  "apply-to-exhibit",
+  "speaker-interest",
+  "contact",
+]);
+
 function isKnownFormType(value: unknown): value is FormType {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(FORM_META, value);
 }
@@ -73,6 +85,35 @@ export async function POST(request: Request) {
     }
 
     const senderEmail = normalizeEmail(rawEmail);
+
+    // Enforce required Gender and Terms & Privacy Policy consent on backend
+    let validatedGender: string | undefined;
+    if (FORMS_REQUIRING_GENDER_AND_CONSENT.has(body.formType)) {
+      if (body.agreedToTerms !== true) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              "You must agree to the Terms and Conditions and Privacy Policy before submitting.",
+          },
+          { status: 400 }
+        );
+      }
+
+      const rawGender =
+        typeof body.gender === "string" ? body.gender.trim() : "";
+      if (!ALLOWED_GENDERS.has(rawGender)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "Please select your gender (Male, Female, or Rather not say).",
+          },
+          { status: 400 }
+        );
+      }
+      validatedGender = rawGender;
+    }
+
     const senderName =
       typeof body.senderName === "string"
         ? body.senderName.trim().slice(0, 200)
@@ -87,6 +128,12 @@ export async function POST(request: Request) {
         : undefined;
 
     const fields = sanitizeFields(body.fields);
+    if (
+      validatedGender &&
+      !fields.some((f) => f.label.toLowerCase() === "gender")
+    ) {
+      fields.push({ label: "Gender", value: validatedGender });
+    }
     if (fields.length === 0) {
       fields.push({ label: "Email Address", value: senderEmail });
     }

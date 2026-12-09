@@ -3,15 +3,26 @@
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
+function navigateBackToFormOrHome(router: ReturnType<typeof useRouter>) {
+  if (typeof window !== "undefined") {
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    window.close();
+    if (!window.closed) {
+      router.push("/");
+    }
+    return;
+  }
+  router.push("/");
+}
+
 export function LegalBackButton() {
   const router = useRouter();
 
   const handleBack = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/");
-    }
+    navigateBackToFormOrHome(router);
   };
 
   return (
@@ -30,11 +41,7 @@ export function PrivacyActionButtons() {
   const router = useRouter();
 
   const handleUnderstand = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/");
-    }
+    navigateBackToFormOrHome(router);
   };
 
   const handleDownloadPdf = () => {

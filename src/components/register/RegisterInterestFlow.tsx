@@ -10,7 +10,11 @@ import SolutionsDropdown from "@/components/SolutionsDropdown";
 import PartnershipsDropdown from "@/components/PartnershipsDropdown";
 import MobileNavDrawer from "@/components/MobileNavDrawer";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
-import { submitSiteForm } from "@/lib/submitForm";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const STAKEHOLDER_CATEGORIES = [
   "General Delegate",
@@ -46,6 +50,7 @@ export default function RegisterInterestFlow() {
   );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+  const [gender, setGender] = useState<GenderOption | "">("");
   const [organization, setOrganization] = useState("");
   const [stakeholderCategory, setStakeholderCategory] = useState("");
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
@@ -106,7 +111,8 @@ export default function RegisterInterestFlow() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !consent || isSubmitting) return;
+    if (!fullName.trim() || !email.trim() || !gender || !consent || isSubmitting)
+      return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -118,9 +124,12 @@ export default function RegisterInterestFlow() {
         senderEmail: email.trim(),
         sourcePath: "/register-interest",
         stakeholderCategory: stakeholderCategory || "General Delegate",
+        gender,
+        agreedToTerms: consent,
         fields: [
           { label: "Full Name", value: fullName.trim() },
           { label: "Email Address", value: email.trim() },
+          { label: "Gender", value: gender },
           { label: "Job Title", value: jobTitle.trim() },
           {
             label: "Country",
@@ -138,7 +147,10 @@ export default function RegisterInterestFlow() {
                 ? selectedAreas.join(", ")
                 : "Not specified",
           },
-          { label: "Privacy Consent", value: "Agreed" },
+          {
+            label: "Terms and Privacy Policy Consent",
+            value: "Agreed to Terms and Conditions and Privacy Policy",
+          },
         ],
       });
 
@@ -564,18 +576,49 @@ export default function RegisterInterestFlow() {
                   </div>
                 </div>
 
-                {/* Row 3: Organization/Institution */}
-                <div>
-                  <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-                    Organization/Institution
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={organization}
-                    onChange={(e) => setOrganization(e.target.value)}
-                    className="w-full rounded-xl border border-neutral-400 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]"
-                  />
+                {/* Row 3: Gender (Required) + Organization/Institution */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="register-gender"
+                      className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5"
+                    >
+                      Gender <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="register-gender"
+                        required
+                        value={gender}
+                        onChange={(e) => setGender(e.target.value as GenderOption | "")}
+                        className={`w-full appearance-none rounded-xl border border-neutral-400 bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623] cursor-pointer ${
+                          gender ? "text-neutral-900" : "text-neutral-500"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select...
+                        </option>
+                        {GENDER_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt} className="text-neutral-900">
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-neutral-600 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
+                      Organization/Institution
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={organization}
+                      onChange={(e) => setOrganization(e.target.value)}
+                      className="w-full rounded-xl border border-neutral-400 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]"
+                    />
+                  </div>
                 </div>
 
                 {/* Row 4: Stakeholder Category */}
@@ -658,16 +701,36 @@ export default function RegisterInterestFlow() {
                 </div>
 
                 {/* Consent Checkbox */}
-                <label className="flex items-center gap-3 text-xs sm:text-[13px] text-neutral-800 cursor-pointer pt-1">
+                <label className="flex items-start gap-3 text-xs sm:text-[13px] text-neutral-800 cursor-pointer pt-1 select-none">
                   <input
                     type="checkbox"
                     required
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="w-4 h-4 rounded border-neutral-400 accent-[#F5A623]"
+                    className="mt-0.5 w-4 h-4 rounded border-neutral-400 accent-[#F5A623] shrink-0 cursor-pointer"
                   />
-                  <span>
-                    I consent to registration and agree to the privacy terms.
+                  <span className="leading-relaxed">
+                    I consent to registration and agree to the{" "}
+                    <Link
+                      href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[#1D5FD6] hover:text-[#1447A6] underline font-semibold"
+                    >
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[#1D5FD6] hover:text-[#1447A6] underline font-semibold"
+                    >
+                      Privacy Policy
+                    </Link>
+                    .
                   </span>
                 </label>
 
@@ -680,12 +743,12 @@ export default function RegisterInterestFlow() {
                   </p>
                 )}
 
-                {/* Centered Submit Button */}
+                {/* Centered Submit Button — disabled until consent checkbox is checked */}
                 <div className="pt-3 flex justify-center">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+                    disabled={!consent || isSubmitting}
+                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>

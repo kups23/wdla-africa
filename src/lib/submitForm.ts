@@ -1,11 +1,16 @@
 import type { FormFieldEntry, FormType } from "@/lib/email/templates";
 
+export const GENDER_OPTIONS = ["Male", "Female", "Rather not say"] as const;
+export type GenderOption = (typeof GENDER_OPTIONS)[number];
+
 export interface SubmitSiteFormInput {
   formType: FormType;
   senderName?: string;
   senderEmail: string;
   sourcePath?: string;
   stakeholderCategory?: string;
+  gender?: GenderOption;
+  agreedToTerms?: boolean;
   fields: FormFieldEntry[];
 }
 

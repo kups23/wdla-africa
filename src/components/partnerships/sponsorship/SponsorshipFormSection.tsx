@@ -6,7 +6,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCheck, ChevronDown, Loader2 } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import PartnershipSuccessModal from "@/components/partnerships/enquiry/PartnershipSuccessModal";
-import { submitSiteForm } from "@/lib/submitForm";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const SPONSORSHIP_TYPES = [
   "Headline / Lead Sponsorship",
@@ -40,6 +44,7 @@ export default function SponsorshipFormSection() {
   const [contactName, setContactName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [email, setEmail] = useState("");
+  const [gender, setGender] = useState<GenderOption | "">("");
 
   // Phone country flag + phone number
   const [phoneCountry, setPhoneCountry] = useState<CountryOption>(COUNTRIES[0]);
@@ -95,7 +100,7 @@ export default function SponsorshipFormSection() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!agreedTerms || isSubmitting) return;
+    if (!gender || !agreedTerms || isSubmitting) return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -106,10 +111,13 @@ export default function SponsorshipFormSection() {
         senderName: contactName.trim(),
         senderEmail: email.trim(),
         sourcePath: "/partnerships/sponsorship-enquiry",
+        gender,
+        agreedToTerms: agreedTerms,
         fields: [
           { label: "Organisation Name", value: organisationName.trim() },
           { label: "Website", value: website.trim() },
           { label: "Contact Person's Name", value: contactName.trim() },
+          { label: "Gender", value: gender },
           { label: "Job Title", value: jobTitle.trim() },
           { label: "Email", value: email.trim() },
           {
@@ -235,22 +243,53 @@ export default function SponsorshipFormSection() {
                 </div>
               </div>
 
-              {/* Row 3: Email address (Full Width) */}
-              <div>
-                <label
-                  htmlFor="sponsorship-email"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Email address
-                </label>
-                <input
-                  id="sponsorship-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                />
+              {/* Row 3: Email address & Gender (Required) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    htmlFor="sponsorship-email"
+                    className="block text-sm font-medium text-white mb-2"
+                  >
+                    Email address
+                  </label>
+                  <input
+                    id="sponsorship-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="sponsorship-gender"
+                    className="block text-sm font-medium text-white mb-2"
+                  >
+                    Gender <span className="text-[#F5A623]">*</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="sponsorship-gender"
+                      required
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value as GenderOption | "")}
+                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                        gender ? "text-neutral-900" : "text-neutral-500"
+                      }`}
+                    >
+                      <option value="" disabled>
+                        Select...
+                      </option>
+                      {GENDER_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="text-neutral-900">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
               </div>
 
               {/* Row 4: Phone number & Country */}
@@ -481,6 +520,9 @@ export default function SponsorshipFormSection() {
                     I have read and agree to the{" "}
                     <Link
                       href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                     >
                       Privacy Policy
@@ -488,6 +530,9 @@ export default function SponsorshipFormSection() {
                     and{" "}
                     <Link
                       href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                     >
                       Terms and Conditions
@@ -520,12 +565,12 @@ export default function SponsorshipFormSection() {
                 </p>
               )}
 
-              {/* Submit Button */}
+              {/* Submit Button — disabled until Terms & Privacy checkbox is checked */}
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  disabled={!agreedTerms || isSubmitting}
+                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

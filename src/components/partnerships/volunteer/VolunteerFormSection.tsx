@@ -6,7 +6,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCheck, ChevronDown, Loader2 } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import PartnershipSuccessModal from "@/components/partnerships/enquiry/PartnershipSuccessModal";
-import { submitSiteForm } from "@/lib/submitForm";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const AGE_RANGES = ["18–21", "22–25", "26–30", "31–40", "41+"];
 
@@ -61,6 +65,7 @@ export default function VolunteerFormSection() {
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
 
   const [age, setAge] = useState("");
+  const [gender, setGender] = useState<GenderOption | "">("");
   const [currentStatus, setCurrentStatus] = useState("");
   const [institution, setInstitution] = useState("");
   const [areaOfInterest, setAreaOfInterest] = useState("");
@@ -108,7 +113,7 @@ export default function VolunteerFormSection() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!agreedTerms || isSubmitting) return;
+    if (!gender || !agreedTerms || isSubmitting) return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -119,9 +124,12 @@ export default function VolunteerFormSection() {
         senderName: fullName.trim(),
         senderEmail: email.trim(),
         sourcePath: "/partnerships/volunteer",
+        gender,
+        agreedToTerms: agreedTerms,
         fields: [
           { label: "Full Name", value: fullName.trim() },
           { label: "Email", value: email.trim() },
+          { label: "Gender", value: gender },
           {
             label: "Phone Number",
             value: phoneNumber.trim()
@@ -344,8 +352,8 @@ export default function VolunteerFormSection() {
                 </div>
               </div>
 
-              {/* Row 3: Age & Current Status */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Row 3: Age, Gender (Required) & Current Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
                   <label
                     htmlFor="volunteer-age"
@@ -373,6 +381,36 @@ export default function VolunteerFormSection() {
                           className="text-neutral-900"
                         >
                           {range}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="volunteer-gender"
+                    className="block text-sm font-medium text-white mb-2"
+                  >
+                    Gender <span className="text-[#F5A623]">*</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="volunteer-gender"
+                      required
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value as GenderOption | "")}
+                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                        gender ? "text-neutral-900" : "text-neutral-500"
+                      }`}
+                    >
+                      <option value="" disabled>
+                        Select...
+                      </option>
+                      {GENDER_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="text-neutral-900">
+                          {opt}
                         </option>
                       ))}
                     </select>
@@ -565,6 +603,9 @@ export default function VolunteerFormSection() {
                     I have read and agree to the{" "}
                     <Link
                       href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                     >
                       Privacy Policy
@@ -572,6 +613,9 @@ export default function VolunteerFormSection() {
                     and{" "}
                     <Link
                       href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                     >
                       Terms and Conditions
@@ -604,12 +648,12 @@ export default function VolunteerFormSection() {
                 </p>
               )}
 
-              {/* Submit Button */}
+              {/* Submit Button — disabled until Terms & Privacy checkbox is checked */}
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  disabled={!agreedTerms || isSubmitting}
+                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

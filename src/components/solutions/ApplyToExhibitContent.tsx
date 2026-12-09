@@ -5,7 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Loader2, X } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
-import { submitSiteForm } from "@/lib/submitForm";
+import {
+  GENDER_OPTIONS,
+  submitSiteForm,
+  type GenderOption,
+} from "@/lib/submitForm";
 
 const WHAT_WE_LOOK_FOR = [
   "Practical experience of education-to-employment challenges",
@@ -38,6 +42,7 @@ export default function ApplyToExhibitContent() {
   const [website, setWebsite] = useState("");
   const [contactName, setContactName] = useState("");
   const [email, setEmail] = useState("");
+  const [gender, setGender] = useState<GenderOption | "">("");
 
   // Phone country flag + phone number
   const [phoneCountry, setPhoneCountry] = useState<CountryOption>(COUNTRIES[0]);
@@ -113,7 +118,13 @@ export default function ApplyToExhibitContent() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!orgName.trim() || !email.trim() || !agreedTerms || isSubmitting)
+    if (
+      !orgName.trim() ||
+      !email.trim() ||
+      !gender ||
+      !agreedTerms ||
+      isSubmitting
+    )
       return;
 
     setIsSubmitting(true);
@@ -125,10 +136,13 @@ export default function ApplyToExhibitContent() {
         senderName: contactName.trim() || orgName.trim(),
         senderEmail: email.trim(),
         sourcePath: "/solutions/apply-to-exhibit",
+        gender,
+        agreedToTerms: agreedTerms,
         fields: [
           { label: "Organisation Name", value: orgName.trim() },
           { label: "Website", value: website.trim() },
           { label: "Contact Person's Name", value: contactName.trim() },
+          { label: "Gender", value: gender },
           { label: "Email", value: email.trim() },
           {
             label: "Phone Number",
@@ -380,6 +394,43 @@ export default function ApplyToExhibitContent() {
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
                       />
+                    </div>
+                  </div>
+
+                  {/* Gender (Required) */}
+                  <div>
+                    <label
+                      htmlFor="exhibit-gender"
+                      className="block text-sm font-medium text-white mb-2"
+                    >
+                      Gender <span className="text-[#F5A623]">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="exhibit-gender"
+                        required
+                        value={gender}
+                        onChange={(e) =>
+                          setGender(e.target.value as GenderOption | "")
+                        }
+                        className={`w-full appearance-none rounded-xl bg-white px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                          gender ? "text-neutral-900" : "text-neutral-500"
+                        }`}
+                      >
+                        <option value="" disabled>
+                          Select...
+                        </option>
+                        {GENDER_OPTIONS.map((opt) => (
+                          <option
+                            key={opt}
+                            value={opt}
+                            className="text-neutral-900"
+                          >
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
                     </div>
                   </div>
 
@@ -703,6 +754,9 @@ export default function ApplyToExhibitContent() {
                       I have read and agree to the{" "}
                       <Link
                         href="/privacy-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                       >
                         Privacy Policy
@@ -710,6 +764,9 @@ export default function ApplyToExhibitContent() {
                       and{" "}
                       <Link
                         href="/terms-and-conditions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
                       >
                         Terms and Conditions
@@ -742,12 +799,12 @@ export default function ApplyToExhibitContent() {
                   </p>
                 )}
 
-                {/* Submit Button */}
+                {/* Submit Button — disabled until Terms & Privacy checkbox is checked */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                    disabled={!agreedTerms || isSubmitting}
+                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
