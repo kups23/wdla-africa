@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
+import { SilentHoverYouTubePlayer } from "@/components/venue/YouTubeVideoPlayers";
+
+const NAIROBI_YOUTUBE_VIDEO_ID = "dn7f0EmcR68";
 
 export const metadata: Metadata = {
   title: "Venue & Travel | Workforce Deal Lab Africa",
@@ -17,7 +20,7 @@ const THREE_WAYS_CARDS = [
     subtitle: "28km from Jomo Kenyatta International Airport",
     description:
       "Fly into Nairobi via JKIA, the city’s main international gateway. Glee Nairobi is approximately 28km from the airport, with road transfers connecting you to the venue.",
-    image: "/images/venue/card1.png",
+    image: "/images/venue/byair.jpeg",
   },
   {
     number: "02",
@@ -25,7 +28,7 @@ const THREE_WAYS_CARDS = [
     subtitle: "Direct access via Northern Bypass",
     description:
       "Arriving from within Nairobi or other parts of Kenya? Glee Nairobi is situated along Northern Bypass Road in Runda, offering convenient road connections to different parts of the city.",
-    image: "/images/venue/card2.png",
+    image: "/images/venue/airport.jpeg",
   },
   {
     number: "03",
@@ -33,7 +36,7 @@ const THREE_WAYS_CARDS = [
     subtitle: "Close to key city destinations",
     description:
       "Located in the leafy Runda neighbourhood, Glee Nairobi is approximately 3.2km from the United Nations Office and a short drive from Village Market.",
-    image: "/images/venue/card3.png",
+    image: "/images/venue/arroundnairobi.jpeg",
   },
 ];
 
@@ -60,16 +63,18 @@ export default function VenueAndTravelPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
-        {/* 1. Hero Section */}
+        {/* 1. Hero Section — Autoplay silent 15-second looping YouTube video background */}
         <PageHero
           backgroundImage="/images/venue/venu.png"
+          backgroundVideoId={NAIROBI_YOUTUBE_VIDEO_ID}
+          backgroundVideoLoopSeconds={15}
           titleLines={["Venue & Travel"]}
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Venue & Travel" },
           ]}
           activeNav="venue-and-travel"
-          overlayClassName="bg-[#0B1F33]/35"
+          overlayClassName="bg-[#0B1F33]/40"
         />
 
         {/* 2. Intro Section: Everything you need to plan your visit + 4 staggered stat cards + About rings */}
@@ -222,17 +227,12 @@ export default function VenueAndTravelPage() {
               </div>
             </div>
 
-            {/* Full-Width Rounded Banner Image (gettingnairobi.png) */}
-            <div className="w-full rounded-2xl overflow-hidden shadow-md">
-              <Image
-                src="/images/venue/gettingnairobi.png"
-                alt="Nairobi, Kenya — 19–21 May 2027"
-                width={1360}
-                height={560}
-                className="w-full h-auto object-cover block"
-                sizes="100vw"
-              />
-            </div>
+            {/* Full-Width Silent YouTube Video with Hover-Only Controls */}
+            <SilentHoverYouTubePlayer
+              videoId={NAIROBI_YOUTUBE_VIDEO_ID}
+              posterSrc="/images/venue/gettingnairobi.png"
+              title="Nairobi, Kenya — Getting to Nairobi"
+            />
 
             {/* In three ways */}
             <div className="mt-16 sm:mt-20">

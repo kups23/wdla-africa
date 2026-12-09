@@ -8,6 +8,7 @@ import ProgrammeDropdown from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import PartnershipsDropdown from "@/components/PartnershipsDropdown";
 import MobileNavDrawer from "@/components/MobileNavDrawer";
+import { HeroYouTubeLoop } from "@/components/venue/YouTubeVideoPlayers";
 
 export type ActiveNavSection =
   | "about"
@@ -26,6 +27,8 @@ export interface BreadcrumbItem {
 
 interface PageHeroProps {
   backgroundImage: string;
+  backgroundVideoId?: string;
+  backgroundVideoLoopSeconds?: number;
   titleLines: string[];
   breadcrumbs: BreadcrumbItem[];
   activeNav?: ActiveNavSection;
@@ -35,6 +38,8 @@ interface PageHeroProps {
 
 export default function PageHero({
   backgroundImage,
+  backgroundVideoId,
+  backgroundVideoLoopSeconds = 15,
   titleLines,
   breadcrumbs,
   activeNav = "none",
@@ -45,16 +50,25 @@ export default function PageHero({
 
   return (
     <div className="relative w-full h-[500px] sm:h-[580px] lg:h-[640px] flex flex-col justify-between overflow-x-clip">
-      {/* Hero Background Image */}
+      {/* Hero Background Image or Auto-Looping Silent YouTube Video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src={backgroundImage}
-          alt={titleLines.join(" ")}
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        {backgroundVideoId ? (
+          <HeroYouTubeLoop
+            videoId={backgroundVideoId}
+            loopSeconds={backgroundVideoLoopSeconds}
+            posterSrc={backgroundImage}
+            posterAlt={titleLines.join(" ")}
+          />
+        ) : (
+          <Image
+            src={backgroundImage}
+            alt={titleLines.join(" ")}
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        )}
         <div className={`absolute inset-0 ${overlayClassName}`} />
       </div>
 
