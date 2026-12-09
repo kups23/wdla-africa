@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCheck, ChevronDown } from "lucide-react";
+import { ArrowRight, CheckCheck, ChevronDown, Loader2 } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import PartnershipSuccessModal from "@/components/partnerships/enquiry/PartnershipSuccessModal";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const AGE_RANGES = ["18–21", "22–25", "26–30", "31–40", "41+"];
 
@@ -53,7 +54,9 @@ export default function VolunteerFormSection() {
   const [phoneNumber, setPhoneNumber] = useState("");
 
   // Country flag + autocomplete input
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
+    COUNTRIES[0],
+  );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
 
@@ -61,12 +64,16 @@ export default function VolunteerFormSection() {
   const [currentStatus, setCurrentStatus] = useState("");
   const [institution, setInstitution] = useState("");
   const [areaOfInterest, setAreaOfInterest] = useState("");
-  const [previousExperience, setPreviousExperience] = useState<"YES" | "NO" | null>(null);
+  const [previousExperience, setPreviousExperience] = useState<
+    "YES" | "NO" | null
+  >(null);
   const [motivation, setMotivation] = useState("");
   const [availability, setAvailability] = useState("");
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [receiveUpdates, setReceiveUpdates] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
@@ -76,7 +83,10 @@ export default function VolunteerFormSection() {
       if (phoneRef.current && !phoneRef.current.contains(e.target as Node)) {
         setPhoneDropdownOpen(false);
       }
-      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+      if (
+        countryRef.current &&
+        !countryRef.current.contains(e.target as Node)
+      ) {
         setCountryDropdownOpen(false);
       }
     };
@@ -96,10 +106,59 @@ export default function VolunteerFormSection() {
     setCountryDropdownOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!agreedTerms) return;
-    setShowSuccessModal(true);
+    if (!agreedTerms || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "volunteer",
+        senderName: fullName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/partnerships/volunteer",
+        fields: [
+          { label: "Full Name", value: fullName.trim() },
+          { label: "Email", value: email.trim() },
+          {
+            label: "Phone Number",
+            value: phoneNumber.trim()
+              ? `${phoneCountry.name} (${phoneCountry.code}) ${phoneNumber.trim()}`
+              : "",
+          },
+          {
+            label: "Country",
+            value: countryQuery.trim() || selectedCountry.name,
+          },
+          { label: "Age Range", value: age },
+          { label: "Current Status", value: currentStatus },
+          { label: "Institution / Organisation", value: institution.trim() },
+          { label: "Area of Interest", value: areaOfInterest },
+          {
+            label: "Previous Event Experience",
+            value: previousExperience ?? "Not specified",
+          },
+          { label: "Motivation", value: motivation.trim() },
+          { label: "Availability", value: availability },
+          {
+            label: "Receive WDLA Updates",
+            value: receiveUpdates ? "Yes" : "No",
+          },
+        ],
+      });
+
+      setShowSuccessModal(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -174,7 +233,9 @@ export default function VolunteerFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Select phone country code"
                     >
-                      <span className="text-base leading-none">{phoneCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {phoneCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -204,7 +265,9 @@ export default function VolunteerFormSection() {
                               : "text-neutral-800"
                           }`}
                         >
-                          <span className="text-base leading-none">{c.flag}</span>
+                          <span className="text-base leading-none">
+                            {c.flag}
+                          </span>
                           <span className="truncate">{c.name}</span>
                         </button>
                       ))}
@@ -226,7 +289,9 @@ export default function VolunteerFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Toggle country list"
                     >
-                      <span className="text-base leading-none">{selectedCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {selectedCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -240,7 +305,8 @@ export default function VolunteerFormSection() {
                         setCountryQuery(val);
                         setCountryDropdownOpen(true);
                         const exact = COUNTRIES.find(
-                          (c) => c.name.toLowerCase() === val.trim().toLowerCase()
+                          (c) =>
+                            c.name.toLowerCase() === val.trim().toLowerCase(),
                         );
                         if (exact) setSelectedCountry(exact);
                       }}
@@ -266,7 +332,9 @@ export default function VolunteerFormSection() {
                                 : "text-neutral-800"
                             }`}
                           >
-                            <span className="text-base leading-none">{c.flag}</span>
+                            <span className="text-base leading-none">
+                              {c.flag}
+                            </span>
                             <span className="truncate">{c.name}</span>
                           </button>
                         ))
@@ -299,7 +367,11 @@ export default function VolunteerFormSection() {
                         18–21
                       </option>
                       {AGE_RANGES.map((range) => (
-                        <option key={range} value={range} className="text-neutral-900">
+                        <option
+                          key={range}
+                          value={range}
+                          className="text-neutral-900"
+                        >
                           {range}
                         </option>
                       ))}
@@ -329,7 +401,11 @@ export default function VolunteerFormSection() {
                         University student
                       </option>
                       {CURRENT_STATUSES.map((status) => (
-                        <option key={status} value={status} className="text-neutral-900">
+                        <option
+                          key={status}
+                          value={status}
+                          className="text-neutral-900"
+                        >
                           {status}
                         </option>
                       ))}
@@ -379,7 +455,11 @@ export default function VolunteerFormSection() {
                       Select...
                     </option>
                     {VOLUNTEER_AREAS.map((area) => (
-                      <option key={area} value={area} className="text-neutral-900">
+                      <option
+                        key={area}
+                        value={area}
+                        className="text-neutral-900"
+                      >
                         {area}
                       </option>
                     ))}
@@ -458,7 +538,11 @@ export default function VolunteerFormSection() {
                       Select...
                     </option>
                     {AVAILABILITY_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="text-neutral-900">
+                      <option
+                        key={opt}
+                        value={opt}
+                        className="text-neutral-900"
+                      >
                         {opt}
                       </option>
                     ))}
@@ -492,8 +576,8 @@ export default function VolunteerFormSection() {
                     >
                       Terms and Conditions
                     </Link>
-                    . I understand how my information will be collected and used to process this
-                    submission.
+                    . I understand how my information will be collected and used
+                    to process this submission.
                   </span>
                 </label>
 
@@ -505,20 +589,39 @@ export default function VolunteerFormSection() {
                     className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
                   />
                   <span className="text-sm text-white/90 leading-relaxed">
-                    I will also like to receive updates, news and future opportunities from
-                    Workforce Deal Lab Africa (optional).
+                    I will also like to receive updates, news and future
+                    opportunities from Workforce Deal Lab Africa (optional).
                   </span>
                 </label>
               </div>
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                >
+                  {submitError}
+                </p>
+              )}
 
               {/* Submit Button */}
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  disabled={isSubmitting}
+                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                 >
-                  <span>SUBMIT</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>SUBMITTING…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBMIT</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

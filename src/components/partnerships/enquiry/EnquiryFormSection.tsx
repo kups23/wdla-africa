@@ -4,8 +4,9 @@ import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCheck, ChevronDown, X } from "lucide-react";
+import { ArrowRight, CheckCheck, ChevronDown, Loader2, X } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const ORGANISATION_TYPES = [
   "University / Higher Education",
@@ -44,7 +45,7 @@ export default function EnquiryFormSection() {
 
   const matchedInitialCategory =
     PARTNERSHIP_CATEGORIES.find(
-      (cat) => cat.id === categoryParam || cat.label === categoryParam
+      (cat) => cat.id === categoryParam || cat.label === categoryParam,
     )?.label ?? "";
 
   const [organisationName, setOrganisationName] = useState("");
@@ -59,17 +60,25 @@ export default function EnquiryFormSection() {
   const [phoneNumber, setPhoneNumber] = useState("");
 
   // Country flag + autocomplete input
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
+    COUNTRIES[0],
+  );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
 
   const [organisationType, setOrganisationType] = useState("");
-  const [partnershipInterest, setPartnershipInterest] = useState(matchedInitialCategory);
+  const [partnershipInterest, setPartnershipInterest] = useState(
+    matchedInitialCategory,
+  );
   const [contribution, setContribution] = useState("");
-  const [discussOpportunity, setDiscussOpportunity] = useState<"YES" | "NO" | null>(null);
+  const [discussOpportunity, setDiscussOpportunity] = useState<
+    "YES" | "NO" | null
+  >(null);
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [receiveUpdates, setReceiveUpdates] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
@@ -86,7 +95,10 @@ export default function EnquiryFormSection() {
       if (phoneRef.current && !phoneRef.current.contains(e.target as Node)) {
         setPhoneDropdownOpen(false);
       }
-      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+      if (
+        countryRef.current &&
+        !countryRef.current.contains(e.target as Node)
+      ) {
         setCountryDropdownOpen(false);
       }
     };
@@ -120,10 +132,59 @@ export default function EnquiryFormSection() {
     setCountryDropdownOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!agreedTerms) return;
-    setShowSuccessModal(true);
+    if (!agreedTerms || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "partnership-enquiry",
+        senderName: contactName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/partnerships/enquiry",
+        fields: [
+          { label: "Organisation Name", value: organisationName.trim() },
+          { label: "Website", value: website.trim() },
+          { label: "Contact Person's Name", value: contactName.trim() },
+          { label: "Job Title", value: jobTitle.trim() },
+          { label: "Email", value: email.trim() },
+          {
+            label: "Phone Number",
+            value: phoneNumber.trim()
+              ? `${phoneCountry.name} (${phoneCountry.code}) ${phoneNumber.trim()}`
+              : "",
+          },
+          {
+            label: "Country",
+            value: countryQuery.trim() || selectedCountry.name,
+          },
+          { label: "Organisation Type", value: organisationType },
+          { label: "Partnership Interest", value: partnershipInterest },
+          { label: "Proposed Contribution", value: contribution.trim() },
+          {
+            label: "Discuss Opportunity with Team",
+            value: discussOpportunity ?? "Not specified",
+          },
+          {
+            label: "Receive WDLA Updates",
+            value: receiveUpdates ? "Yes" : "No",
+          },
+        ],
+      });
+
+      setShowSuccessModal(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCloseModal = () => {
@@ -256,7 +317,9 @@ export default function EnquiryFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Select phone country code"
                     >
-                      <span className="text-base leading-none">{phoneCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {phoneCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -286,7 +349,9 @@ export default function EnquiryFormSection() {
                               : "text-neutral-800"
                           }`}
                         >
-                          <span className="text-base leading-none">{c.flag}</span>
+                          <span className="text-base leading-none">
+                            {c.flag}
+                          </span>
                           <span className="truncate">{c.name}</span>
                         </button>
                       ))}
@@ -309,7 +374,9 @@ export default function EnquiryFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Toggle country list"
                     >
-                      <span className="text-base leading-none">{selectedCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {selectedCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -323,7 +390,8 @@ export default function EnquiryFormSection() {
                         setCountryQuery(val);
                         setCountryDropdownOpen(true);
                         const exact = COUNTRIES.find(
-                          (c) => c.name.toLowerCase() === val.trim().toLowerCase()
+                          (c) =>
+                            c.name.toLowerCase() === val.trim().toLowerCase(),
                         );
                         if (exact) setSelectedCountry(exact);
                       }}
@@ -349,7 +417,9 @@ export default function EnquiryFormSection() {
                                 : "text-neutral-800"
                             }`}
                           >
-                            <span className="text-base leading-none">{c.flag}</span>
+                            <span className="text-base leading-none">
+                              {c.flag}
+                            </span>
                             <span className="truncate">{c.name}</span>
                           </button>
                         ))
@@ -381,7 +451,11 @@ export default function EnquiryFormSection() {
                       Select...
                     </option>
                     {ORGANISATION_TYPES.map((type) => (
-                      <option key={type} value={type} className="text-neutral-900">
+                      <option
+                        key={type}
+                        value={type}
+                        className="text-neutral-900"
+                      >
                         {type}
                       </option>
                     ))}
@@ -405,14 +479,20 @@ export default function EnquiryFormSection() {
                     value={partnershipInterest}
                     onChange={(e) => setPartnershipInterest(e.target.value)}
                     className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                      partnershipInterest ? "text-neutral-900" : "text-neutral-500"
+                      partnershipInterest
+                        ? "text-neutral-900"
+                        : "text-neutral-500"
                     }`}
                   >
                     <option value="" disabled>
                       Select...
                     </option>
                     {PARTNERSHIP_CATEGORIES.map((cat) => (
-                      <option key={cat.id} value={cat.label} className="text-neutral-900">
+                      <option
+                        key={cat.id}
+                        value={cat.label}
+                        className="text-neutral-900"
+                      >
                         {cat.label}
                       </option>
                     ))}
@@ -494,8 +574,8 @@ export default function EnquiryFormSection() {
                     >
                       Terms and Conditions
                     </Link>
-                    . I understand how my information will be collected and used to process this
-                    submission.
+                    . I understand how my information will be collected and used
+                    to process this submission.
                   </span>
                 </label>
 
@@ -508,20 +588,39 @@ export default function EnquiryFormSection() {
                     className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
                   />
                   <span className="text-sm text-white/90 leading-relaxed">
-                    I will also like to receive updates, news and future opportunities from
-                    Workforce Deal Lab Africa (optional).
+                    I will also like to receive updates, news and future
+                    opportunities from Workforce Deal Lab Africa (optional).
                   </span>
                 </label>
               </div>
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                >
+                  {submitError}
+                </p>
+              )}
 
               {/* Row 11: Submit Button */}
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  disabled={isSubmitting}
+                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                 >
-                  <span>SUBMIT</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>SUBMITTING…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBMIT</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>
@@ -601,8 +700,9 @@ export default function EnquiryFormSection() {
 
               {/* Subtitle */}
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg mx-auto mt-4">
-                We look forward to exploring how your organisation’s expertise, networks and
-                resources can contribute to the summit and its wider objectives.
+                We look forward to exploring how your organisation’s expertise,
+                networks and resources can contribute to the summit and its
+                wider objectives.
               </p>
 
               {/* Bottom Two Buttons */}

@@ -4,12 +4,13 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ArrowRight, Menu, X, Check } from "lucide-react";
+import { ChevronDown, ArrowRight, Menu, X, Check, Loader2 } from "lucide-react";
 import ProgrammeDropdown from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import PartnershipsDropdown from "@/components/PartnershipsDropdown";
 import MobileNavDrawer from "@/components/MobileNavDrawer";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const STAKEHOLDER_CATEGORIES = [
   "General Delegate",
@@ -41,7 +42,7 @@ export default function RegisterInterestFlow() {
   const [email, setEmail] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
-    COUNTRIES[0] // Nigeria default matching mockup
+    COUNTRIES[0], // Nigeria default matching mockup
   );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
@@ -50,6 +51,8 @@ export default function RegisterInterestFlow() {
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [areasDropdownOpen, setAreasDropdownOpen] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const countryRef = useRef<HTMLDivElement>(null);
   const areasRef = useRef<HTMLDivElement>(null);
@@ -86,14 +89,12 @@ export default function RegisterInterestFlow() {
   const filteredCountries = COUNTRIES.filter((c) => {
     const q = countryQuery.trim().toLowerCase();
     if (!q || q === selectedCountry.name.toLowerCase()) return true;
-    return (
-      c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
-    );
+    return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
   });
 
   const toggleArea = (area: string) => {
     setSelectedAreas((prev) =>
-      prev.includes(area) ? prev.filter((a) => a !== area) : [...prev, area]
+      prev.includes(area) ? prev.filter((a) => a !== area) : [...prev, area],
     );
   };
 
@@ -103,11 +104,55 @@ export default function RegisterInterestFlow() {
     setCountryDropdownOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !consent) return;
-    setRsvpModalOpen(false);
-    router.push("/register-interest/success");
+    if (!fullName.trim() || !email.trim() || !consent || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "register-interest",
+        senderName: fullName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/register-interest",
+        stakeholderCategory: stakeholderCategory || "General Delegate",
+        fields: [
+          { label: "Full Name", value: fullName.trim() },
+          { label: "Email Address", value: email.trim() },
+          { label: "Job Title", value: jobTitle.trim() },
+          {
+            label: "Country",
+            value: countryQuery.trim() || selectedCountry.name,
+          },
+          { label: "Organization / Institution", value: organization.trim() },
+          {
+            label: "Stakeholder Category",
+            value: stakeholderCategory || "General Delegate",
+          },
+          {
+            label: "Areas of Interest",
+            value:
+              selectedAreas.length > 0
+                ? selectedAreas.join(", ")
+                : "Not specified",
+          },
+          { label: "Privacy Consent", value: "Agreed" },
+        ],
+      });
+
+      setRsvpModalOpen(false);
+      router.push("/register-interest/success");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -159,7 +204,11 @@ export default function RegisterInterestFlow() {
             className="lg:hidden p-2 text-neutral-900 hover:text-[#F5A623] transition-colors"
             aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
 
@@ -202,7 +251,9 @@ export default function RegisterInterestFlow() {
           <div className="px-6 sm:px-10 lg:px-12 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column (Wider: 8 of 12 cols) */}
             <div className="lg:col-span-8">
-              <p className="text-xs text-neutral-500 font-normal mb-2">Hosted By</p>
+              <p className="text-xs text-neutral-500 font-normal mb-2">
+                Hosted By
+              </p>
               <div className="mb-7">
                 <Image
                   src="/images/register/LogoLight 1.png"
@@ -218,18 +269,21 @@ export default function RegisterInterestFlow() {
               </h3>
 
               <p className="text-sm sm:text-[15px] text-neutral-600 leading-[1.65] font-normal mb-5 max-w-2xl">
-                Workforce Deal Lab Africa, the Education-to-Employment Solutions Summit,
-                brings senior leaders from government, industry, education and technology
-                together with the next generation to turn workforce challenges into
-                solutions, partnerships and action.
+                Workforce Deal Lab Africa, the Education-to-Employment Solutions
+                Summit, brings senior leaders from government, industry,
+                education and technology together with the next generation to
+                turn workforce challenges into solutions, partnerships and
+                action.
               </p>
 
               <p className="text-sm sm:text-[15px] text-neutral-600 leading-[1.65] font-normal max-w-2xl">
-                We welcome diverse participation from across Africa and beyond, promoting inclusive
-                representation and meaningful engagement from individuals and institutions shaping
-                the future of work. This pre-registration signals your interest and puts the
-                proposed dates in your calendar ahead of the wider audience. A formal registration
-                link and more details will follow in the months before the summit.
+                We welcome diverse participation from across Africa and beyond,
+                promoting inclusive representation and meaningful engagement
+                from individuals and institutions shaping the future of work.
+                This pre-registration signals your interest and puts the
+                proposed dates in your calendar ahead of the wider audience. A
+                formal registration link and more details will follow in the
+                months before the summit.
               </p>
             </div>
 
@@ -250,11 +304,15 @@ export default function RegisterInterestFlow() {
                   {/* Date & Time Details */}
                   <div className="text-xs sm:text-[13px] leading-relaxed">
                     <p>
-                      <span className="font-bold text-neutral-950">Wed, May 19,</span>{" "}
+                      <span className="font-bold text-neutral-950">
+                        Wed, May 19,
+                      </span>{" "}
                       <span className="text-neutral-600">07:00AM —</span>
                     </p>
                     <p>
-                      <span className="font-bold text-neutral-950">Fri, May 21,</span>{" "}
+                      <span className="font-bold text-neutral-950">
+                        Fri, May 21,
+                      </span>{" "}
                       <span className="text-neutral-600">17:00PM EAT</span>
                     </p>
                   </div>
@@ -419,7 +477,9 @@ export default function RegisterInterestFlow() {
                   <div>
                     <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
                       Job Title{" "}
-                      <span className="text-neutral-400 font-normal">(Optional)</span>
+                      <span className="text-neutral-400 font-normal">
+                        (Optional)
+                      </span>
                     </label>
                     <input
                       type="text"
@@ -456,7 +516,7 @@ export default function RegisterInterestFlow() {
                           const exact = COUNTRIES.find(
                             (c) =>
                               c.name.toLowerCase() ===
-                              e.target.value.trim().toLowerCase()
+                              e.target.value.trim().toLowerCase(),
                           );
                           if (exact) setSelectedCountry(exact);
                         }}
@@ -611,14 +671,33 @@ export default function RegisterInterestFlow() {
                   </span>
                 </label>
 
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm text-red-700"
+                  >
+                    {submitError}
+                  </p>
+                )}
+
                 {/* Centered Submit Button */}
                 <div className="pt-3 flex justify-center">
                   <button
                     type="submit"
-                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+                    disabled={isSubmitting}
+                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
                   >
-                    <span>Register Interest</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Submitting…</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Register Interest</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </>
+                    )}
                   </button>
                 </div>
               </form>

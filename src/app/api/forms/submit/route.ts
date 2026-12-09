@@ -1,0 +1,159 @@
+import { NextResponse } from "next/server";
+import {
+  ADMIN_RECIPIENT_EMAIL,
+  buildUnsubscribeUrls,
+  isValidEmail,
+  normalizeEmail,
+  removeUnsubscribe,
+  resolveSiteBaseUrl,
+} from "@/lib/email/config";
+import { sendEmail } from "@/lib/email/mailer";
+import {
+  FORM_META,
+  type FormFieldEntry,
+  type FormSubmissionPayload,
+  type FormType,
+  renderAdminNotificationEmail,
+  renderGeneralFormUserEmail,
+  renderRegisterInterestUserEmail,
+} from "@/lib/email/templates";
+
+const MAX_FIELDS = 40;
+const MAX_FIELD_VALUE_LENGTH = 5000;
+const MAX_LABEL_LENGTH = 140;
+
+function isKnownFormType(value: unknown): value is FormType {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(FORM_META, value);
+}
+
+function sanitizeFields(rawFields: unknown): FormFieldEntry[] {
+  if (!Array.isArray(rawFields)) return [];
+  const cleaned: FormFieldEntry[] = [];
+
+  for (const item of rawFields.slice(0, MAX_FIELDS)) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as { label?: unknown; value?: unknown };
+    const label = String(record.label ?? "").trim().slice(0, MAX_LABEL_LENGTH);
+    const value = String(record.value ?? "").trim().slice(0, MAX_FIELD_VALUE_LENGTH);
+    if (label && value) {
+      cleaned.push({ label, value });
+    }
+  }
+  return cleaned;
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { ok: false, error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+
+    // Silent honeypot protection against automated form bots
+    if (typeof body._gotcha === "string" && body._gotcha.trim().length > 0) {
+      return NextResponse.json({ ok: true, adminDelivered: false, userDelivered: false });
+    }
+
+    if (!isKnownFormType(body.formType)) {
+      return NextResponse.json(
+        { ok: false, error: "Unsupported form type." },
+        { status: 400 }
+      );
+    }
+
+    const rawEmail = typeof body.senderEmail === "string" ? body.senderEmail : "";
+    if (!isValidEmail(rawEmail)) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    const senderEmail = normalizeEmail(rawEmail);
+    const senderName =
+      typeof body.senderName === "string"
+        ? body.senderName.trim().slice(0, 200)
+        : undefined;
+    const sourcePath =
+      typeof body.sourcePath === "string" && body.sourcePath.trim().startsWith("/")
+        ? body.sourcePath.trim().slice(0, 200)
+        : FORM_META[body.formType].defaultSourcePath;
+    const stakeholderCategory =
+      typeof body.stakeholderCategory === "string"
+        ? body.stakeholderCategory.trim().slice(0, 160)
+        : undefined;
+
+    const fields = sanitizeFields(body.fields);
+    if (fields.length === 0) {
+      fields.push({ label: "Email Address", value: senderEmail });
+    }
+
+    const payload: FormSubmissionPayload = {
+      formType: body.formType,
+      senderName,
+      senderEmail,
+      sourcePath,
+      stakeholderCategory,
+      fields,
+    };
+
+    const baseUrl = resolveSiteBaseUrl(request);
+
+    // If user explicitly submits a subscription or registration form, clear any prior unsubscribe flag
+    if (
+      payload.formType === "register-interest" ||
+      payload.formType === "insights-subscribe" ||
+      payload.formType === "newsletter-subscribe"
+    ) {
+      await removeUnsubscribe(senderEmail);
+    }
+
+    // 1. Send internal branded notification to info@wdlafrica.org FIRST
+    const adminEmail = renderAdminNotificationEmail(payload, baseUrl);
+    const adminResult = await sendEmail({
+      to: ADMIN_RECIPIENT_EMAIL,
+      subject: adminEmail.subject,
+      html: adminEmail.html,
+      text: adminEmail.text,
+      replyTo: senderEmail,
+    });
+
+    // 2. Send branded confirmation email to the user
+    const userEmail =
+      payload.formType === "register-interest"
+        ? renderRegisterInterestUserEmail(payload, baseUrl)
+        : renderGeneralFormUserEmail(payload, baseUrl);
+
+    const { oneClickApiUrl } = buildUnsubscribeUrls(baseUrl, senderEmail);
+
+    const userResult = await sendEmail({
+      to: senderEmail,
+      subject: userEmail.subject,
+      html: userEmail.html,
+      text: userEmail.text,
+      replyTo: ADMIN_RECIPIENT_EMAIL,
+      unsubscribeOneClickUrl: oneClickApiUrl,
+      unsubscribeMailto: ADMIN_RECIPIENT_EMAIL,
+    });
+
+    return NextResponse.json({
+      ok: true,
+      adminDelivered: adminResult.delivered,
+      userDelivered: userResult.delivered,
+      provider: adminResult.provider,
+    });
+  } catch (err) {
+    console.error("[WDLA Form Submission Error]", err);
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "We could not complete your submission right now. Please try again or email info@wdlafrica.org directly.",
+      },
+      { status: 500 }
+    );
+  }
+}

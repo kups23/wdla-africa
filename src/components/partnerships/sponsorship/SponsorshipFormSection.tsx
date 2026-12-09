@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCheck, ChevronDown } from "lucide-react";
+import { ArrowRight, CheckCheck, ChevronDown, Loader2 } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import PartnershipSuccessModal from "@/components/partnerships/enquiry/PartnershipSuccessModal";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const SPONSORSHIP_TYPES = [
   "Headline / Lead Sponsorship",
@@ -46,7 +47,9 @@ export default function SponsorshipFormSection() {
   const [phoneNumber, setPhoneNumber] = useState("");
 
   // Country flag + autocomplete input
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
+    COUNTRIES[0],
+  );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
 
@@ -56,6 +59,8 @@ export default function SponsorshipFormSection() {
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [receiveUpdates, setReceiveUpdates] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
@@ -65,7 +70,10 @@ export default function SponsorshipFormSection() {
       if (phoneRef.current && !phoneRef.current.contains(e.target as Node)) {
         setPhoneDropdownOpen(false);
       }
-      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+      if (
+        countryRef.current &&
+        !countryRef.current.contains(e.target as Node)
+      ) {
         setCountryDropdownOpen(false);
       }
     };
@@ -85,10 +93,55 @@ export default function SponsorshipFormSection() {
     setCountryDropdownOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!agreedTerms) return;
-    setShowSuccessModal(true);
+    if (!agreedTerms || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "sponsorship-enquiry",
+        senderName: contactName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/partnerships/sponsorship-enquiry",
+        fields: [
+          { label: "Organisation Name", value: organisationName.trim() },
+          { label: "Website", value: website.trim() },
+          { label: "Contact Person's Name", value: contactName.trim() },
+          { label: "Job Title", value: jobTitle.trim() },
+          { label: "Email", value: email.trim() },
+          {
+            label: "Phone Number",
+            value: phoneNumber.trim()
+              ? `${phoneCountry.name} (${phoneCountry.code}) ${phoneNumber.trim()}`
+              : "",
+          },
+          {
+            label: "Country",
+            value: countryQuery.trim() || selectedCountry.name,
+          },
+          { label: "Sponsorship Type", value: sponsorshipType },
+          { label: "Area of Support", value: supportArea },
+          { label: "Sponsorship Summary", value: interestSummary.trim() },
+          {
+            label: "Receive WDLA Updates",
+            value: receiveUpdates ? "Yes" : "No",
+          },
+        ],
+      });
+
+      setShowSuccessModal(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -216,7 +269,9 @@ export default function SponsorshipFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Select phone country code"
                     >
-                      <span className="text-base leading-none">{phoneCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {phoneCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -246,7 +301,9 @@ export default function SponsorshipFormSection() {
                               : "text-neutral-800"
                           }`}
                         >
-                          <span className="text-base leading-none">{c.flag}</span>
+                          <span className="text-base leading-none">
+                            {c.flag}
+                          </span>
                           <span className="truncate">{c.name}</span>
                         </button>
                       ))}
@@ -268,7 +325,9 @@ export default function SponsorshipFormSection() {
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Toggle country list"
                     >
-                      <span className="text-base leading-none">{selectedCountry.flag}</span>
+                      <span className="text-base leading-none">
+                        {selectedCountry.flag}
+                      </span>
                       <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                     </button>
                     <input
@@ -282,7 +341,8 @@ export default function SponsorshipFormSection() {
                         setCountryQuery(val);
                         setCountryDropdownOpen(true);
                         const exact = COUNTRIES.find(
-                          (c) => c.name.toLowerCase() === val.trim().toLowerCase()
+                          (c) =>
+                            c.name.toLowerCase() === val.trim().toLowerCase(),
                         );
                         if (exact) setSelectedCountry(exact);
                       }}
@@ -308,7 +368,9 @@ export default function SponsorshipFormSection() {
                                 : "text-neutral-800"
                             }`}
                           >
-                            <span className="text-base leading-none">{c.flag}</span>
+                            <span className="text-base leading-none">
+                              {c.flag}
+                            </span>
                             <span className="truncate">{c.name}</span>
                           </button>
                         ))
@@ -340,7 +402,11 @@ export default function SponsorshipFormSection() {
                       Select...
                     </option>
                     {SPONSORSHIP_TYPES.map((type) => (
-                      <option key={type} value={type} className="text-neutral-900">
+                      <option
+                        key={type}
+                        value={type}
+                        className="text-neutral-900"
+                      >
                         {type}
                       </option>
                     ))}
@@ -371,7 +437,11 @@ export default function SponsorshipFormSection() {
                       Select...
                     </option>
                     {SUPPORT_AREAS.map((area) => (
-                      <option key={area} value={area} className="text-neutral-900">
+                      <option
+                        key={area}
+                        value={area}
+                        className="text-neutral-900"
+                      >
                         {area}
                       </option>
                     ))}
@@ -422,8 +492,8 @@ export default function SponsorshipFormSection() {
                     >
                       Terms and Conditions
                     </Link>
-                    . I understand how my information will be collected and used to process this
-                    submission.
+                    . I understand how my information will be collected and used
+                    to process this submission.
                   </span>
                 </label>
 
@@ -435,20 +505,39 @@ export default function SponsorshipFormSection() {
                     className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
                   />
                   <span className="text-sm text-white/90 leading-relaxed">
-                    I will also like to receive updates, news and future opportunities from
-                    Workforce Deal Lab Africa (optional).
+                    I will also like to receive updates, news and future
+                    opportunities from Workforce Deal Lab Africa (optional).
                   </span>
                 </label>
               </div>
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                >
+                  {submitError}
+                </p>
+              )}
 
               {/* Submit Button */}
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                  disabled={isSubmitting}
+                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                 >
-                  <span>SUBMIT</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>SUBMITTING…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBMIT</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

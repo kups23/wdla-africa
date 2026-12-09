@@ -3,14 +3,31 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Compass, CheckCircle2 } from "lucide-react";
+import { Compass, CheckCircle2, Loader2 } from "lucide-react";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const SOCIAL_LINKS = [
   { icon: "/images/program/s1.png", label: "X", href: "https://x.com" },
-  { icon: "/images/program/s2.png", label: "Facebook", href: "https://facebook.com" },
-  { icon: "/images/program/s3.png", label: "Instagram", href: "https://instagram.com" },
-  { icon: "/images/program/s4.png", label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: "/images/program/s5.png", label: "WhatsApp", href: "https://whatsapp.com" },
+  {
+    icon: "/images/program/s2.png",
+    label: "Facebook",
+    href: "https://facebook.com",
+  },
+  {
+    icon: "/images/program/s3.png",
+    label: "Instagram",
+    href: "https://instagram.com",
+  },
+  {
+    icon: "/images/program/s4.png",
+    label: "LinkedIn",
+    href: "https://linkedin.com",
+  },
+  {
+    icon: "/images/program/s5.png",
+    label: "WhatsApp",
+    href: "https://whatsapp.com",
+  },
 ];
 
 export default function ContactContent() {
@@ -20,11 +37,42 @@ export default function ContactContent() {
   const [website, setWebsite] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (!fullName.trim() || !email.trim() || !message.trim() || isSubmitting)
+      return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "contact",
+        senderName: fullName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/contact",
+        fields: [
+          { label: "Full Name", value: fullName.trim() },
+          { label: "Email Address", value: email.trim() },
+          { label: "Phone Number", value: phone.trim() },
+          { label: "Website", value: website.trim() },
+          { label: "Message", value: message.trim() },
+        ],
+      });
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send your message right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -91,10 +139,11 @@ export default function ContactContent() {
                 </h2>
 
                 <p className="text-neutral-700 text-base sm:text-[17px] leading-[1.6] font-normal mb-10">
-                  Have a question about attending, exhibiting, partnering or speaking?
-                  Send us a message and the right team will get back to you. Whether you
-                  represent a government, an employer, a university or a startup, we’d
-                  like to hear how you want to be part of Workforce Deal Lab Africa.
+                  Have a question about attending, exhibiting, partnering or
+                  speaking? Send us a message and the right team will get back
+                  to you. Whether you represent a government, an employer, a
+                  university or a startup, we’d like to hear how you want to be
+                  part of Workforce Deal Lab Africa.
                 </p>
 
                 {/* Address, Phone, E-mail */}
@@ -108,7 +157,9 @@ export default function ContactContent() {
                       className="w-6 h-6 object-contain shrink-0 mt-0.5"
                     />
                     <div>
-                      <p className="text-sm font-bold text-neutral-950">Address</p>
+                      <p className="text-sm font-bold text-neutral-950">
+                        Address
+                      </p>
                       <p className="text-xs sm:text-sm text-neutral-700 mt-0.5">
                         123, Coastal road, Rwanda
                       </p>
@@ -124,7 +175,9 @@ export default function ContactContent() {
                       className="w-6 h-6 object-contain shrink-0 mt-0.5"
                     />
                     <div>
-                      <p className="text-sm font-bold text-neutral-950">Phone</p>
+                      <p className="text-sm font-bold text-neutral-950">
+                        Phone
+                      </p>
                       <p className="text-xs sm:text-sm text-neutral-700 mt-0.5">
                         +123 456 7890
                       </p>
@@ -140,7 +193,9 @@ export default function ContactContent() {
                       className="w-6 h-6 object-contain shrink-0 mt-0.5"
                     />
                     <div>
-                      <p className="text-sm font-bold text-neutral-950">E-mail</p>
+                      <p className="text-sm font-bold text-neutral-950">
+                        E-mail
+                      </p>
                       <p className="text-xs sm:text-sm text-neutral-700 mt-0.5">
                         info@gmail.com
                       </p>
@@ -204,8 +259,8 @@ export default function ContactContent() {
                     Message Sent
                   </h3>
                   <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                    Thank you, {fullName}. The right team at Workforce Deal Lab Africa will
-                    get back to you shortly.
+                    Thank you, {fullName}. The right team at Workforce Deal Lab
+                    Africa will get back to you shortly.
                   </p>
                   <button
                     type="button"
@@ -271,7 +326,9 @@ export default function ContactContent() {
                   <div>
                     <label className="block text-sm font-medium text-white mb-2">
                       Website{" "}
-                      <span className="text-white/60 font-normal">(Optional)</span>
+                      <span className="text-white/60 font-normal">
+                        (Optional)
+                      </span>
                     </label>
                     <input
                       type="text"
@@ -295,12 +352,29 @@ export default function ContactContent() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center transition-all shadow-md cursor-pointer"
+                      disabled={isSubmitting}
+                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2 transition-all shadow-md cursor-pointer"
                     >
-                      Submit Your Message
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Sending…</span>
+                        </>
+                      ) : (
+                        <span>Submit Your Message</span>
+                      )}
                     </button>
                   </div>
                 </form>

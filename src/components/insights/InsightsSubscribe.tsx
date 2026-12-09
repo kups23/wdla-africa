@@ -1,17 +1,44 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { submitSiteForm } from "@/lib/submitForm";
 
 export default function InsightsSubscribe() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    if (!email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "insights-subscribe",
+        senderEmail: email.trim(),
+        sourcePath: "/insights",
+        fields: [
+          { label: "Email Address", value: email.trim() },
+          { label: "Subscription Source", value: "Insights & News Page" },
+        ],
+      });
+
+      setSubscribed(true);
+      setEmail("");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to subscribe right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -27,7 +54,11 @@ export default function InsightsSubscribe() {
               Stay informed
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white leading-[1.12] tracking-tight">
-              Get new insights in <span className="text-[#F5A623]">your <br />inbox.</span>
+              Get new insights in{" "}
+              <span className="text-[#F5A623]">
+                your <br />
+                inbox.
+              </span>
             </h2>
           </div>
 
@@ -37,10 +68,12 @@ export default function InsightsSubscribe() {
               <div className="bg-white/10 border border-[#F5A623]/50 rounded-2xl p-6 flex items-center gap-4">
                 <CheckCircle2 className="w-6 h-6 text-[#F5A623] shrink-0" />
                 <div>
-                  <p className="text-white font-bold text-sm">You’re subscribed!</p>
+                  <p className="text-white font-bold text-sm">
+                    You’re subscribed!
+                  </p>
                   <p className="text-neutral-300 text-xs mt-0.5">
-                    We’ll send new Workforce Deal Lab Africa insights and summit updates straight to
-                    your inbox.
+                    We’ll send new Workforce Deal Lab Africa insights and summit
+                    updates straight to your inbox.
                   </p>
                 </div>
               </div>
@@ -64,12 +97,22 @@ export default function InsightsSubscribe() {
                   />
                   <button
                     type="submit"
+                    disabled={isSubmitting}
                     aria-label="Subscribe to insights"
-                    className="w-14 h-[52px] bg-[#F5A623] hover:bg-[#e09419] text-white rounded-xl flex items-center justify-center shrink-0 transition-all shadow-md cursor-pointer"
+                    className="w-14 h-[52px] bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white rounded-xl flex items-center justify-center shrink-0 transition-all shadow-md cursor-pointer"
                   >
-                    <ArrowRight className="w-5 h-5" />
+                    {isSubmitting ? (
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <ArrowRight className="w-5 h-5" />
+                    )}
                   </button>
                 </div>
+                {submitError && (
+                  <p role="alert" className="mt-2.5 text-xs text-red-300">
+                    {submitError}
+                  </p>
+                )}
               </form>
             )}
           </div>

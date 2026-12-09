@@ -3,12 +3,14 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const SPEAKER_PLACEHOLDERS = [
   {
     title: "Practitioners",
-    description: "People working directly on the move from education to employment.",
+    description:
+      "People working directly on the move from education to employment.",
   },
   {
     title: "Researchers",
@@ -17,7 +19,8 @@ const SPEAKER_PLACEHOLDERS = [
   },
   {
     title: "Institutional Leaders",
-    description: "Leaders of institutions with first-hand experience of these challenges.",
+    description:
+      "Leaders of institutions with first-hand experience of these challenges.",
   },
 ];
 
@@ -45,11 +48,43 @@ export default function SpeakersContent() {
   const [topic, setTopic] = useState("");
   const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !consent) return;
-    setSubmitted(true);
+    if (!fullName.trim() || !email.trim() || !consent || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "speaker-interest",
+        senderName: fullName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/speakers",
+        fields: [
+          { label: "Full Name", value: fullName.trim() },
+          { label: "Email Address", value: email.trim() },
+          { label: "Phone Number", value: phone.trim() },
+          { label: "Organisation and Role", value: orgRole.trim() },
+          { label: "Speaker Category", value: category || "Not specified" },
+          { label: "Proposed Topic / Contribution", value: topic.trim() },
+          { label: "Privacy Consent", value: "Agreed" },
+        ],
+      });
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -75,10 +110,11 @@ export default function SpeakersContent() {
               <span className="text-[#F5A623]">Coming Soon</span>
             </h2>
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-3xl mx-auto mb-7">
-              Workforce Deal Lab Africa promotes meaningful gender representation, ensuring
-              women&apos;s leadership, expertise and perspectives are reflected across all
-              sessions and programme activities. We&apos;re putting the lineup together. Register
-              your interest to hear when the first speakers are announced.
+              Workforce Deal Lab Africa promotes meaningful gender
+              representation, ensuring women&apos;s leadership, expertise and
+              perspectives are reflected across all sessions and programme
+              activities. We&apos;re putting the lineup together. Register your
+              interest to hear when the first speakers are announced.
             </p>
             <Link
               href="/register-interest"
@@ -119,8 +155,9 @@ export default function SpeakersContent() {
                 Speak at Workforce Deal Lab Africa
               </h3>
               <p className="text-neutral-300 text-[15px] max-w-3xl leading-relaxed font-normal">
-                Practitioners, researchers and institutional leaders with practical experience of
-                education-to-employment challenges are invited to express interest.
+                Practitioners, researchers and institutional leaders with
+                practical experience of education-to-employment challenges are
+                invited to express interest.
               </p>
             </div>
             <Link
@@ -168,8 +205,8 @@ export default function SpeakersContent() {
                     Expression of Interest Received
                   </h3>
                   <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                    Thank you, {fullName}. Our programme team will review your proposed
-                    contribution and follow up directly.
+                    Thank you, {fullName}. Our programme team will review your
+                    proposed contribution and follow up directly.
                   </p>
                   <button
                     type="button"
@@ -221,7 +258,9 @@ export default function SpeakersContent() {
                     <div>
                       <label className="block text-sm font-medium text-white mb-2">
                         Phone number{" "}
-                        <span className="text-white/60 font-normal">(Optional)</span>
+                        <span className="text-white/60 font-normal">
+                          (Optional)
+                        </span>
                       </label>
                       <input
                         type="tel"
@@ -288,13 +327,32 @@ export default function SpeakersContent() {
                     </span>
                   </label>
 
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="pt-4">
                     <button
                       type="submit"
-                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+                      disabled={isSubmitting}
+                      className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
                     >
-                      <span>Submit</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Submitting…</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Submit</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

@@ -1,10 +1,52 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { submitSiteForm } from "@/lib/submitForm";
 
 export default function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const sourcePath =
+        typeof window !== "undefined" ? window.location.pathname : "/";
+      await submitSiteForm({
+        formType: "newsletter-subscribe",
+        senderEmail: newsletterEmail.trim(),
+        sourcePath,
+        fields: [
+          { label: "Email Address", value: newsletterEmail.trim() },
+          {
+            label: "Subscription Source",
+            value: `Footer Newsletter (${sourcePath})`,
+          },
+        ],
+      });
+
+      setSubscribed(true);
+      setNewsletterEmail("");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to subscribe right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <footer className="bg-[#0B1F33] text-white pt-20 pb-14">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
@@ -22,11 +64,13 @@ export default function Footer() {
               />
             </Link>
             <p className="text-[13px] text-neutral-400 mt-7 mb-7 leading-relaxed max-w-sm font-normal">
-              WDLA is committed to advancing inclusive education-to-employment pathways and
-              promoting equitable opportunities for women and men, girls and boys across
-              Africa&apos;s changing workforce.
+              WDLA is committed to advancing inclusive education-to-employment
+              pathways and promoting equitable opportunities for women and men,
+              girls and boys across Africa&apos;s changing workforce.
             </p>
-            <p className="text-[13px] text-neutral-400 mb-3.5">An initiative convened by Nanaade</p>
+            <p className="text-[13px] text-neutral-400 mb-3.5">
+              An initiative convened by Nanaade
+            </p>
             <div className="flex items-center gap-3">
               {/* LinkedIn */}
               <Link
@@ -110,27 +154,42 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link
+                  href="/about"
+                  className="hover:text-white transition-colors"
+                >
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/programme" className="hover:text-white transition-colors">
+                <Link
+                  href="/programme"
+                  className="hover:text-white transition-colors"
+                >
                   Programme
                 </Link>
               </li>
               <li>
-                <Link href="/speakers" className="hover:text-white transition-colors">
+                <Link
+                  href="/speakers"
+                  className="hover:text-white transition-colors"
+                >
                   Speakers
                 </Link>
               </li>
               <li>
-                <Link href="/solutions" className="hover:text-white transition-colors">
+                <Link
+                  href="/solutions"
+                  className="hover:text-white transition-colors"
+                >
                   Solutions Showcase
                 </Link>
               </li>
               <li>
-                <Link href="/partnerships" className="hover:text-white transition-colors">
+                <Link
+                  href="/partnerships"
+                  className="hover:text-white transition-colors"
+                >
                   Partnerships
                 </Link>
               </li>
@@ -144,27 +203,42 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
-                <Link href="/insights" className="hover:text-white transition-colors">
+                <Link
+                  href="/insights"
+                  className="hover:text-white transition-colors"
+                >
                   Insights & News
                 </Link>
               </li>
               <li>
-                <Link href="#publications" className="hover:text-white transition-colors">
+                <Link
+                  href="#publications"
+                  className="hover:text-white transition-colors"
+                >
                   Publications
                 </Link>
               </li>
               <li>
-                <Link href="#downloads" className="hover:text-white transition-colors">
+                <Link
+                  href="#downloads"
+                  className="hover:text-white transition-colors"
+                >
                   Download Centre
                 </Link>
               </li>
               <li>
-                <Link href="#media" className="hover:text-white transition-colors">
+                <Link
+                  href="#media"
+                  className="hover:text-white transition-colors"
+                >
                   Media Resources
                 </Link>
               </li>
               <li>
-                <Link href="#faqs" className="hover:text-white transition-colors">
+                <Link
+                  href="#faqs"
+                  className="hover:text-white transition-colors"
+                >
                   FAQs
                 </Link>
               </li>
@@ -178,22 +252,34 @@ export default function Footer() {
             </p>
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
-                <Link href="/register-interest" className="hover:text-white transition-colors">
+                <Link
+                  href="/register-interest"
+                  className="hover:text-white transition-colors"
+                >
                   Register Interest
                 </Link>
               </li>
               <li>
-                <Link href="/solutions/apply-to-exhibit" className="hover:text-white transition-colors">
+                <Link
+                  href="/solutions/apply-to-exhibit"
+                  className="hover:text-white transition-colors"
+                >
                   Apply to Exhibit
                 </Link>
               </li>
               <li>
-                <Link href="/partnerships" className="hover:text-white transition-colors">
+                <Link
+                  href="/partnerships"
+                  className="hover:text-white transition-colors"
+                >
                   Partner With Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link
+                  href="/contact"
+                  className="hover:text-white transition-colors"
+                >
                   Contact
                 </Link>
               </li>
@@ -212,39 +298,80 @@ export default function Footer() {
             </p>
           </div>
 
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="flex items-center border-b border-white/50 pb-2 w-full sm:w-96"
-          >
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="bg-transparent text-white placeholder-neutral-500 text-xs w-full focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="text-xs font-bold uppercase tracking-[0.1em] text-white hover:text-[#F5A623] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap pl-3"
-            >
-              SUBSCRIBE
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </form>
+          <div className="w-full sm:w-96">
+            {subscribed ? (
+              <div className="flex items-center gap-2.5 text-xs text-[#F5A623] font-medium">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>
+                  Thank you for subscribing! Check your inbox for confirmation.
+                </span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex items-center border-b border-white/50 pb-2 w-full"
+              >
+                <input
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="bg-transparent text-white placeholder-neutral-500 text-xs w-full focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="text-xs font-bold uppercase tracking-[0.1em] text-white hover:text-[#F5A623] disabled:opacity-60 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap pl-3 cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>SENDING</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBSCRIBE</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+            {submitError && (
+              <p role="alert" className="mt-2 text-[11px] text-red-300">
+                {submitError}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Bottom Legal / Copyright Bar */}
         <div className="pt-10 flex flex-col md:flex-row items-start md:items-center justify-between text-xs text-neutral-400 gap-5">
           <p>© 2026 Workforce Deal Lab Africa. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-neutral-400">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white transition-colors"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+            <Link
+              href="/terms-and-conditions"
+              className="hover:text-white transition-colors"
+            >
               Terms and Conditions
             </Link>
-            <Link href="#cookies" className="hover:text-white transition-colors">
+            <Link
+              href="#cookies"
+              className="hover:text-white transition-colors"
+            >
               Cookie Policy
             </Link>
-            <Link href="#accessibility" className="hover:text-white transition-colors">
+            <Link
+              href="#accessibility"
+              className="hover:text-white transition-colors"
+            >
               Accessibility Statement
             </Link>
           </div>

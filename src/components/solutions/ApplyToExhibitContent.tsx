@@ -3,8 +3,9 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Loader2, X } from "lucide-react";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
+import { submitSiteForm } from "@/lib/submitForm";
 
 const WHAT_WE_LOOK_FOR = [
   "Practical experience of education-to-employment challenges",
@@ -44,7 +45,9 @@ export default function ApplyToExhibitContent() {
   const [phoneNumber, setPhoneNumber] = useState("");
 
   // Country flag + autocomplete input
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
+    COUNTRIES[0],
+  );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
 
@@ -52,11 +55,17 @@ export default function ApplyToExhibitContent() {
   const [showcaseTitle, setShowcaseTitle] = useState("");
   const [productDescription, setProductDescription] = useState("");
   const [solutionArea, setSolutionArea] = useState("");
-  const [needsPhysicalSpace, setNeedsPhysicalSpace] = useState<"YES" | "NO" | null>(null);
-  const [interestedInDemo, setInterestedInDemo] = useState<"YES" | "NO" | null>(null);
+  const [needsPhysicalSpace, setNeedsPhysicalSpace] = useState<
+    "YES" | "NO" | null
+  >(null);
+  const [interestedInDemo, setInterestedInDemo] = useState<"YES" | "NO" | null>(
+    null,
+  );
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [receiveUpdates, setReceiveUpdates] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
@@ -66,7 +75,10 @@ export default function ApplyToExhibitContent() {
       if (phoneRef.current && !phoneRef.current.contains(e.target as Node)) {
         setPhoneDropdownOpen(false);
       }
-      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+      if (
+        countryRef.current &&
+        !countryRef.current.contains(e.target as Node)
+      ) {
         setCountryDropdownOpen(false);
       }
     };
@@ -99,10 +111,67 @@ export default function ApplyToExhibitContent() {
     setCountryDropdownOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!orgName.trim() || !email.trim() || !agreedTerms) return;
-    setShowSuccessModal(true);
+    if (!orgName.trim() || !email.trim() || !agreedTerms || isSubmitting)
+      return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "apply-to-exhibit",
+        senderName: contactName.trim() || orgName.trim(),
+        senderEmail: email.trim(),
+        sourcePath: "/solutions/apply-to-exhibit",
+        fields: [
+          { label: "Organisation Name", value: orgName.trim() },
+          { label: "Website", value: website.trim() },
+          { label: "Contact Person's Name", value: contactName.trim() },
+          { label: "Email", value: email.trim() },
+          {
+            label: "Phone Number",
+            value: phoneNumber.trim()
+              ? `${phoneCountry.name} (${phoneCountry.code}) ${phoneNumber.trim()}`
+              : "",
+          },
+          {
+            label: "Country",
+            value: countryQuery.trim() || selectedCountry.name,
+          },
+          { label: "Organisation Type", value: orgType },
+          { label: "Showcase Title", value: showcaseTitle.trim() },
+          {
+            label: "Product / Solution Description",
+            value: productDescription.trim(),
+          },
+          { label: "Solution Area", value: solutionArea },
+          {
+            label: "Requires Physical Exhibition Space",
+            value: needsPhysicalSpace ?? "Not specified",
+          },
+          {
+            label: "Interested in Product Demonstration",
+            value: interestedInDemo ?? "Not specified",
+          },
+          {
+            label: "Receive WDLA Updates",
+            value: receiveUpdates ? "Yes" : "No",
+          },
+        ],
+      });
+
+      setShowSuccessModal(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit right now. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -140,8 +209,8 @@ export default function ApplyToExhibitContent() {
                 Solution
               </h2>
               <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
-                Tell us about your organisation and your solution. The team reviews every
-                application against the five Showcase areas.
+                Tell us about your organisation and your solution. The team
+                reviews every application against the five Showcase areas.
               </p>
             </div>
 
@@ -171,7 +240,9 @@ export default function ApplyToExhibitContent() {
                         <h3 className="text-sm font-bold text-neutral-950 leading-snug">
                           Submit your application
                         </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">About 10 minutes</p>
+                        <p className="text-xs text-neutral-500 mt-0.5">
+                          About 10 minutes
+                        </p>
                       </div>
                     </div>
 
@@ -183,7 +254,9 @@ export default function ApplyToExhibitContent() {
                         <h3 className="text-sm font-bold text-neutral-950 leading-snug">
                           Confirmation email
                         </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">Sent straight away</p>
+                        <p className="text-xs text-neutral-500 mt-0.5">
+                          Sent straight away
+                        </p>
                       </div>
                     </div>
 
@@ -326,7 +399,9 @@ export default function ApplyToExhibitContent() {
                           className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                           aria-label="Select phone country code"
                         >
-                          <span className="text-base leading-none">{phoneCountry.flag}</span>
+                          <span className="text-base leading-none">
+                            {phoneCountry.flag}
+                          </span>
                           <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                         </button>
                         <input
@@ -356,7 +431,9 @@ export default function ApplyToExhibitContent() {
                                   : "text-neutral-800"
                               }`}
                             >
-                              <span className="text-base leading-none">{c.flag}</span>
+                              <span className="text-base leading-none">
+                                {c.flag}
+                              </span>
                               <span className="truncate">{c.name}</span>
                             </button>
                           ))}
@@ -374,11 +451,15 @@ export default function ApplyToExhibitContent() {
                       <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
                         <button
                           type="button"
-                          onClick={() => setCountryDropdownOpen((prev) => !prev)}
+                          onClick={() =>
+                            setCountryDropdownOpen((prev) => !prev)
+                          }
                           className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                           aria-label="Toggle country list"
                         >
-                          <span className="text-base leading-none">{selectedCountry.flag}</span>
+                          <span className="text-base leading-none">
+                            {selectedCountry.flag}
+                          </span>
                           <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
                         </button>
                         <input
@@ -392,7 +473,9 @@ export default function ApplyToExhibitContent() {
                             setCountryQuery(val);
                             setCountryDropdownOpen(true);
                             const exact = COUNTRIES.find(
-                              (c) => c.name.toLowerCase() === val.trim().toLowerCase()
+                              (c) =>
+                                c.name.toLowerCase() ===
+                                val.trim().toLowerCase(),
                             );
                             if (exact) setSelectedCountry(exact);
                           }}
@@ -418,7 +501,9 @@ export default function ApplyToExhibitContent() {
                                     : "text-neutral-800"
                                 }`}
                               >
-                                <span className="text-base leading-none">{c.flag}</span>
+                                <span className="text-base leading-none">
+                                  {c.flag}
+                                </span>
                                 <span className="truncate">{c.name}</span>
                               </button>
                             ))
@@ -450,7 +535,11 @@ export default function ApplyToExhibitContent() {
                           Select...
                         </option>
                         {ORGANIZATION_TYPES.map((type) => (
-                          <option key={type} value={type} className="text-neutral-900">
+                          <option
+                            key={type}
+                            value={type}
+                            className="text-neutral-900"
+                          >
                             {type}
                           </option>
                         ))}
@@ -523,7 +612,11 @@ export default function ApplyToExhibitContent() {
                           Select...
                         </option>
                         {SHOWCASE_AREAS.map((area) => (
-                          <option key={area} value={area} className="text-neutral-900">
+                          <option
+                            key={area}
+                            value={area}
+                            className="text-neutral-900"
+                          >
                             {area}
                           </option>
                         ))}
@@ -566,7 +659,8 @@ export default function ApplyToExhibitContent() {
                   {/* Row 9: Would you be interested in delivering a product demonstration? (YES / NO) */}
                   <div>
                     <p className="block text-sm font-medium text-white mb-2.5">
-                      Would you be interested in delivering a product demonstration?
+                      Would you be interested in delivering a product
+                      demonstration?
                     </p>
                     <div className="grid grid-cols-2 gap-3">
                       <button
@@ -620,8 +714,8 @@ export default function ApplyToExhibitContent() {
                       >
                         Terms and Conditions
                       </Link>
-                      . I understand how my information will be collected and used to process this
-                      submission.
+                      . I understand how my information will be collected and
+                      used to process this submission.
                     </span>
                   </label>
 
@@ -633,20 +727,39 @@ export default function ApplyToExhibitContent() {
                       className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
                     />
                     <span className="text-sm text-white/95 leading-relaxed">
-                      I will also like to receive updates, news and future opportunities from
-                      Workforce Deal Lab Africa (optional).
+                      I will also like to receive updates, news and future
+                      opportunities from Workforce Deal Lab Africa (optional).
                     </span>
                   </label>
                 </div>
+
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                  >
+                    {submitError}
+                  </p>
+                )}
 
                 {/* Submit Button */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+                    disabled={isSubmitting}
+                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
                   >
-                    <span>SUBMIT</span>
-                    <ArrowRight className="w-4 h-4" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>SUBMITTING…</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>SUBMIT</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
@@ -732,8 +845,9 @@ export default function ApplyToExhibitContent() {
 
               {/* Subtitle */}
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg mx-auto mt-4">
-                Our team will review your submission and contact you with information about
-                available exhibition opportunities, requirements and applicable fees.
+                Our team will review your submission and contact you with
+                information about available exhibition opportunities,
+                requirements and applicable fees.
               </p>
 
               {/* Bottom Two Buttons */}
