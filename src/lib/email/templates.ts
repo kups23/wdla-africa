@@ -253,9 +253,9 @@ export function renderRegisterInterestUserEmail(
   const logoImgUrl = `${baseUrl}/images/email-logo.png`;
   const solutionsUrl = `${baseUrl}/solutions`;
   const partnershipsUrl = `${baseUrl}/partnerships`;
-  const insightsUrl = `${baseUrl}/insights`;
   const privacyUrl = `${baseUrl}/privacy-policy`;
   const contactUrl = `${baseUrl}/contact`;
+  const nanaadeUrl = "https://nanaade.ai";
 
   const subject = FORM_META["register-interest"].userSubject;
   const preheader =
@@ -333,7 +333,7 @@ export function renderRegisterInterestUserEmail(
                 Hi ${escapeHtml(firstName)},
               </p>
               <p style="margin:0 0 28px 0;font-family:${FONT_BODY};font-size:18px;line-height:1.55;color:#CBD5E1;">
-                Thank you for registering your interest in <strong style="color:#F5A623;font-weight:700;">Workforce Deal Lab Africa</strong>. We&rsquo;ve noted that you&rsquo;re joining us as a ${escapeHtml(stakeholderLabel)}.
+                Thank you for registering your interest in <a href="${baseUrl}" target="_blank" style="color:#F5A623;font-weight:700;text-decoration:underline;">Workforce Deal Lab Africa</a>. We&rsquo;ve noted that you&rsquo;re joining us as a ${escapeHtml(stakeholderLabel)}.
               </p>
 
               <!-- 3 Pastel Event Detail Cards -->
@@ -496,15 +496,15 @@ export function renderRegisterInterestUserEmail(
                 </tr>
               </table>
 
-              <!-- Pill 3: Read Our Latest Insights -->
+              <!-- Pill 3: Our Partnerships -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:26px;background-color:#FFFFFF;border-radius:10px;">
                 <tr>
                   <td style="padding:14px 18px;">
-                    <a href="${insightsUrl}" target="_blank" style="display:block;text-decoration:none;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#0B1F33;text-transform:uppercase;">
+                    <a href="${partnershipsUrl}" target="_blank" style="display:block;text-decoration:none;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#0B1F33;text-transform:uppercase;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                         <tr>
                           <td align="left" style="font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#0B1F33;">
-                            READ OUR LATEST INSIGHTS
+                            OUR PARTNERSHIPS
                           </td>
                           <td align="right" style="font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#0B1F33;">
                             &rarr;
@@ -535,7 +535,7 @@ export function renderRegisterInterestUserEmail(
                 The Education-to-Employment Solutions Summit
               </p>
               <p style="margin:0 0 22px 0;font-family:${FONT_BODY};font-size:14px;line-height:1.5;color:#94A3B8;">
-                Convened by <span style="color:#F5A623;font-weight:600;">Nanaade</span>
+                Convened by <a href="${nanaadeUrl}" target="_blank" style="color:#F5A623;font-weight:600;text-decoration:underline;">Nanaade</a>
               </p>
               <p style="margin:0 0 18px 0;font-family:${FONT_BODY};font-size:13px;line-height:1.5;color:#94A3B8;">
                 You&rsquo;re receiving this email because you submitted a form on our website.
@@ -566,7 +566,7 @@ export function renderRegisterInterestUserEmail(
     "",
     `Hi ${firstName},`,
     "",
-    `Thank you for registering your interest in Workforce Deal Lab Africa. We've noted that you're joining us as a ${stakeholderLabel}.`,
+    `Thank you for registering your interest in Workforce Deal Lab Africa (${baseUrl}). We've noted that you're joining us as a ${stakeholderLabel}.`,
     "",
     "WHEN: 19–21 May 2027",
     "WHERE: Nairobi, Kenya",
@@ -582,13 +582,13 @@ export function renderRegisterInterestUserEmail(
     "WHILE YOU WAIT",
     `- Explore the Solutions Showcase: ${solutionsUrl}`,
     `- Partner With Us: ${partnershipsUrl}`,
-    `- Read Our Latest Insights: ${insightsUrl}`,
+    `- Our Partnerships: ${partnershipsUrl}`,
     "",
     "We look forward to seeing you in Nairobi.",
     "The Workforce Deal Lab Africa team",
     "",
     "---",
-    "Workforce Deal Lab Africa | The Education-to-Employment Solutions Summit | Convened by Nanaade",
+    `Workforce Deal Lab Africa (${baseUrl}) | The Education-to-Employment Solutions Summit | Convened by Nanaade (${nanaadeUrl})`,
     "You're receiving this email because you submitted a form on our website.",
     `Privacy notice: ${privacyUrl}`,
     `Contact us: ${contactUrl}`,
@@ -616,9 +616,9 @@ export function renderGeneralFormUserEmail(
   const logoImgUrl = `${baseUrl}/images/email-logo.png`;
   const solutionsUrl = `${baseUrl}/solutions`;
   const partnershipsUrl = `${baseUrl}/partnerships`;
-  const insightsUrl = `${baseUrl}/insights`;
   const privacyUrl = `${baseUrl}/privacy-policy`;
   const contactUrl = `${baseUrl}/contact`;
+  const nanaadeUrl = "https://nanaade.ai";
 
   const visibleSummaryFields = payload.fields
     .filter((f) => f.value && f.value.trim().length > 0)
@@ -736,8 +736,8 @@ export function renderGeneralFormUserEmail(
                 </tr>
                 <tr>
                   <td>
-                    <a href="${insightsUrl}" target="_blank" style="display:block;background-color:#FFFFFF;border-radius:8px;padding:12px 16px;text-decoration:none;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#0B1F33;">
-                      READ OUR LATEST INSIGHTS &rarr;
+                    <a href="${partnershipsUrl}" target="_blank" style="display:block;background-color:#FFFFFF;border-radius:8px;padding:12px 16px;text-decoration:none;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#0B1F33;">
+                      OUR PARTNERSHIPS &rarr;
                     </a>
                   </td>
                 </tr>
@@ -752,7 +752,7 @@ export function renderGeneralFormUserEmail(
                 <img src="${logoImgUrl}" alt="Workforce Deal Lab Africa" width="210" height="23" style="display:block;border:0;height:auto;max-width:210px;margin-bottom:16px;" />
               </a>
               <p style="margin:0 0 6px 0;font-family:${FONT_BODY};font-size:13px;line-height:1.5;color:#94A3B8;">
-                The Education-to-Employment Solutions Summit &middot; Convened by <span style="color:#F5A623;font-weight:600;">Nanaade</span>
+                The Education-to-Employment Solutions Summit &middot; Convened by <a href="${nanaadeUrl}" target="_blank" style="color:#F5A623;font-weight:600;text-decoration:underline;">Nanaade</a>
               </p>
               <p style="margin:0 0 16px 0;font-family:${FONT_BODY};font-size:12px;line-height:1.5;color:#94A3B8;">
                 You&rsquo;re receiving this email because you submitted the ${escapeHtml(meta.formName)} on our website.
@@ -793,10 +793,10 @@ export function renderGeneralFormUserEmail(
     "",
     `Solutions Showcase: ${solutionsUrl}`,
     `Partner With Us: ${partnershipsUrl}`,
-    `Latest Insights: ${insightsUrl}`,
+    `Our Partnerships: ${partnershipsUrl}`,
     "",
     "---",
-    "Workforce Deal Lab Africa | Convened by Nanaade",
+    `Workforce Deal Lab Africa (${baseUrl}) | Convened by Nanaade (${nanaadeUrl})`,
     `Privacy notice: ${privacyUrl}`,
     `Contact us: ${contactUrl}`,
     `Unsubscribe: ${unsubscribeUrl}`,
@@ -830,7 +830,7 @@ export function renderAdminNotificationEmail(
   const tableRowsHtml = allFields
     .map(
       (field, idx) => `<tr style="background-color:${idx % 2 === 0 ? "#FFFFFF" : "#F8FAFC"};">
-        <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;font-family:${FONT_MONO};font-size:11px;font-weight:700;letter-spacing:0.6px;color:#475569;text-transform:uppercase;width:36%;vertical-align:top;">
+        <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.5px;color:#475569;text-transform:uppercase;width:36%;vertical-align:top;">
           ${escapeHtml(field.label)}
         </td>
         <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;font-family:${FONT_BODY};font-size:14px;line-height:1.55;color:#0F172A;vertical-align:top;word-break:break-word;">
@@ -862,7 +862,7 @@ export function renderAdminNotificationEmail(
                     </a>
                   </td>
                   <td align="right" valign="middle">
-                    <span style="display:inline-block;background-color:#173B5E;border:1px solid #F5A623;border-radius:999px;padding:5px 12px;font-family:${FONT_MONO};font-size:10px;font-weight:700;letter-spacing:1px;color:#F5A623;text-transform:uppercase;">
+                    <span style="display:inline-block;background-color:#173B5E;border:1px solid #F5A623;border-radius:999px;padding:5px 12px;font-family:${FONT_BODY};font-size:11px;font-weight:700;letter-spacing:0.8px;color:#F5A623;text-transform:uppercase;">
                       NEW SUBMISSION
                     </span>
                   </td>
@@ -879,10 +879,10 @@ export function renderAdminNotificationEmail(
           <!-- Purpose & Source Context Banner -->
           <tr>
             <td class="mobile-pad" style="padding:28px 32px 20px 32px;background-color:#FFFFFF;">
-              <p style="margin:0 0 8px 0;font-family:${FONT_MONO};font-size:11px;font-weight:700;letter-spacing:1.4px;color:#D97706;text-transform:uppercase;">
+              <p style="margin:0 0 8px 0;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:1.2px;color:#D97706;text-transform:uppercase;">
                 ${escapeHtml(meta.badgeLabel)}
               </p>
-              <h1 style="margin:0 0 12px 0;font-family:${FONT_HEADING};font-size:26px;line-height:1.2;font-weight:700;color:#0B1F33;">
+              <h1 style="margin:0 0 12px 0;font-family:${FONT_BODY};font-size:26px;line-height:1.22;font-weight:700;color:#0B1F33;letter-spacing:-0.3px;">
                 ${escapeHtml(meta.formName)}
               </h1>
               <p style="margin:0 0 20px 0;font-family:${FONT_BODY};font-size:15px;line-height:1.6;color:#334155;">
@@ -903,7 +903,7 @@ export function renderAdminNotificationEmail(
               <!-- Submitted Fields Table -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;margin-bottom:26px;">
                 <tr>
-                  <td colspan="2" style="background-color:#0B1F33;padding:12px 16px;font-family:${FONT_MONO};font-size:11px;font-weight:700;letter-spacing:1.2px;color:#F5A623;text-transform:uppercase;">
+                  <td colspan="2" style="background-color:#0B1F33;padding:12px 16px;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:1px;color:#F5A623;text-transform:uppercase;">
                     SUBMITTED FORM DETAILS
                   </td>
                 </tr>
@@ -914,7 +914,7 @@ export function renderAdminNotificationEmail(
               <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="background-color:#F5A623;border-radius:8px;">
-                    <a href="mailto:${escapeHtml(payload.senderEmail)}?subject=${encodeURIComponent(`Re: ${meta.formName} — Workforce Deal Lab Africa`)}" style="display:inline-block;padding:13px 24px;font-family:${FONT_MONO};font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFFFF;text-decoration:none;text-transform:uppercase;">
+                    <a href="mailto:${escapeHtml(payload.senderEmail)}?subject=${encodeURIComponent(`Re: ${meta.formName} — Workforce Deal Lab Africa`)}" style="display:inline-block;padding:13px 24px;font-family:${FONT_BODY};font-size:12px;font-weight:700;letter-spacing:0.8px;color:#FFFFFF;text-decoration:none;text-transform:uppercase;">
                       REPLY TO ${escapeHtml(extractFirstName(displayName).toUpperCase())} &rarr;
                     </a>
                   </td>

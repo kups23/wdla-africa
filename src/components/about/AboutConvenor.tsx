@@ -41,7 +41,7 @@ export default function AboutConvenor() {
 
             <div className="mt-8">
               <Link
-                href="https://nanaade.com"
+                href="https://nanaade.ai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#F5A623] hover:text-[#E09419] underline underline-offset-8 text-base font-bold inline-flex items-center gap-2 transition-colors"

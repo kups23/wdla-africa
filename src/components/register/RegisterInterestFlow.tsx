@@ -9,6 +9,7 @@ import ProgrammeDropdown from "@/components/ProgrammeDropdown";
 import SolutionsDropdown from "@/components/SolutionsDropdown";
 import PartnershipsDropdown from "@/components/PartnershipsDropdown";
 import MobileNavDrawer from "@/components/MobileNavDrawer";
+import CountryDropdownList from "@/components/CountryDropdownList";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import {
   GENDER_OPTIONS,
@@ -50,6 +51,7 @@ export default function RegisterInterestFlow() {
   );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+  const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
   const [gender, setGender] = useState<GenderOption | "">("");
   const [organization, setOrganization] = useState("");
   const [stakeholderCategory, setStakeholderCategory] = useState("");
@@ -91,12 +93,6 @@ export default function RegisterInterestFlow() {
     };
   }, [rsvpModalOpen]);
 
-  const filteredCountries = COUNTRIES.filter((c) => {
-    const q = countryQuery.trim().toLowerCase();
-    if (!q || q === selectedCountry.name.toLowerCase()) return true;
-    return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
-  });
-
   const toggleArea = (area: string) => {
     setSelectedAreas((prev) =>
       prev.includes(area) ? prev.filter((a) => a !== area) : [...prev, area],
@@ -107,6 +103,7 @@ export default function RegisterInterestFlow() {
     setSelectedCountry(country);
     setCountryQuery(country.name);
     setCountryDropdownOpen(false);
+    setCountryOpenedViaFlag(false);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -509,7 +506,10 @@ export default function RegisterInterestFlow() {
                     <div className="flex items-center rounded-xl border border-neutral-400 bg-white px-3.5 py-2.5 focus-within:border-[#F5A623] focus-within:ring-1 focus-within:ring-[#F5A623]">
                       <button
                         type="button"
-                        onClick={() => setCountryDropdownOpen((prev) => !prev)}
+                        onClick={() => {
+                          setCountryOpenedViaFlag(true);
+                          setCountryDropdownOpen((prev) => !prev);
+                        }}
                         className="flex items-center gap-1 pr-2.5 mr-2.5 border-r border-neutral-200 cursor-pointer shrink-0"
                         aria-label="Toggle country list"
                       >
@@ -521,8 +521,12 @@ export default function RegisterInterestFlow() {
                       <input
                         type="text"
                         value={countryQuery}
-                        onFocus={() => setCountryDropdownOpen(true)}
+                        onFocus={() => {
+                          setCountryOpenedViaFlag(false);
+                          setCountryDropdownOpen(true);
+                        }}
                         onChange={(e) => {
+                          setCountryOpenedViaFlag(false);
                           setCountryQuery(e.target.value);
                           setCountryDropdownOpen(true);
                           const exact = COUNTRIES.find(
@@ -538,40 +542,15 @@ export default function RegisterInterestFlow() {
                     </div>
 
                     {countryDropdownOpen && (
-                      <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-neutral-200 rounded-xl shadow-xl max-h-56 overflow-y-auto z-50 py-1.5">
-                        {filteredCountries.length === 0 ? (
-                          <p className="px-4 py-2.5 text-xs text-neutral-500">
-                            No matching countries found
-                          </p>
-                        ) : (
-                          filteredCountries.map((country) => {
-                            const isSelected =
-                              selectedCountry.code === country.code;
-                            return (
-                              <button
-                                key={country.code}
-                                type="button"
-                                onClick={() => handleSelectCountry(country)}
-                                className={`w-full text-left px-3.5 py-2 text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? "bg-[#F5A623]/10 text-neutral-950 font-semibold"
-                                    : "text-neutral-700 hover:bg-neutral-50"
-                                }`}
-                              >
-                                <span className="flex items-center gap-2.5">
-                                  <span className="text-lg leading-none">
-                                    {country.flag}
-                                  </span>
-                                  <span>{country.name}</span>
-                                </span>
-                                {isSelected && (
-                                  <Check className="w-3.5 h-3.5 text-[#F5A623]" />
-                                )}
-                              </button>
-                            );
-                          })
-                        )}
-                      </div>
+                      <CountryDropdownList
+                        selectedCode={selectedCountry.code}
+                        externalQuery={countryQuery}
+                        currentCountryName={selectedCountry.name}
+                        onSelect={handleSelectCountry}
+                        showCheck
+                        autoFocusSearch={countryOpenedViaFlag}
+                        zIndexClass="z-50"
+                      />
                     )}
                   </div>
                 </div>

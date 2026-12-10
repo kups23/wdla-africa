@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCheck, ChevronDown, Loader2, X } from "lucide-react";
+import CountryDropdownList from "@/components/CountryDropdownList";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import {
   GENDER_OPTIONS,
@@ -70,6 +71,7 @@ export default function EnquiryFormSection() {
   );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+  const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
   const [organisationType, setOrganisationType] = useState("");
   const [partnershipInterest, setPartnershipInterest] = useState(
@@ -125,16 +127,11 @@ export default function EnquiryFormSection() {
     };
   }, [showSuccessModal]);
 
-  const filteredCountries = COUNTRIES.filter((c) => {
-    const q = countryQuery.trim().toLowerCase();
-    if (!q || q === selectedCountry.name.toLowerCase()) return true;
-    return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
-  });
-
   const handleSelectCountry = (country: CountryOption) => {
     setSelectedCountry(country);
     setCountryQuery(country.name);
     setCountryDropdownOpen(false);
+    setCountryOpenedViaFlag(false);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -373,28 +370,15 @@ export default function EnquiryFormSection() {
                   </div>
 
                   {phoneDropdownOpen && (
-                    <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-xl border border-neutral-200 shadow-xl max-h-56 overflow-y-auto py-1">
-                      {COUNTRIES.map((c) => (
-                        <button
-                          key={`phone-${c.code}`}
-                          type="button"
-                          onClick={() => {
-                            setPhoneCountry(c);
-                            setPhoneDropdownOpen(false);
-                          }}
-                          className={`w-full px-3.5 py-2 text-left text-sm flex items-center gap-2.5 hover:bg-neutral-100 transition-colors cursor-pointer ${
-                            phoneCountry.code === c.code
-                              ? "bg-[#F5A623]/10 text-[#0B1F33] font-semibold"
-                              : "text-neutral-800"
-                          }`}
-                        >
-                          <span className="text-base leading-none">
-                            {c.flag}
-                          </span>
-                          <span className="truncate">{c.name}</span>
-                        </button>
-                      ))}
-                    </div>
+                    <CountryDropdownList
+                      selectedCode={phoneCountry.code}
+                      onSelect={(c) => {
+                        setPhoneCountry(c);
+                        setPhoneDropdownOpen(false);
+                      }}
+                      autoFocusSearch
+                      zIndexClass="z-30"
+                    />
                   )}
                 </div>
 
@@ -409,7 +393,10 @@ export default function EnquiryFormSection() {
                   <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
                     <button
                       type="button"
-                      onClick={() => setCountryDropdownOpen((prev) => !prev)}
+                      onClick={() => {
+                        setCountryOpenedViaFlag(true);
+                        setCountryDropdownOpen((prev) => !prev);
+                      }}
                       className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
                       aria-label="Toggle country list"
                     >
@@ -423,9 +410,13 @@ export default function EnquiryFormSection() {
                       type="text"
                       required
                       value={countryQuery}
-                      onFocus={() => setCountryDropdownOpen(true)}
+                      onFocus={() => {
+                        setCountryOpenedViaFlag(false);
+                        setCountryDropdownOpen(true);
+                      }}
                       onChange={(e) => {
                         const val = e.target.value;
+                        setCountryOpenedViaFlag(false);
                         setCountryQuery(val);
                         setCountryDropdownOpen(true);
                         const exact = COUNTRIES.find(
@@ -439,31 +430,14 @@ export default function EnquiryFormSection() {
                   </div>
 
                   {countryDropdownOpen && (
-                    <div className="absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-xl border border-neutral-200 shadow-xl max-h-56 overflow-y-auto py-1">
-                      {filteredCountries.length === 0 ? (
-                        <p className="px-4 py-2.5 text-xs text-neutral-500">
-                          No matching country
-                        </p>
-                      ) : (
-                        filteredCountries.map((c) => (
-                          <button
-                            key={`country-${c.code}`}
-                            type="button"
-                            onClick={() => handleSelectCountry(c)}
-                            className={`w-full px-3.5 py-2 text-left text-sm flex items-center gap-2.5 hover:bg-neutral-100 transition-colors cursor-pointer ${
-                              selectedCountry.code === c.code
-                                ? "bg-[#F5A623]/10 text-[#0B1F33] font-semibold"
-                                : "text-neutral-800"
-                            }`}
-                          >
-                            <span className="text-base leading-none">
-                              {c.flag}
-                            </span>
-                            <span className="truncate">{c.name}</span>
-                          </button>
-                        ))
-                      )}
-                    </div>
+                    <CountryDropdownList
+                      selectedCode={selectedCountry.code}
+                      externalQuery={countryQuery}
+                      currentCountryName={selectedCountry.name}
+                      onSelect={handleSelectCountry}
+                      autoFocusSearch={countryOpenedViaFlag}
+                      zIndexClass="z-30"
+                    />
                   )}
                 </div>
               </div>
