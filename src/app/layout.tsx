@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Workforce Deal Lab Africa | The Education-To-Employment Solutions Summit",
   description:
     "Bridging the Education-to-Employment Gap. Turning Workforce Challenges Into Solutions, Partnerships And Impact.",
+  verification: {
+    google: "yQuvMNKw-ilJpWHjcf5xQh1Ix3geImoFWTkorX-c4ag",
+  },
 };
 
 export default function RootLayout({
