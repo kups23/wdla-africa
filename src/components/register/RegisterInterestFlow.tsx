@@ -47,7 +47,7 @@ export default function RegisterInterestFlow() {
   const [email, setEmail] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
-    COUNTRIES[0], // Nigeria default matching mockup
+    COUNTRIES[0], // First country in alphabetical order (Afghanistan)
   );
   const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);

@@ -14,8 +14,6 @@ function codeToFlag(code: string): string {
 }
 
 const RAW_COUNTRIES: ReadonlyArray<[string, string]> = [
-  // Default country first (Nigeria) to preserve form default state, followed by full alphabetical world list
-  ["NG", "Nigeria"],
   ["AF", "Afghanistan"],
   ["AL", "Albania"],
   ["DZ", "Algeria"],
@@ -144,6 +142,7 @@ const RAW_COUNTRIES: ReadonlyArray<[string, string]> = [
   ["NZ", "New Zealand"],
   ["NI", "Nicaragua"],
   ["NE", "Niger"],
+  ["NG", "Nigeria"],
   ["KP", "North Korea"],
   ["MK", "North Macedonia"],
   ["NO", "Norway"],
@@ -221,7 +220,7 @@ export const COUNTRIES: CountryOption[] = RAW_COUNTRIES.map(([code, name]) => ({
   code,
   name,
   flag: codeToFlag(code),
-}));
+})).sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 /**
  * Matches countries by name or ISO code, ignoring accents (e.g. "cote" matches "Côte d'Ivoire").
