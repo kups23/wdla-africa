@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Details Received | Register Interest | Workforce Deal Lab Africa",
   description:
     "Thank you for your interest in Workforce Deal Lab Africa. We have received your details.",
+  robots: { index: false, follow: false },
 };
 
 export default function RegisterInterestSuccessPage() {
