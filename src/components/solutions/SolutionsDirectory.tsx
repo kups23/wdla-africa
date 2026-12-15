@@ -13,10 +13,13 @@ import {
 interface SolutionsDirectoryProps {
   /** If set, restricts the directory to a single category (for submenu pages) and hides category pills */
   fixedCategory?: DirectoryCategoryKey;
+  /** If true, displays the empty state instead of listed solution cards */
+  forceEmpty?: boolean;
 }
 
 export default function SolutionsDirectory({
   fixedCategory,
+  forceEmpty = false,
 }: SolutionsDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<"all" | DirectoryCategoryKey>(
@@ -57,7 +60,7 @@ export default function SolutionsDirectory({
     );
   });
 
-  const isEmptyCategory = baseList.length === 0;
+  const isEmptyCategory = forceEmpty || baseList.length === 0;
 
   return (
     <section id="directory" className="bg-white py-20 sm:py-24">

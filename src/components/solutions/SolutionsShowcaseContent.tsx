@@ -659,8 +659,8 @@ export default function SolutionsShowcaseContent() {
         </div>
       </section>
 
-      {/* 8. DIRECTORY: Browse the Solutions */}
-      <SolutionsDirectory />
+      {/* 8. DIRECTORY: Browse the Solutions (Empty State borrowed from Jobs and Talent) */}
+      <SolutionsDirectory forceEmpty />
 
       {/* 9. BEFORE YOU APPLY + HR line + 10. Show what works CTA */}
       <section className="bg-[#0B1F33] text-white border-b border-white/15">
