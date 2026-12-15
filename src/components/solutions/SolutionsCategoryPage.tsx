@@ -215,8 +215,8 @@ export default function SolutionsCategoryPage({
           )}
         </section>
 
-        {/* 5. DIRECTORY: Browse the Solutions */}
-        <SolutionsDirectory fixedCategory={config.directoryKey} />
+        {/* 5. DIRECTORY: Browse the Solutions (Empty State across all submenu pages, no filter badges) */}
+        <SolutionsDirectory fixedCategory={config.directoryKey} forceEmpty />
 
         {/* 6. Bottom Dark Navy Section(s):
             - Jobs and Talent: Before You Apply -> HR -> Present your Solution
