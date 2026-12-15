@@ -1,14 +1,80 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import {
   GENDER_OPTIONS,
   submitSiteForm,
   type GenderOption,
 } from "@/lib/submitForm";
+
+const NOMINATE_DRAFT_KEY = "wdla_nominate_speaker_draft";
+
+interface NominateDraft {
+  nominatorFullName: string;
+  nomineeFullName: string;
+  nominatorEmail: string;
+  nomineeEmail: string;
+  nominatePhone: string;
+  nominateCategory: string;
+  nominateTopic: string;
+  nominateAgreedTerms: boolean;
+  nominateReceiveUpdates: boolean;
+}
+
+const EMPTY_NOMINATE_DRAFT: NominateDraft = {
+  nominatorFullName: "",
+  nomineeFullName: "",
+  nominatorEmail: "",
+  nomineeEmail: "",
+  nominatePhone: "",
+  nominateCategory: "",
+  nominateTopic: "",
+  nominateAgreedTerms: false,
+  nominateReceiveUpdates: false,
+};
+
+function readNominateDraft(): NominateDraft {
+  if (typeof window === "undefined") return EMPTY_NOMINATE_DRAFT;
+  try {
+    const raw = sessionStorage.getItem(NOMINATE_DRAFT_KEY);
+    if (!raw) return EMPTY_NOMINATE_DRAFT;
+    const parsed = JSON.parse(raw) as Partial<NominateDraft>;
+    return {
+      nominatorFullName:
+        typeof parsed.nominatorFullName === "string"
+          ? parsed.nominatorFullName
+          : "",
+      nomineeFullName:
+        typeof parsed.nomineeFullName === "string" ? parsed.nomineeFullName : "",
+      nominatorEmail:
+        typeof parsed.nominatorEmail === "string" ? parsed.nominatorEmail : "",
+      nomineeEmail:
+        typeof parsed.nomineeEmail === "string" ? parsed.nomineeEmail : "",
+      nominatePhone:
+        typeof parsed.nominatePhone === "string" ? parsed.nominatePhone : "",
+      nominateCategory:
+        typeof parsed.nominateCategory === "string"
+          ? parsed.nominateCategory
+          : "",
+      nominateTopic:
+        typeof parsed.nominateTopic === "string" ? parsed.nominateTopic : "",
+      nominateAgreedTerms:
+        typeof parsed.nominateAgreedTerms === "boolean"
+          ? parsed.nominateAgreedTerms
+          : false,
+      nominateReceiveUpdates:
+        typeof parsed.nominateReceiveUpdates === "boolean"
+          ? parsed.nominateReceiveUpdates
+          : false,
+    };
+  } catch {
+    return EMPTY_NOMINATE_DRAFT;
+  }
+}
 
 const SPEAKER_PLACEHOLDERS = [
   {
@@ -44,6 +110,10 @@ const SPEAKER_CATEGORIES = [
 ];
 
 export default function SpeakersContent() {
+  const searchParams = useSearchParams();
+  const isNominateMode = searchParams.get("mode") === "nominate";
+
+  // Express Interest to Speak State
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -55,6 +125,136 @@ export default function SpeakersContent() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // Nominate a Speaker State (lazily restored from sessionStorage when returning via Back)
+  const [initialDraft] = useState<NominateDraft>(() => readNominateDraft());
+  const [nominatorFullName, setNominatorFullName] = useState(
+    initialDraft.nominatorFullName,
+  );
+  const [nomineeFullName, setNomineeFullName] = useState(
+    initialDraft.nomineeFullName,
+  );
+  const [nominatorEmail, setNominatorEmail] = useState(
+    initialDraft.nominatorEmail,
+  );
+  const [nomineeEmail, setNomineeEmail] = useState(initialDraft.nomineeEmail);
+  const [nominatePhone, setNominatePhone] = useState(
+    initialDraft.nominatePhone,
+  );
+  const [nominateCategory, setNominateCategory] = useState(
+    initialDraft.nominateCategory,
+  );
+  const [nominateTopic, setNominateTopic] = useState(
+    initialDraft.nominateTopic,
+  );
+  const [nominateAgreedTerms, setNominateAgreedTerms] = useState(
+    initialDraft.nominateAgreedTerms,
+  );
+  const [nominateReceiveUpdates, setNominateReceiveUpdates] = useState(
+    initialDraft.nominateReceiveUpdates,
+  );
+  const [nominateSubmitted, setNominateSubmitted] = useState(false);
+  const [nominateSubmitting, setNominateSubmitting] = useState(false);
+  const [nominateError, setNominateError] = useState<string | null>(null);
+
+  // Sync Nominate a Speaker draft -> external sessionStorage so navigating to Privacy Policy / Terms & hitting Back keeps form inputs
+  useEffect(() => {
+    if (!isNominateMode || nominateSubmitted) return;
+    try {
+      sessionStorage.setItem(
+        NOMINATE_DRAFT_KEY,
+        JSON.stringify({
+          nominatorFullName,
+          nomineeFullName,
+          nominatorEmail,
+          nomineeEmail,
+          nominatePhone,
+          nominateCategory,
+          nominateTopic,
+          nominateAgreedTerms,
+          nominateReceiveUpdates,
+        }),
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [
+    isNominateMode,
+    nominateSubmitted,
+    nominatorFullName,
+    nomineeFullName,
+    nominatorEmail,
+    nomineeEmail,
+    nominatePhone,
+    nominateCategory,
+    nominateTopic,
+    nominateAgreedTerms,
+    nominateReceiveUpdates,
+  ]);
+
+  const handleNominateSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (
+      !nominatorFullName.trim() ||
+      !nomineeFullName.trim() ||
+      !nominatorEmail.trim() ||
+      !nomineeEmail.trim() ||
+      !nominateAgreedTerms ||
+      nominateSubmitting
+    )
+      return;
+
+    setNominateSubmitting(true);
+    setNominateError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "speaker-nomination",
+        senderName: nominatorFullName.trim(),
+        senderEmail: nominatorEmail.trim(),
+        sourcePath: "/speakers?mode=nominate",
+        agreedToTerms: nominateAgreedTerms,
+        fields: [
+          { label: "Nominator's Full Name", value: nominatorFullName.trim() },
+          { label: "Nominator's Email Address", value: nominatorEmail.trim() },
+          { label: "Nominee's Full Name", value: nomineeFullName.trim() },
+          { label: "Nominee's Email Address", value: nomineeEmail.trim() },
+          { label: "Phone Number", value: nominatePhone.trim() },
+          {
+            label: "Speaker Category",
+            value: nominateCategory || "Not specified",
+          },
+          {
+            label: "Proposed Topic or Contribution",
+            value: nominateTopic.trim(),
+          },
+          {
+            label: "Privacy Policy & Terms of Use Consent",
+            value: "Agreed to Privacy Policy and Terms of Use",
+          },
+          {
+            label: "Receive WDLA Updates",
+            value: nominateReceiveUpdates ? "Yes" : "No",
+          },
+        ],
+      });
+
+      try {
+        sessionStorage.removeItem(NOMINATE_DRAFT_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      setNominateSubmitted(true);
+    } catch (err) {
+      setNominateError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit your nomination right now. Please try again."
+      );
+    } finally {
+      setNominateSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -173,7 +373,7 @@ export default function SpeakersContent() {
               </p>
             </div>
             <Link
-              href="#express-interest-speaker"
+              href="/speakers#express-interest-speaker"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
             >
               Express Interest to Speak
@@ -201,16 +401,283 @@ export default function SpeakersContent() {
 
         <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
           <div className="mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-              Express interest <br />
-              to <span className="text-[#F5A623]">speak</span>
-            </h2>
+            {isNominateMode ? (
+              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
+                <span className="text-[#F5A623]">Nominate</span> a <br />
+                Speaker
+              </h2>
+            ) : (
+              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
+                Express interest <br />
+                to <span className="text-[#F5A623]">speak</span>
+              </h2>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Almost-Transparent Frosted Glass Form Card */}
             <div className="lg:col-span-7 bg-[#1A2B3C]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
-              {submitted ? (
+              {isNominateMode ? (
+                nominateSubmitted ? (
+                  <div className="py-12 text-center flex flex-col items-center">
+                    <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
+                    <h3 className="text-2xl font-bold text-white mb-2">
+                      Speaker Nomination Received
+                    </h3>
+                    <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
+                      Thank you, {nominatorFullName}. We have received your
+                      nomination of {nomineeFullName} and sent a confirmation to
+                      your email.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNominateSubmitted(false);
+                        setNominatorFullName("");
+                        setNomineeFullName("");
+                        setNominatorEmail("");
+                        setNomineeEmail("");
+                        setNominatePhone("");
+                        setNominateCategory("");
+                        setNominateTopic("");
+                        setNominateAgreedTerms(false);
+                        setNominateReceiveUpdates(false);
+                      }}
+                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
+                    >
+                      Nominate Another Speaker
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleNominateSubmit} className="space-y-5">
+                    {/* Row 1: Nominator's Full Name + Nominee's Full Name */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="nominator-full-name"
+                          className="block text-sm font-medium text-white mb-2"
+                        >
+                          Nominator&apos;s Full Name
+                        </label>
+                        <input
+                          id="nominator-full-name"
+                          type="text"
+                          required
+                          value={nominatorFullName}
+                          onChange={(e) => setNominatorFullName(e.target.value)}
+                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="nominee-full-name"
+                          className="block text-sm font-medium text-white mb-2"
+                        >
+                          Nominee&apos;s Full Name
+                        </label>
+                        <input
+                          id="nominee-full-name"
+                          type="text"
+                          required
+                          value={nomineeFullName}
+                          onChange={(e) => setNomineeFullName(e.target.value)}
+                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 2: Nominator's Email Address + Nominee's Email Address */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="nominator-email"
+                          className="block text-sm font-medium text-white mb-2"
+                        >
+                          Nominator&apos;s Email Address
+                        </label>
+                        <input
+                          id="nominator-email"
+                          type="email"
+                          required
+                          value={nominatorEmail}
+                          onChange={(e) => setNominatorEmail(e.target.value)}
+                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="nominee-email"
+                          className="block text-sm font-medium text-white mb-2"
+                        >
+                          Nominee&apos;s Email Address
+                        </label>
+                        <input
+                          id="nominee-email"
+                          type="email"
+                          required
+                          value={nomineeEmail}
+                          onChange={(e) => setNomineeEmail(e.target.value)}
+                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 3: Phone number (Optional) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="nominate-phone"
+                          className="block text-sm font-medium text-white mb-2"
+                        >
+                          Phone number{" "}
+                          <span className="text-white/60 font-normal">
+                            (Optional)
+                          </span>
+                        </label>
+                        <input
+                          id="nominate-phone"
+                          type="tel"
+                          value={nominatePhone}
+                          onChange={(e) => setNominatePhone(e.target.value)}
+                          className="w-full rounded-lg bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 4: Speaker Category */}
+                    <div>
+                      <label
+                        htmlFor="nominate-category"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Speaker Category
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="nominate-category"
+                          value={nominateCategory}
+                          onChange={(e) => setNominateCategory(e.target.value)}
+                          className={`w-full appearance-none rounded-lg bg-white px-4 py-3.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] cursor-pointer ${
+                            nominateCategory
+                              ? "text-neutral-900"
+                              : "text-neutral-500"
+                          }`}
+                        >
+                          <option value="">Select...</option>
+                          {SPEAKER_CATEGORIES.map((cat) => (
+                            <option
+                              key={cat}
+                              value={cat}
+                              className="text-neutral-900"
+                            >
+                              {cat}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
+                    </div>
+
+                    {/* Row 5: Proposed topic or contribution */}
+                    <div>
+                      <label
+                        htmlFor="nominate-topic"
+                        className="block text-sm font-medium text-white mb-2"
+                      >
+                        Proposed topic or contribution
+                      </label>
+                      <textarea
+                        id="nominate-topic"
+                        rows={5}
+                        value={nominateTopic}
+                        onChange={(e) => setNominateTopic(e.target.value)}
+                        className="w-full rounded-lg bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
+                      />
+                    </div>
+
+                    {/* Required Policy & Terms of Use Checkbox + Optional Updates Checkbox */}
+                    <div className="space-y-3.5 pt-1">
+                      <label className="flex items-start gap-3 text-xs sm:text-sm text-white/95 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={nominateAgreedTerms}
+                          onChange={(e) =>
+                            setNominateAgreedTerms(e.target.checked)
+                          }
+                          className="mt-0.5 w-4 h-4 rounded border-white/60 accent-[#F5A623] shrink-0 cursor-pointer"
+                        />
+                        <span className="leading-relaxed">
+                          I have read and agree to the{" "}
+                          <Link
+                            href="/privacy-policy"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                          >
+                            Privacy Policy
+                          </Link>{" "}
+                          and{" "}
+                          <Link
+                            href="/terms-and-conditions"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+                          >
+                            Terms of Use
+                          </Link>
+                          . I understand how my information will be collected
+                          and used to process this submission.
+                        </span>
+                      </label>
+
+                      <label className="flex items-start gap-3 text-xs sm:text-sm text-white/90 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={nominateReceiveUpdates}
+                          onChange={(e) =>
+                            setNominateReceiveUpdates(e.target.checked)
+                          }
+                          className="mt-0.5 w-4 h-4 rounded border-white/60 accent-[#F5A623] shrink-0 cursor-pointer"
+                        />
+                        <span className="leading-relaxed">
+                          I will also like to receive updates, news and future
+                          opportunities from Workforce Deal Lab Africa.
+                          (Optional)
+                        </span>
+                      </label>
+                    </div>
+
+                    {nominateError && (
+                      <p
+                        role="alert"
+                        className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+                      >
+                        {nominateError}
+                      </p>
+                    )}
+
+                    {/* Submit Button — disabled until first checkbox is checked */}
+                    <div className="pt-3">
+                      <button
+                        type="submit"
+                        disabled={!nominateAgreedTerms || nominateSubmitting}
+                        className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+                      >
+                        {nominateSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>SUBMITTING…</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>SUBMIT</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                )
+              ) : submitted ? (
                 <div className="py-12 text-center flex flex-col items-center">
                   <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-2">

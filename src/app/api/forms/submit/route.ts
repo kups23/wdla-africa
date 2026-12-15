@@ -24,7 +24,18 @@ const MAX_LABEL_LENGTH = 140;
 
 const ALLOWED_GENDERS = new Set(["Male", "Female", "Rather not say"]);
 
-const FORMS_REQUIRING_GENDER_AND_CONSENT = new Set<FormType>([
+const FORMS_REQUIRING_CONSENT = new Set<FormType>([
+  "register-interest",
+  "partnership-enquiry",
+  "sponsorship-enquiry",
+  "volunteer",
+  "apply-to-exhibit",
+  "speaker-interest",
+  "speaker-nomination",
+  "contact",
+]);
+
+const FORMS_REQUIRING_GENDER = new Set<FormType>([
   "register-interest",
   "partnership-enquiry",
   "sponsorship-enquiry",
@@ -86,9 +97,8 @@ export async function POST(request: Request) {
 
     const senderEmail = normalizeEmail(rawEmail);
 
-    // Enforce required Gender and Terms & Privacy Policy consent on backend
-    let validatedGender: string | undefined;
-    if (FORMS_REQUIRING_GENDER_AND_CONSENT.has(body.formType)) {
+    // Enforce required Terms & Privacy Policy consent and Gender on backend
+    if (FORMS_REQUIRING_CONSENT.has(body.formType)) {
       if (body.agreedToTerms !== true) {
         return NextResponse.json(
           {
@@ -99,7 +109,10 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+    }
 
+    let validatedGender: string | undefined;
+    if (FORMS_REQUIRING_GENDER.has(body.formType)) {
       const rawGender =
         typeof body.gender === "string" ? body.gender.trim() : "";
       if (!ALLOWED_GENDERS.has(rawGender)) {

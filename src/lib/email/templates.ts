@@ -7,6 +7,7 @@ export type FormType =
   | "volunteer"
   | "apply-to-exhibit"
   | "speaker-interest"
+  | "speaker-nomination"
   | "contact"
   | "insights-subscribe"
   | "newsletter-subscribe";
@@ -127,6 +128,20 @@ export const FORM_META: Record<FormType, FormMetaInfo> = {
       "We have received your expression of interest to speak at Workforce Deal Lab Africa 2027.",
     userNextStep:
       "Our programme curation team will review your proposed contribution against the summit’s themes and follow up directly.",
+  },
+  "speaker-nomination": {
+    formName: "Nominate a Speaker",
+    badgeLabel: "SPEAKER NOMINATION",
+    defaultSourcePath: "/speakers?mode=nominate",
+    adminPurpose:
+      "A visitor submitted a speaker nomination recommending a contributor for Workforce Deal Lab Africa 2027.",
+    userSubject: "We received your Speaker Nomination — Workforce Deal Lab Africa",
+    userHeadline: "Thank you for your",
+    userAccentWord: "speaker nomination.",
+    userIntro:
+      "We have received your nomination of a speaker for Workforce Deal Lab Africa 2027. Thank you for helping us surface practical, high-impact voices across Africa’s education-to-employment ecosystem.",
+    userNextStep:
+      "Our programme curation team will review your nomination against the summit’s six themes and follow up as the speaker lineup is finalised.",
   },
   contact: {
     formName: "General Contact Message",
@@ -627,7 +642,7 @@ export function renderGeneralFormUserEmail(
   const summaryRowsHtml = visibleSummaryFields
     .map(
       (field) => `<tr>
-        <td style="padding:10px 14px;border-bottom:1px solid #1E3A56;font-family:${FONT_MONO};font-size:11px;font-weight:600;letter-spacing:0.6px;color:#94A3B8;text-transform:uppercase;width:38%;vertical-align:top;">
+        <td style="padding:10px 14px;border-bottom:1px solid #1E3A56;font-family:${FONT_BODY};font-size:11px;font-weight:700;letter-spacing:0.5px;color:#94A3B8;text-transform:uppercase;width:38%;vertical-align:top;">
           ${escapeHtml(field.label)}
         </td>
         <td style="padding:10px 14px;border-bottom:1px solid #1E3A56;font-family:${FONT_BODY};font-size:13px;line-height:1.5;color:#F8FAFC;vertical-align:top;">

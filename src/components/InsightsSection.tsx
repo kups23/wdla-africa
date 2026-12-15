@@ -1,28 +1,51 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+"use client";
 
-const COMING_SOON_INSIGHTS = [
-  {
-    title: "Workforce insights",
-    description: "Pathways from learning to meaningful work.",
-  },
-  {
-    title: "AI and the future of work",
-    description: "How skills systems can respond to changing work.",
-  },
-  {
-    title: "Employer perspectives",
-    description: "The skills and partnerships employers look for.",
-  },
-  {
-    title: "Summit announcements",
-    description: "Updates on the programme, speakers and partners.",
-  },
-];
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { submitSiteForm } from "@/lib/submitForm";
 
 export default function InsightsSection() {
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitSiteForm({
+        formType: "insights-subscribe",
+        senderEmail: email.trim(),
+        sourcePath: "/",
+        fields: [
+          { label: "Email Address", value: email.trim() },
+          { label: "Subscription Source", value: "Homepage — Ideas for What Comes Next" },
+        ],
+      });
+      setSubscribed(true);
+      setEmail("");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to subscribe right now. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <section id="insights" className="bg-white py-24 sm:py-28 border-t border-neutral-200">
+    <section
+      id="insights"
+      className="bg-white py-24 sm:py-28 border-t border-neutral-200"
+    >
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Heading */}
         <div className="mb-12 sm:mb-14">
@@ -31,44 +54,106 @@ export default function InsightsSection() {
           </h2>
         </div>
 
-        {/* 4 Coming Soon Cards matching Insights empty state.png */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {COMING_SOON_INSIGHTS.map((item) => (
-            <article
-              key={item.title}
-              className="bg-[#F7F6F1] px-7 py-8 sm:px-8 sm:py-9 flex flex-col justify-start min-h-[250px]"
-            >
-              <p className="text-[11px] font-bold text-[#0B1F33] tracking-[0.08em] uppercase mb-5">
-                COMING SOON
+        {/* 2-Card Empty State matching ui/newupdates/Insights empty state.png */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
+          {/* Left Dark Navy Card: Be Part of the Conversation */}
+          <div className="bg-[#0B1F33] text-white rounded-[24px] p-8 sm:p-10 lg:p-11 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-semibold text-[#8A9BB0] uppercase tracking-[0.14em] mb-4">
+                BE PART OF THE CONVERSATION
               </p>
-              <h3 className="text-2xl sm:text-[26px] font-normal text-neutral-950 leading-[1.2] tracking-tight mb-4">
-                {item.title}
+              <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-[1.18] tracking-tight mb-4">
+                Help Shape What Comes Next.
               </h3>
-              <p className="text-neutral-600 text-sm leading-relaxed font-normal">
-                {item.description}
+              <p className="text-neutral-300 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-lg mb-8 sm:mb-10">
+                Register Your Interest For Programme Announcements,
+                Participation Opportunities And Important Summit Updates.
               </p>
-              <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-6" />
-            </article>
-          ))}
-        </div>
+            </div>
 
-        {/* Bottom Centered Register Interest Card */}
-        <div className="max-w-[900px] mx-auto border border-neutral-200 bg-white px-7 sm:px-10 py-6 sm:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-left">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-900 font-bold mb-1.5">
-              FIRST INSIGHTS ON THE WAY
-            </p>
-            <h3 className="text-base sm:text-lg font-semibold text-neutral-900 tracking-tight">
-              Register your interest to hear when we publish.
-            </h3>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/register-interest"
+                className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
+              >
+                <span>REGISTER INTEREST</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/partnerships"
+                className="bg-transparent hover:bg-white/10 border border-white/60 text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center justify-center transition-all"
+              >
+                PARTNER WITH US
+              </Link>
+            </div>
           </div>
-          <Link
-            href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3.5 rounded-lg transition-all inline-flex items-center gap-2.5 whitespace-nowrap shadow-sm"
-          >
-            Register Interest
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+
+          {/* Right White Outlined Card: Get the First Insights */}
+          <div className="bg-white border border-[#0B1F33]/55 rounded-[24px] p-8 sm:p-10 lg:p-11 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-semibold text-[#64748B] uppercase tracking-[0.14em] mb-4">
+                GET THE FIRST INSIGHTS
+              </p>
+              <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#0B1F33] leading-[1.18] tracking-tight mb-4">
+                Summit News And New Insights <br className="hidden sm:inline" />
+                In Your Inbox
+              </h3>
+              <p className="text-neutral-700 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-lg mb-8">
+                Workforce Insights, Employer Perspectives And Summit
+                Announcements, Sent When We Publish.
+              </p>
+            </div>
+
+            <div>
+              {subscribed ? (
+                <div className="rounded-xl bg-[#ECFDF5] border border-[#10B981]/40 px-5 py-4 flex items-center gap-3 text-sm text-[#065F46]">
+                  <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" />
+                  <span>
+                    Thank you for subscribing! Check your inbox for confirmation.
+                  </span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+                >
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    aria-label="Email address"
+                    className="flex-1 bg-white border border-[#0B1F33]/65 text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-3.5 text-sm outline-none focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 transition-all"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-60 text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-4 rounded-xl inline-flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>SENDING…</span>
+                      </>
+                    ) : (
+                      <span>SUBSCRIBE</span>
+                    )}
+                  </button>
+                </form>
+              )}
+
+              {submitError && (
+                <p role="alert" className="mt-2.5 text-xs text-red-600">
+                  {submitError}
+                </p>
+              )}
+
+              <p className="text-xs text-neutral-500 mt-3.5">
+                We respect your privacy. Unsubscribe at any time.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

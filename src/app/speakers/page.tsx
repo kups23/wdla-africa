@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import PageHero from "@/components/PageHero";
 import SpeakersContent from "@/components/speakers/SpeakersContent";
 import Footer from "@/components/Footer";
@@ -20,7 +21,9 @@ export default function SpeakersPage() {
           activeNav="speakers"
         />
 
-        <SpeakersContent />
+        <Suspense fallback={<div className="min-h-[480px] bg-white" />}>
+          <SpeakersContent />
+        </Suspense>
       </main>
 
       <Footer />

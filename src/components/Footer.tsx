@@ -290,10 +290,10 @@ export default function Footer() {
         {/* Middle Newsletter Bar */}
         <div className="py-12 border-t border-b border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.15em] mb-1.5">
+            <p className="text-[11px] font-semibold text-[#F5A623] uppercase tracking-[0.16em] mb-2">
               STAY INFORMED
             </p>
-            <p className="text-base text-neutral-300 font-normal">
+            <p className="text-[13px] sm:text-sm text-neutral-400 font-normal leading-relaxed">
               Get summit news and new insights in your inbox.
             </p>
           </div>

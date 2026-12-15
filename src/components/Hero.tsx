@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
+  Clock,
   MapPin,
   SlidersHorizontal,
   Users,
@@ -65,8 +66,22 @@ const scrollLogos = [
 
 const marqueeTrackLogos = [...scrollLogos, ...scrollLogos];
 
+const SUMMIT_START_UTC = Date.UTC(2027, 4, 19); // 19 May 2027
+
+const subscribeNoop = () => () => {};
+
+function computeDaysLeft(): number {
+  const diffMs = SUMMIT_START_UTC - Date.now();
+  return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+}
+
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const daysLeft = useSyncExternalStore(
+    subscribeNoop,
+    computeDaysLeft,
+    () => null,
+  );
 
   return (
     <div className="relative w-full flex flex-col justify-between overflow-x-clip">
@@ -127,7 +142,7 @@ export default function Hero() {
         <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
           >
             Register Interest
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -154,49 +169,61 @@ export default function Hero() {
         onClose={() => setMobileMenuOpen(false)}
       />
 
-      {/* 2. Hero Center Content */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-14 sm:pt-16 pb-20 sm:pb-24 text-center">
+      {/* 2. Hero Content — Left-Aligned matching Homepage.png */}
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-12 sm:pt-16 pb-14 sm:pb-16 text-left">
+        {/* Eyebrow */}
+        <p className="text-[11px] sm:text-xs font-semibold text-[#F5A623] uppercase tracking-[0.14em] mb-4">
+          THE EDUCATION-TO-EMPLOYMENT SOLUTIONS SUMMIT
+        </p>
+
         {/* Main Headline */}
-        <h1 className="text-[clamp(1.5rem,3.6vw,3.35rem)] font-bold text-white tracking-tight leading-[1.12] mb-5 max-w-7xl mx-auto uppercase">
-          THE EDUCATION-TO-EMPLOYMENT <br className="hidden sm:inline" />
-          SOLUTIONS SUMMIT
+        <h1 className="text-[clamp(1.85rem,4.2vw,3.75rem)] font-bold text-white tracking-tight leading-[1.08] mb-5 max-w-4xl uppercase">
+          BRIDGING THE EDUCATION- <br className="hidden sm:inline" />
+          TO-EMPLOYMENT GAP
         </h1>
 
-        {/* Subtitles */}
-        <p className="text-lg sm:text-xl md:text-[22px] font-normal text-white mb-2 tracking-normal">
-          Bridging the Education-to-Employment Gap
-        </p>
-        <p className="text-sm sm:text-base md:text-[17px] text-white/85 mb-10 max-w-3xl mx-auto font-light">
+        {/* Subtitle */}
+        <p className="text-base sm:text-lg md:text-[21px] text-white/95 mb-8 max-w-2xl font-normal leading-relaxed">
           Turning Workforce Challenges Into Solutions, Partnerships And Impact.
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-14">
+        {/* CTA Row */}
+        <div className="flex flex-wrap items-center gap-6 sm:gap-8 mb-10 sm:mb-12">
           <Link
             href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-3.5 rounded-md transition-all inline-flex items-center gap-2.5 shadow-md"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-4 rounded-lg transition-all inline-flex items-center gap-2.5 shadow-md"
           >
             Register Interest
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             href="/partnerships"
-            className="bg-transparent border border-white text-white hover:bg-white/10 font-bold text-xs uppercase tracking-[0.1em] px-7 py-3.5 rounded-md inline-flex items-center gap-2 transition-all"
+            className="text-white hover:text-[#F5A623] font-semibold text-xs uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors"
           >
-            Partner With Us
+            <span className="underline underline-offset-4">Partner With Us</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             href="/solutions/apply-to-exhibit"
-            className="bg-transparent border border-white text-white hover:bg-white/10 font-bold text-xs uppercase tracking-[0.1em] px-7 py-3.5 rounded-md inline-flex items-center gap-2 transition-all"
+            className="text-white hover:text-[#F5A623] font-semibold text-xs uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors"
           >
-            Apply to Exhibit
+            <span className="underline underline-offset-4">Apply to Exhibit</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
+        {/* Countdown Pill */}
+        <div className="mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5A623]/75 bg-black/40 backdrop-blur-sm px-4 py-2 text-xs sm:text-sm text-white font-medium shadow-md">
+            <Clock className="w-4 h-4 text-[#F5A623] shrink-0" />
+            <span>
+              {daysLeft !== null ? `${daysLeft} days left` : "19–21 May 2027"}
+            </span>
+          </div>
+        </div>
+
         {/* Frosted Glass Meta Details Bar */}
-        <div className="w-full max-w-5xl mx-auto bg-black/40 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15 shadow-2xl text-left">
+        <div className="w-full bg-black/45 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15 shadow-2xl text-left">
           {/* Date */}
           <div className="flex items-center gap-3.5 px-3 py-2">
             <div className="w-10 h-10 rounded-xl border border-[#F5A623]/70 bg-black/30 flex items-center justify-center shrink-0">
