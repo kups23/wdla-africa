@@ -343,14 +343,14 @@ export default function RegisterInterestFlow() {
       {/* 3. RSVP Popup Modal matching Register interest form.png */}
       {rsvpModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-start lg:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-start lg:items-center justify-center px-3 py-6 sm:p-6 overflow-y-auto overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label="WDLA Pre-Registration Form"
         >
-          <div className="w-full max-w-[1260px] rounded-[24px] overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 my-auto">
+          <div className="w-full max-w-[1260px] rounded-[24px] shadow-2xl grid grid-cols-1 lg:grid-cols-12 my-auto">
             {/* Modal Left Column: Warm Cream/Off-White Background (#FAF8F3) */}
-            <div className="lg:col-span-5 bg-[#FAF8F3] p-6 sm:p-9 lg:p-10 flex flex-col items-center">
+            <div className="lg:col-span-5 bg-[#FAF8F3] rounded-t-[24px] lg:rounded-l-[24px] lg:rounded-tr-none p-6 sm:p-9 lg:p-10 flex flex-col items-center">
               {/* Top Horizontally Centered WDLA SVG Logo (Group 16.svg) */}
               <div className="mb-8 flex justify-center">
                 <Image
@@ -437,7 +437,7 @@ export default function RegisterInterestFlow() {
             </div>
 
             {/* Modal Right Column: Pure White Background (#FFFFFF) */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-9 lg:p-10 relative">
+            <div className="lg:col-span-7 bg-white rounded-b-[24px] lg:rounded-r-[24px] lg:rounded-bl-none p-6 sm:p-9 lg:p-10 relative">
               {/* Top-Right Close Button */}
               <button
                 type="button"
@@ -652,7 +652,7 @@ export default function RegisterInterestFlow() {
                   </button>
 
                   {areasDropdownOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-neutral-200 rounded-xl shadow-xl py-2 z-50 max-h-52 overflow-y-auto">
+                    <div className="relative mt-2 lg:mt-0 lg:absolute lg:left-0 lg:right-0 lg:bottom-full lg:mb-1.5 bg-white border border-neutral-200 rounded-xl shadow-xl py-2 z-50 max-h-[60vh] lg:max-h-72 overflow-y-auto overscroll-contain">
                       {AREAS_OF_INTEREST.map((area) => {
                         const checked = selectedAreas.includes(area);
                         return (
@@ -660,7 +660,7 @@ export default function RegisterInterestFlow() {
                             key={area}
                             type="button"
                             onClick={() => toggleArea(area)}
-                            className="w-full text-left px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-50 flex items-center gap-3 cursor-pointer"
+                            className="w-full text-left px-4 py-2.5 text-sm text-neutral-800 hover:bg-neutral-50 flex items-center gap-3 cursor-pointer"
                           >
                             <span
                               className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
@@ -675,6 +675,15 @@ export default function RegisterInterestFlow() {
                           </button>
                         );
                       })}
+                      <div className="border-t border-neutral-100 mt-1 pt-1.5 px-3 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => setAreasDropdownOpen(false)}
+                          className="text-xs font-semibold text-[#F5A623] hover:text-[#e09419] px-2.5 py-1 cursor-pointer"
+                        >
+                          Done
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>

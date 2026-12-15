@@ -1,5 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HeroYouTubeLoop } from "@/components/venue/YouTubeVideoPlayers";
+
+const VENUE_YOUTUBE_VIDEO_ID = "dn7f0EmcR68";
 
 export default function VenueSection() {
   return (
@@ -7,16 +9,15 @@ export default function VenueSection() {
       id="venue"
       className="relative w-full py-28 sm:py-36 lg:py-44 overflow-hidden"
     >
-      {/* Background Image: hotel.png */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hotel.png"
-          alt="Glee Hotels, Nairobi, Kenya"
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
+      {/* Silent 15-second looping YouTube background video (same as Venue & Travel hero) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <HeroYouTubeLoop
+          videoId={VENUE_YOUTUBE_VIDEO_ID}
+          loopSeconds={15}
+          posterSrc="/images/hotel.png"
+          posterAlt="Glee Hotels, Nairobi, Kenya"
         />
-        {/* Left-weighted subtle scrim so white & gold typography stays crisp while showing full hotel */}
+        {/* Left-weighted subtle scrim so white & gold typography stays crisp over video */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/75 via-[#0B1F33]/35 to-transparent" />
       </div>
 
