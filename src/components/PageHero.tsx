@@ -141,7 +141,7 @@ export default function PageHero({
         <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/register-interest"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
           >
             Register Interest
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />

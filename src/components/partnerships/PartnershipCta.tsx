@@ -20,7 +20,7 @@ export default function PartnershipCta() {
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
           <Link
             href="/partnerships/enquiry"
-            className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md"
+            className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md"
           >
             Submit a Partnership Enquiry
             <ArrowRight className="w-3.5 h-3.5" />

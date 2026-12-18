@@ -239,7 +239,7 @@ export default function SolutionsSection() {
           <div className="text-center">
             <Link
               href="/solutions/apply-to-exhibit"
-              className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md mx-auto"
+              className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-8 py-4 rounded-md inline-flex items-center gap-2.5 transition-all shadow-md mx-auto"
             >
               Apply to Exhibit
               <ArrowRight className="w-3.5 h-3.5" />

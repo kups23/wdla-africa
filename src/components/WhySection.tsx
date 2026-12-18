@@ -43,7 +43,7 @@ export default function WhySection() {
             </p>
             <Link
               href="#about-more"
-              className="bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold text-xs uppercase tracking-[0.08em] px-8 py-4 inline-flex items-center gap-2.5 transition-all shadow-sm rounded-lg"
+              className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-4 inline-flex items-center gap-2.5 transition-all shadow-sm rounded-lg"
             >
               Learn More
               <ArrowRight className="w-3.5 h-3.5" />

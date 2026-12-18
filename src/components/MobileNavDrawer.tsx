@@ -332,7 +332,7 @@ export default function MobileNavDrawer({
           <Link
             href="/register-interest"
             onClick={onClose}
-            className="w-full bg-[#F5A623] hover:bg-[#e09419] text-neutral-950 font-bold py-3.5 text-xs uppercase tracking-[0.1em] rounded-xl flex items-center justify-center gap-2 shadow-md"
+            className="w-full bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold py-3.5 text-xs uppercase tracking-[0.1em] rounded-xl flex items-center justify-center gap-2 shadow-md"
           >
             <span>Register Interest</span>
             <ArrowRight className="w-4 h-4" />

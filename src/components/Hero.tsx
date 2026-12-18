@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  Clock,
   MapPin,
   SlidersHorizontal,
   Users,
@@ -66,22 +65,50 @@ const scrollLogos = [
 
 const marqueeTrackLogos = [...scrollLogos, ...scrollLogos];
 
-const SUMMIT_START_UTC = Date.UTC(2027, 4, 19); // 19 May 2027
+// Event start: Wednesday, 19 May 2027 at 07:00 EAT (Nairobi, UTC+3)
+const SUMMIT_START_SEC = Math.floor(Date.UTC(2027, 4, 19, 4, 0, 0) / 1000);
 
-const subscribeNoop = () => () => {};
+function subscribeEverySecond(onStoreChange: () => void) {
+  const id = window.setInterval(onStoreChange, 1000);
+  return () => window.clearInterval(id);
+}
 
-function computeDaysLeft(): number {
-  const diffMs = SUMMIT_START_UTC - Date.now();
-  return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+function getNowSecond(): number {
+  return Math.floor(Date.now() / 1000);
+}
+
+function getCountdownParts(nowSec: number | null) {
+  if (nowSec === null) {
+    return [
+      { value: "--", label: "DAYS" },
+      { value: "--", label: "HOURS" },
+      { value: "--", label: "MINUTES" },
+      { value: "--", label: "SECONDS" },
+    ];
+  }
+
+  const remaining = Math.max(0, SUMMIT_START_SEC - nowSec);
+  const days = Math.floor(remaining / 86400);
+  const hours = Math.floor((remaining % 86400) / 3600);
+  const minutes = Math.floor((remaining % 3600) / 60);
+  const seconds = remaining % 60;
+
+  return [
+    { value: String(days), label: "DAYS" },
+    { value: String(hours).padStart(2, "0"), label: "HOURS" },
+    { value: String(minutes).padStart(2, "0"), label: "MINUTES" },
+    { value: String(seconds).padStart(2, "0"), label: "SECONDS" },
+  ];
 }
 
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const daysLeft = useSyncExternalStore(
-    subscribeNoop,
-    computeDaysLeft,
+  const nowSec = useSyncExternalStore(
+    subscribeEverySecond,
+    getNowSecond,
     () => null,
   );
+  const countdownItems = getCountdownParts(nowSec);
 
   return (
     <div className="relative w-full flex flex-col justify-between overflow-x-clip">
@@ -212,14 +239,24 @@ export default function Hero() {
           </Link>
         </div>
 
-        {/* Countdown Pill */}
-        <div className="mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F5A623]/75 bg-black/40 backdrop-blur-sm px-4 py-2 text-xs sm:text-sm text-white font-medium shadow-md">
-            <Clock className="w-4 h-4 text-[#F5A623] shrink-0" />
-            <span>
-              {daysLeft !== null ? `${daysLeft} days left` : "19–21 May 2027"}
-            </span>
-          </div>
+        {/* Live Countdown Timer (Days, Hours, Minutes, Seconds) matching countdown.png */}
+        <div
+          className="mb-10 sm:mb-12 flex flex-wrap items-center gap-3 sm:gap-4"
+          aria-label="Countdown to Workforce Deal Lab Africa 2027"
+        >
+          {countdownItems.map((item) => (
+            <div
+              key={item.label}
+              className="w-[74px] h-[78px] sm:w-[84px] sm:h-[88px] rounded-xl border border-[#F5A623]/75 bg-black/40 backdrop-blur-md shadow-lg flex flex-col items-center justify-center px-2"
+            >
+              <span className="text-2xl sm:text-[28px] font-medium text-[#F5A623] leading-none tabular-nums">
+                {item.value}
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.06em] text-white/85 mt-2">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Frosted Glass Meta Details Bar */}
