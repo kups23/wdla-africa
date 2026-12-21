@@ -215,14 +215,33 @@ export default function ApplyToExhibitContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
             {/* Left Column */}
             <div className="lg:col-span-6">
-              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight">
-                <span className="text-[#F5A623]">Present</span> your <br />
-                Solution
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
+                <span className="text-[#F5A623]">Have a Solution to Share?</span>{" "}
+                Exhibit at <br />
+                Workforce Deal Lab Africa 2027.
               </h2>
-              <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
-                Tell us about your organisation and your solution. The team
-                reviews every application against the five Showcase areas.
-              </p>
+              <div className="space-y-4 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
+                <p>
+                  Are you building an EdTech product, AI application, digital
+                  learning platform, recruitment solution or technology that can
+                  improve education, skills development or employment?
+                </p>
+                <p>
+                  We are inviting startups and innovators from across Africa to
+                  express interest in exhibiting at the Workforce Deal Lab
+                  Africa Solutions Showcase in Nairobi, 19–21 May 2027.
+                </p>
+                <p>
+                  We are looking to feature 20+ startups developing practical
+                  solutions for universities, employers, learners and the wider
+                  workforce ecosystem.
+                </p>
+                <p>
+                  Showcase what you are building, meet potential institutional
+                  and business partners, and explore opportunities to take your
+                  solution further.
+                </p>
+              </div>
             </div>
 
             {/* Right Column: Arched semi-circle la.png with WHAT HAPPENS NEXT card inside bottom */}
