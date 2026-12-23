@@ -1,3 +1,5 @@
+import { processSubmission } from "@/lib/processSubmission";
+import { defaultAgenda, isAgenda } from "@/lib/agenda";
 import { hash } from "bcryptjs";
 import { NextRequest } from "next/server";
 import QRCode from "qrcode";
@@ -44,6 +46,8 @@ const routes: Record<string, Area> = {
   users: "users",
   roles: "users",
   content: "content",
+  agenda: "content",
+  "agenda/publish": "content",
   "content/pages": "content",
   "content/publish": "content",
 };
@@ -156,6 +160,9 @@ async function handle(
       (area === "users" && me.role !== "Super Admin")
     )
       return fail("Access denied.", 403);
+    if (post && (path === "registrations" || path === "partnerships")) {
+      return processSubmission(req, body, { email: me.email, directory: path });
+    }
     if (path === "users") {
       if (read)
         return json([
@@ -262,15 +269,36 @@ async function handle(
         }),
       );
     }
-    if (path === "content/pages" && post && customPage(page)) {
-      if (await getSetting("draft:" + page))
-        return fail("Page already exists.", 409);
-      await settings.insertOne({
-        _id: "draft:" + page,
-        value: [{ id: 0, title: String(body.name).slice(0, 64) }],
-        updatedAt: new Date(),
-        updatedBy: me.email,
-      });
+    if (path === "content/pages" && post)
+      return fail("New page creation is paused.", 403);
+    if (path === "agenda" && read) {
+      const record = await settings.findOne({ _id: "agenda" });
+      return json(record?.draft ?? record?.published ?? defaultAgenda);
+    }
+    if ((path === "agenda" && patch) || (path === "agenda/publish" && post)) {
+      if (!isAgenda(body.value))
+        return fail(
+          "Check all agenda fields. Required fields cannot be empty.",
+        );
+      const now = new Date();
+      await settings.updateOne(
+        { _id: "agenda" },
+        {
+          $set: {
+            draft: body.value,
+            updatedAt: now,
+            updatedBy: me.email,
+            ...(post
+              ? {
+                  published: body.value,
+                  publishedAt: now,
+                  publishedBy: me.email,
+                }
+              : {}),
+          },
+        },
+        { upsert: true },
+      );
       return json({ ok: true });
     }
     if (!Object.hasOwn(pages, page) && !customPage(page))

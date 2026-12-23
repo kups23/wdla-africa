@@ -1,7 +1,6 @@
 ﻿"use client";
 import {
   createContext,
-  Children,
   useState,
   useEffect,
   type ReactNode,
@@ -16,7 +15,10 @@ export function SiteSections({
   page: string;
   children: ReactNode;
 }) {
-  return <HomeSections page={page} sections={Children.toArray(children)} />;
+  // One page component can render several siblings. Keep those together
+  // so the CMS block indices match the direct children declared by the page.
+  const sections = Array.isArray(children) ? children : [children];
+  return <HomeSections key={page} page={page} sections={sections} />;
 }
 export default function HomeSections({
   sections,

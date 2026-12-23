@@ -6,6 +6,7 @@ import {
 
 export interface SendEmailOptions {
   ticket?: Buffer;
+  csv?: { filename: string; content: Buffer };
   to: string;
   subject: string;
   html: string;
@@ -84,7 +85,7 @@ export async function sendEmail(
       text: options.text,
       replyTo,
       headers: customHeaders,
-      attachments: options.ticket ? [{filename:'ticket.png',content:options.ticket,cid:'ticket'}] : undefined,
+      attachments: options.csv ? [{ ...options.csv, contentType: "text/csv; charset=utf-8" }] : options.ticket ? [{filename:'ticket.png',content:options.ticket,cid:'ticket'}] : undefined,
     });
     return {
       delivered: true,
@@ -110,7 +111,7 @@ export async function sendEmail(
         text: options.text,
         reply_to: replyTo,
         headers: customHeaders,
-        attachments: options.ticket ? [{filename:'ticket.png',content:options.ticket.toString('base64'),content_id:'ticket'}] : undefined,
+        attachments: options.csv ? [{ filename: options.csv.filename, content: options.csv.content.toString("base64") }] : options.ticket ? [{filename:'ticket.png',content:options.ticket.toString('base64'),content_id:'ticket'}] : undefined,
       }),
     });
 

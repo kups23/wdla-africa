@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  CalendarDays,
   LayoutDashboard,
   Goal,
   PanelsTopLeft,
@@ -23,6 +24,7 @@ import type { Area, Role } from "@/lib/admin/model";
 import { api, type Run } from "./api";
 import SummaryView from "./Summary";
 import Directory from "./Directory";
+import AgendaEditor from "./AgendaEditor";
 import Editor from "./Editor";
 import Team from "./Team";
 
@@ -30,6 +32,7 @@ const nav = [
   ["", "Overview", LayoutDashboard, "dashboard", "Analytics"],
   ["kpi", "KPI Monitor", Goal, "dashboard", ""],
   ["website", "Website (CMS)", PanelsTopLeft, "content", "CMS"],
+  ["agenda", "Summit Agenda", CalendarDays, "content", ""],
   ["registrations", "Registrations", Users, "submissions", "Operations"],
   ["partnerships", "Partnerships", Handshake, "submissions", ""],
   ["submissions", "All submissions", Inbox, "submissions", ""],
@@ -166,6 +169,7 @@ export default function Workspace() {
           <span>Admin workspace</span>
           <ChevronRight size={14} />
           <strong>{item?.[1] || "Workspace"}</strong>
+          <i className={me.role === "Super Admin" ? "good" : ""}>{me.role}</i>
           {me.preview && <i>Local preview</i>}
           <a className="btn" href="/" target="_blank" rel="noreferrer">
             View website <ArrowUpRight size={15} />
@@ -174,6 +178,8 @@ export default function Workspace() {
         <main>
           {!item || !me.access[item[3]] ? (
             <div className="panel">Select an available area from the menu.</div>
+          ) : slug === "agenda" ? (
+            <AgendaEditor {...props} />
           ) : item[3] === "content" ? (
             <Editor {...props} />
           ) : item[3] === "users" ? (

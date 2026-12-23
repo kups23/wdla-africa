@@ -1,7 +1,10 @@
 ﻿import { useState, useEffect } from "react";
-import { Download, ChevronRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Download, ChevronRight, Plus } from "lucide-react";
 import { reg, type Entry } from "@/lib/admin/model";
 import { api, csv, type Run } from "./api";
+const AddEntry = dynamic(() => import("./AddEntry"));
+
 type Row = Entry & { issued?: boolean };
 const statuses = [
   "new",
@@ -22,6 +25,7 @@ export default function Directory({
   write: boolean;
   run: Run;
 }) {
+  const [adding, setAdding] = useState(false);
   const [rows, set] = useState<Row[]>([]),
     [error, fail] = useState(""),
     [query, search] = useState(""),
@@ -125,6 +129,36 @@ export default function Directory({
           <Download size={16} />
           Export CSV
         </button>
+        {write && (slug === "registrations" || slug === "partnerships") && (
+          <>
+            <button className="dark" onClick={() => setAdding(true)}>
+              <Plus size={16} />
+              {slug === "registrations" ? "Add registration" : "Add partner"}
+            </button>
+            {adding && (
+              <AddEntry
+                directory={slug}
+                close={() => setAdding(false)}
+                saved={(result) => {
+                  setAdding(false);
+                  search("");
+                  select("");
+                  go(0);
+                  run(async () => {
+                    try {
+                      await reload();
+                    } catch {
+                      return "Saved. Refresh the directory to see the new entry.";
+                    }
+                    return result.userDelivered && result.adminDelivered
+                      ? "Saved. Both emails accepted."
+                      : "Saved. Check the record for email delivery status.";
+                  });
+                }}
+              />
+            )}
+          </>
+        )}
       </div>
       <p>
         {pay
@@ -325,6 +359,7 @@ export default function Directory({
             </div>
             <p>{current.senderEmail}</p>
             <em>{current._id}</em>
+            {current.createdBy && <p>Added by {current.createdBy}</p>}
             {current.fields?.map((f, i) => (
               <div className="row" key={i}>
                 <strong>{f.label}</strong>

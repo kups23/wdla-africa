@@ -1,3 +1,4 @@
+import { csvText } from "@/lib/admin/csv";
 ﻿export async function api<T = unknown>(
   path: string,
   body?: unknown,
@@ -18,20 +19,10 @@
   return data;
 }
 export function csv(name: string, rows: unknown[][]) {
-  const text = rows
-    .map((row) =>
-      row
-        .map((v) => {
-          let s = String(v ?? "");
-          if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
-          return '"' + s.replaceAll('"', '""') + '"';
-        })
-        .join(","),
-    )
-    .join("\r\n");
+  const text = csvText(rows);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" }),
+    new Blob([text], { type: "text/csv;charset=utf-8" }),
   );
   a.download = name + ".csv";
   a.click();

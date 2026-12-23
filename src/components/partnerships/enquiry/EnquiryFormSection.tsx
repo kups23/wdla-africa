@@ -10,6 +10,7 @@ import { COUNTRIES, type CountryOption } from "@/data/countries";
 import {
   GENDER_OPTIONS,
   submitSiteForm,
+  type StaffSubmit,
   type GenderOption,
 } from "@/lib/submitForm";
 
@@ -44,7 +45,9 @@ const GOOD_TO_KNOW_ITEMS = [
   "Only confirmed partners are listed on the site.",
 ];
 
-export default function EnquiryFormSection() {
+export default function EnquiryFormSection({
+  onStaffSubmit,
+}: { onStaffSubmit?: StaffSubmit } = {}) {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category") ?? "";
 
@@ -74,9 +77,10 @@ export default function EnquiryFormSection() {
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
   const [organisationType, setOrganisationType] = useState("");
-  const [partnershipInterest, setPartnershipInterest] = useState(
-    matchedInitialCategory,
-  );
+  const [selection, setSelection] = useState({ categoryParam, value: matchedInitialCategory });
+  const partnershipInterest = selection.categoryParam === categoryParam
+    ? selection.value
+    : matchedInitialCategory;
   const [contribution, setContribution] = useState("");
   const [discussOpportunity, setDiscussOpportunity] = useState<
     "YES" | "NO" | null
@@ -89,12 +93,6 @@ export default function EnquiryFormSection() {
 
   const phoneRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (matchedInitialCategory) {
-      setPartnershipInterest(matchedInitialCategory);
-    }
-  }, [matchedInitialCategory]);
 
   // Close popovers on outside click
   useEffect(() => {
@@ -142,7 +140,7 @@ export default function EnquiryFormSection() {
     setSubmitError(null);
 
     try {
-      await submitSiteForm({
+      await (onStaffSubmit ?? submitSiteForm)({
         formType: "partnership-enquiry",
         senderName: contactName.trim(),
         senderEmail: email.trim(),
@@ -180,6 +178,7 @@ export default function EnquiryFormSection() {
         ],
       });
 
+      if (onStaffSubmit) return;
       setShowSuccessModal(true);
     } catch (err) {
       setSubmitError(
@@ -195,6 +194,436 @@ export default function EnquiryFormSection() {
   const handleCloseModal = () => {
     setShowSuccessModal(false);
   };
+
+  const renderForm = () => (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Row 1: Organisation name & Website */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
+            htmlFor="organisationName"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Organisation name
+          </label>
+          <input
+            id="organisationName"
+            type="text"
+            required
+            value={organisationName}
+            onChange={(e) => setOrganisationName(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="website"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Website
+          </label>
+          <input
+            id="website"
+            type="text"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+      </div>
+
+      {/* Row 2: Contact person's name & Job title */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
+            htmlFor="contactName"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Contact person’s name
+          </label>
+          <input
+            id="contactName"
+            type="text"
+            required
+            value={contactName}
+            onChange={(e) => setContactName(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="jobTitle"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Job title
+          </label>
+          <input
+            id="jobTitle"
+            type="text"
+            required
+            value={jobTitle}
+            onChange={(e) => setJobTitle(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+      </div>
+
+      {/* Row 3: Email address & Gender (Required) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Email address
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="enquiry-gender"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Gender <span className="text-[#F5A623]">*</span>
+          </label>
+          <div className="relative">
+            <select
+              id="enquiry-gender"
+              required
+              value={gender}
+              onChange={(e) => setGender(e.target.value as GenderOption | "")}
+              className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                gender ? "text-neutral-900" : "text-neutral-500"
+              }`}
+            >
+              <option value="" disabled>
+                Select...
+              </option>
+              {GENDER_OPTIONS.map((opt) => (
+                <option key={opt} value={opt} className="text-neutral-900">
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </div>
+        </div>
+      </div>
+
+      {/* Row 4: Phone number & Country (both with flag selector dropdowns) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {/* Phone number with flag dropdown */}
+        <div ref={phoneRef} className="relative">
+          <label
+            htmlFor="phoneNumber"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Phone number
+          </label>
+          <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+            <button
+              type="button"
+              onClick={() => setPhoneDropdownOpen((prev) => !prev)}
+              className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+              aria-label="Select phone country code"
+            >
+              <span className="text-base leading-none">
+                {phoneCountry.flag}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+            </button>
+            <input
+              id="phoneNumber"
+              type="tel"
+              required
+              placeholder="800-0000-000"
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
+              className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+            />
+          </div>
+
+          {phoneDropdownOpen && (
+            <CountryDropdownList
+              selectedCode={phoneCountry.code}
+              onSelect={(c) => {
+                setPhoneCountry(c);
+                setPhoneDropdownOpen(false);
+              }}
+              autoFocusSearch
+              zIndexClass="z-30"
+            />
+          )}
+        </div>
+
+        {/* Country with flag selector & autocomplete typing */}
+        <div ref={countryRef} className="relative">
+          <label
+            htmlFor="country"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Country
+          </label>
+          <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+            <button
+              type="button"
+              onClick={() => {
+                setCountryOpenedViaFlag(true);
+                setCountryDropdownOpen((prev) => !prev);
+              }}
+              className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+              aria-label="Toggle country list"
+            >
+              <span className="text-base leading-none">
+                {selectedCountry.flag}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+            </button>
+            <input
+              id="country"
+              type="text"
+              required
+              value={countryQuery}
+              onFocus={() => {
+                setCountryOpenedViaFlag(false);
+                setCountryDropdownOpen(true);
+              }}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCountryOpenedViaFlag(false);
+                setCountryQuery(val);
+                setCountryDropdownOpen(true);
+                const exact = COUNTRIES.find(
+                  (c) => c.name.toLowerCase() === val.trim().toLowerCase(),
+                );
+                if (exact) setSelectedCountry(exact);
+              }}
+              className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+            />
+          </div>
+
+          {countryDropdownOpen && (
+            <CountryDropdownList
+              selectedCode={selectedCountry.code}
+              externalQuery={countryQuery}
+              currentCountryName={selectedCountry.name}
+              onSelect={handleSelectCountry}
+              autoFocusSearch={countryOpenedViaFlag}
+              zIndexClass="z-30"
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Row 5: Organisation type */}
+      <div>
+        <label
+          htmlFor="organisationType"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          Organisation type
+        </label>
+        <div className="relative">
+          <select
+            id="organisationType"
+            required
+            value={organisationType}
+            onChange={(e) => setOrganisationType(e.target.value)}
+            className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+              organisationType ? "text-neutral-900" : "text-neutral-500"
+            }`}
+          >
+            <option value="" disabled>
+              Select...
+            </option>
+            {ORGANISATION_TYPES.map((type) => (
+              <option key={type} value={type} className="text-neutral-900">
+                {type}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+        </div>
+      </div>
+
+      {/* Row 6: What type of partnership interests you? */}
+      <div>
+        <label
+          htmlFor="partnershipInterest"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          What type of partnership interests you?
+        </label>
+        <div className="relative">
+          <select
+            id="partnershipInterest"
+            required
+            value={partnershipInterest}
+            onChange={(e) => setSelection({ categoryParam, value: e.target.value })}
+            className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+              partnershipInterest ? "text-neutral-900" : "text-neutral-500"
+            }`}
+          >
+            <option value="" disabled>
+              Select...
+            </option>
+            {PARTNERSHIP_CATEGORIES.map((cat) => (
+              <option
+                key={cat.id}
+                value={cat.label}
+                className="text-neutral-900"
+              >
+                {cat.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+        </div>
+      </div>
+
+      {/* Row 7: Briefly describe how your organisation could contribute */}
+      <div>
+        <label
+          htmlFor="contribution"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          Briefly describe how your organisation could contribute
+        </label>
+        <textarea
+          id="contribution"
+          rows={5}
+          value={contribution}
+          onChange={(e) => setContribution(e.target.value)}
+          className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
+        />
+      </div>
+
+      {/* Row 8: Would you like to discuss the opportunity with our team (YES / NO) */}
+      <div>
+        <p className="block text-sm font-medium text-white mb-2.5">
+          Would you like to discuss the opportunity with our team
+        </p>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => setDiscussOpportunity("YES")}
+            className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              discussOpportunity === "YES"
+                ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }`}
+          >
+            YES
+          </button>
+          <button
+            type="button"
+            onClick={() => setDiscussOpportunity("NO")}
+            className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              discussOpportunity === "NO"
+                ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }`}
+          >
+            NO
+          </button>
+        </div>
+      </div>
+
+      {/* Row 9: Required Policy & Terms Checkbox */}
+      <div className="space-y-4 pt-1">
+        <label className="flex items-start gap-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            required
+            checked={agreedTerms}
+            onChange={(e) => setAgreedTerms(e.target.checked)}
+            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+          />
+          <span className="text-sm text-white/90 leading-relaxed">
+            {onStaffSubmit
+              ? "I confirm the contact has read and agreed to the "
+              : "I have read and agree to the "}
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+            >
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+            >
+              Terms and Conditions
+            </Link>
+            {onStaffSubmit
+              ? "."
+              : ". I understand how my information will be collected and used to process this submission."}
+          </span>
+        </label>
+
+        {/* Row 10: Optional Updates Checkbox */}
+        <label className="flex items-start gap-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={receiveUpdates}
+            onChange={(e) => setReceiveUpdates(e.target.checked)}
+            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+          />
+          <span className="text-sm text-white/90 leading-relaxed">
+            {onStaffSubmit
+              ? "The contact opted in to WDLA updates (optional)."
+              : "I will also like to receive updates, news and future opportunities from Workforce Deal Lab Africa (optional)."}
+          </span>
+        </label>
+      </div>
+
+      {submitError && (
+        <p
+          role="alert"
+          className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+        >
+          {submitError}
+        </p>
+      )}
+
+      {/* Row 11: Submit Button — disabled until Terms & Privacy checkbox is checked */}
+      <div className="pt-2">
+        <button
+          type="submit"
+          disabled={!agreedTerms || isSubmitting}
+          className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>SUBMITTING…</span>
+            </>
+          ) : (
+            <>
+              <span>{onStaffSubmit ? "Add partner" : "SUBMIT"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </>
+          )}
+        </button>
+      </div>
+    </form>
+  );
+
+  if (onStaffSubmit) return renderForm();
 
   return (
     <section className="relative w-full py-16 sm:py-24 overflow-hidden">
@@ -215,434 +644,7 @@ export default function EnquiryFormSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Frosted Glass Partnership Enquiry Form matching Partner Enquiry.png */}
           <div className="lg:col-span-7 bg-[#2E3F50]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-10 shadow-2xl">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Row 1: Organisation name & Website */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="organisationName"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Organisation name
-                  </label>
-                  <input
-                    id="organisationName"
-                    type="text"
-                    required
-                    value={organisationName}
-                    onChange={(e) => setOrganisationName(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="website"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Website
-                  </label>
-                  <input
-                    id="website"
-                    type="text"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Contact person's name & Job title */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="contactName"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Contact person’s name
-                  </label>
-                  <input
-                    id="contactName"
-                    type="text"
-                    required
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="jobTitle"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Job title
-                  </label>
-                  <input
-                    id="jobTitle"
-                    type="text"
-                    required
-                    value={jobTitle}
-                    onChange={(e) => setJobTitle(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-              </div>
-
-              {/* Row 3: Email address & Gender (Required) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Email address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="enquiry-gender"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Gender <span className="text-[#F5A623]">*</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="enquiry-gender"
-                      required
-                      value={gender}
-                      onChange={(e) => setGender(e.target.value as GenderOption | "")}
-                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                        gender ? "text-neutral-900" : "text-neutral-500"
-                      }`}
-                    >
-                      <option value="" disabled>
-                        Select...
-                      </option>
-                      {GENDER_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="text-neutral-900">
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 4: Phone number & Country (both with flag selector dropdowns) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Phone number with flag dropdown */}
-                <div ref={phoneRef} className="relative">
-                  <label
-                    htmlFor="phoneNumber"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Phone number
-                  </label>
-                  <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
-                    <button
-                      type="button"
-                      onClick={() => setPhoneDropdownOpen((prev) => !prev)}
-                      className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
-                      aria-label="Select phone country code"
-                    >
-                      <span className="text-base leading-none">
-                        {phoneCountry.flag}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
-                    </button>
-                    <input
-                      id="phoneNumber"
-                      type="tel"
-                      required
-                      placeholder="800-0000-000"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
-                    />
-                  </div>
-
-                  {phoneDropdownOpen && (
-                    <CountryDropdownList
-                      selectedCode={phoneCountry.code}
-                      onSelect={(c) => {
-                        setPhoneCountry(c);
-                        setPhoneDropdownOpen(false);
-                      }}
-                      autoFocusSearch
-                      zIndexClass="z-30"
-                    />
-                  )}
-                </div>
-
-                {/* Country with flag selector & autocomplete typing */}
-                <div ref={countryRef} className="relative">
-                  <label
-                    htmlFor="country"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Country
-                  </label>
-                  <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCountryOpenedViaFlag(true);
-                        setCountryDropdownOpen((prev) => !prev);
-                      }}
-                      className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
-                      aria-label="Toggle country list"
-                    >
-                      <span className="text-base leading-none">
-                        {selectedCountry.flag}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
-                    </button>
-                    <input
-                      id="country"
-                      type="text"
-                      required
-                      value={countryQuery}
-                      onFocus={() => {
-                        setCountryOpenedViaFlag(false);
-                        setCountryDropdownOpen(true);
-                      }}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setCountryOpenedViaFlag(false);
-                        setCountryQuery(val);
-                        setCountryDropdownOpen(true);
-                        const exact = COUNTRIES.find(
-                          (c) =>
-                            c.name.toLowerCase() === val.trim().toLowerCase(),
-                        );
-                        if (exact) setSelectedCountry(exact);
-                      }}
-                      className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
-                    />
-                  </div>
-
-                  {countryDropdownOpen && (
-                    <CountryDropdownList
-                      selectedCode={selectedCountry.code}
-                      externalQuery={countryQuery}
-                      currentCountryName={selectedCountry.name}
-                      onSelect={handleSelectCountry}
-                      autoFocusSearch={countryOpenedViaFlag}
-                      zIndexClass="z-30"
-                    />
-                  )}
-                </div>
-              </div>
-
-              {/* Row 5: Organisation type */}
-              <div>
-                <label
-                  htmlFor="organisationType"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Organisation type
-                </label>
-                <div className="relative">
-                  <select
-                    id="organisationType"
-                    required
-                    value={organisationType}
-                    onChange={(e) => setOrganisationType(e.target.value)}
-                    className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                      organisationType ? "text-neutral-900" : "text-neutral-500"
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select...
-                    </option>
-                    {ORGANISATION_TYPES.map((type) => (
-                      <option
-                        key={type}
-                        value={type}
-                        className="text-neutral-900"
-                      >
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
-
-              {/* Row 6: What type of partnership interests you? */}
-              <div>
-                <label
-                  htmlFor="partnershipInterest"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  What type of partnership interests you?
-                </label>
-                <div className="relative">
-                  <select
-                    id="partnershipInterest"
-                    required
-                    value={partnershipInterest}
-                    onChange={(e) => setPartnershipInterest(e.target.value)}
-                    className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                      partnershipInterest
-                        ? "text-neutral-900"
-                        : "text-neutral-500"
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select...
-                    </option>
-                    {PARTNERSHIP_CATEGORIES.map((cat) => (
-                      <option
-                        key={cat.id}
-                        value={cat.label}
-                        className="text-neutral-900"
-                      >
-                        {cat.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
-
-              {/* Row 7: Briefly describe how your organisation could contribute */}
-              <div>
-                <label
-                  htmlFor="contribution"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Briefly describe how your organisation could contribute
-                </label>
-                <textarea
-                  id="contribution"
-                  rows={5}
-                  value={contribution}
-                  onChange={(e) => setContribution(e.target.value)}
-                  className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
-                />
-              </div>
-
-              {/* Row 8: Would you like to discuss the opportunity with our team (YES / NO) */}
-              <div>
-                <p className="block text-sm font-medium text-white mb-2.5">
-                  Would you like to discuss the opportunity with our team
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setDiscussOpportunity("YES")}
-                    className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      discussOpportunity === "YES"
-                        ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
-                        : "bg-white text-neutral-700 hover:bg-neutral-50"
-                    }`}
-                  >
-                    YES
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDiscussOpportunity("NO")}
-                    className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      discussOpportunity === "NO"
-                        ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
-                        : "bg-white text-neutral-700 hover:bg-neutral-50"
-                    }`}
-                  >
-                    NO
-                  </button>
-                </div>
-              </div>
-
-              {/* Row 9: Required Policy & Terms Checkbox */}
-              <div className="space-y-4 pt-1">
-                <label className="flex items-start gap-3.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={agreedTerms}
-                    onChange={(e) => setAgreedTerms(e.target.checked)}
-                    className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-white/90 leading-relaxed">
-                    I have read and agree to the{" "}
-                    <Link
-                      href="/privacy-policy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
-                    >
-                      Privacy Policy
-                    </Link>{" "}
-                    and{" "}
-                    <Link
-                      href="/terms-and-conditions"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
-                    >
-                      Terms and Conditions
-                    </Link>
-                    . I understand how my information will be collected and used
-                    to process this submission.
-                  </span>
-                </label>
-
-                {/* Row 10: Optional Updates Checkbox */}
-                <label className="flex items-start gap-3.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={receiveUpdates}
-                    onChange={(e) => setReceiveUpdates(e.target.checked)}
-                    className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-white/90 leading-relaxed">
-                    I will also like to receive updates, news and future
-                    opportunities from Workforce Deal Lab Africa (optional).
-                  </span>
-                </label>
-              </div>
-
-              {submitError && (
-                <p
-                  role="alert"
-                  className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
-                >
-                  {submitError}
-                </p>
-              )}
-
-              {/* Row 11: Submit Button — disabled until Terms & Privacy checkbox is checked */}
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={!agreedTerms || isSubmitting}
-                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>SUBMITTING…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>SUBMIT</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
+            {renderForm()}
           </div>
 
           {/* Right Column: Almost-Transparent Frosted Glass "Good to Know" Card */}

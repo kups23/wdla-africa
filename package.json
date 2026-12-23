@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "db:status": "node scripts/db-status.mjs",
     "build": "next build",
     "postbuild": "node scripts/check-standalone.mjs",
     "start": "next start",

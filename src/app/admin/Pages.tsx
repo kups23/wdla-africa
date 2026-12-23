@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useState, useEffect } from "react";
 import { FileText, PanelsTopLeft } from "lucide-react";
 import { api, type Run } from "./api";
 import { customPage } from "@/lib/admin/model";
@@ -24,7 +25,6 @@ export default function Pages({
   const [rows, set] = useState<Info[]>([]),
     [query, search] = useState(""),
     [tab, filter] = useState("All pages"),
-    [add, toggle] = useState(false),
     [error, fail] = useState("");
   useEffect(() => {
     api<Info[]>("content/pages")
@@ -57,41 +57,16 @@ export default function Pages({
           <h2>Website (CMS)</h2>
           <p>Manage what visitors see on the WDLA 2027 summit website.</p>
         </div>
+        <Link className="btn" href="/admin/agenda">
+          Summit agenda
+        </Link>
         {write && (
-          <button className="dark" onClick={() => toggle(!add)}>
-            {add ? "Cancel" : "+ New page"}
+          <button disabled title="Page creation is paused">
+            New page (pending)
           </button>
         )}
       </div>
       {error && <p role="alert">{error}</p>}
-      {add && (
-        <form
-          className="panel line"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const name = String(
-              new FormData(e.currentTarget).get("name"),
-            ).trim();
-            const key =
-              "pages/" +
-              name
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-|-$/g, "");
-            run(async () => {
-              if (!customPage(key) || rows.some((r) => r.page === key))
-                throw Error(
-                  "Choose a unique page name with up to 64 letters and numbers.",
-                );
-              await api("content/pages?page=" + key, { name });
-              choose(key);
-            });
-          }}
-        >
-          <input name="name" required placeholder="Page name" maxLength={64} />
-          <button>Create draft</button>
-        </form>
-      )}
       <section className="panel siteTotals">
         <PanelsTopLeft size={30} />
         <div>

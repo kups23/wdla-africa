@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Pages from "./Pages";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
@@ -159,6 +160,11 @@ function PageEditor({
         </div>
         <section hidden={full} className="panel">
           <h2>{sectionNames[id] || "Custom section"}</h2>
+          {((page === "home" && id === 6) || page === "programme") && (
+            <Link className="btn" href="/admin/agenda" target="_blank">
+              Open summit agenda editor
+            </Link>
+          )}
           {id > 0 && id < sectionNames.length && (
             <p>These fields add an introduction above the existing section.</p>
           )}

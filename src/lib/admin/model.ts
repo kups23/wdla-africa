@@ -62,6 +62,7 @@ export type Member = {
   active: boolean;
 };
 export type Entry = {
+  createdBy?: string;
   _id: string;
   formType: string;
   senderName?: string;

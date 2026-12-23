@@ -11,48 +11,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-interface AgendaSession {
-  id: string;
-  format: string;
-  time: string;
-  category: string;
-  title: string;
-  description: string;
-  speakers: string;
-  venue: string;
-  track: string;
-}
-
-interface AgendaSlot {
-  id: string;
-  /** Displayed above multi-session sliders, e.g. "11:15 → 12:15" */
-  sliderTimeLabel?: string;
-  /** 1 item = standalone card; 2+ items = horizontal slider with Prev/Next & dots */
-  sessions: AgendaSession[];
-}
-
-interface AgendaBreakBar {
-  time?: string;
-  label: string;
-}
-
-interface AgendaAccordionGroup {
-  number: number;
-  title: string;
-  timeRange: string;
-  slots: AgendaSlot[];
-  breakAfter?: AgendaBreakBar;
-}
-
-interface AgendaDay {
-  day: number;
-  label: string;
-  date: string;
-  fullDate: string;
-  themeTitle: string;
-  themeDesc: string;
-  groups: AgendaAccordionGroup[];
-}
+import {defaultAgenda,type AgendaSession,type Agenda} from "@/lib/agenda"
 
 interface FlatAgendaSession extends AgendaSession {
   day: number;
@@ -62,730 +21,6 @@ interface FlatAgendaSession extends AgendaSession {
   slotId: string;
   slideIndex: number;
 }
-
-const AGENDA_DAYS: AgendaDay[] = [
-  {
-    day: 1,
-    label: "Day 1",
-    date: "Wed 19 May",
-    fullDate: "Wed 19 May 2027",
-    themeTitle: "Understanding the Challenge",
-    themeDesc: "Aligning education, skills and labour-market demand.",
-    groups: [
-      {
-        number: 1,
-        title: "Opening and Keynote",
-        timeRange: "09:00 – 10:45",
-        slots: [
-          {
-            id: "d1-g1-s1",
-            sessions: [
-              {
-                id: "day1-g1-1",
-                format: "Keynote",
-                time: "09:00–09:30",
-                category: "SUMMIT OPENING",
-                title: "Official opening",
-                description:
-                  "Welcome, summit objectives and introduction to Workforce Deal Lab Africa.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d1-g1-s2",
-            sessions: [
-              {
-                id: "day1-g1-2",
-                format: "Plenary",
-                time: "09:30–10:00",
-                category: "INSTITUTIONAL PERSPECTIVES",
-                title: "Africa’s workforce priorities",
-                description:
-                  "Opening views from government, higher education, industry and development partners.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d1-g1-s3",
-            sessions: [
-              {
-                id: "day1-g1-3",
-                format: "Keynote",
-                time: "10:00–10:45",
-                category: "OPENING KEYNOTE",
-                title: "Opening keynote",
-                description:
-                  "Technology, economic transformation and Africa’s workforce future.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "10:45–11:15",
-          label: "Networking break & Solutions Showcase",
-        },
-      },
-      {
-        number: 2,
-        title: "Dialogue and employer perspective",
-        timeRange: "11:15 – 13:00",
-        slots: [
-          {
-            id: "d1-g2-slider1",
-            sliderTimeLabel: "11:15 → 12:15",
-            sessions: [
-              {
-                id: "day1-g2-1",
-                format: "Dialogue",
-                time: "11:15–12:15",
-                category: "HIGH-LEVEL DIALOGUE",
-                title: "High-level dialogue",
-                description:
-                  "What must change across education systems, labour demand, productivity and employment?",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day1-g2-2",
-                format: "Dialogue",
-                time: "11:15–12:15",
-                category: "PARTNER SESSION",
-                title: "Partner session",
-                description:
-                  "Co-designing curricula, skills programmes, work-based learning and graduate pathways.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-          {
-            id: "d1-g2-slider2",
-            sliderTimeLabel: "12:15 → 13:00",
-            sessions: [
-              {
-                id: "day1-g2-3",
-                format: "Perspective",
-                time: "12:15–13:00",
-                category: "THE EMPLOYER PERSPECTIVE",
-                title: "What are businesses looking for in today’s talent?",
-                description:
-                  "Recruitment experience, emerging skills needs and work readiness—with a young-talent voice.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day1-g2-4",
-                format: "Perspective",
-                time: "12:15–13:00",
-                category: "PARTNER SESSION",
-                title: "The future of cybersecurity—skills, careers & job creation",
-                description:
-                  "Demand, certifications, entry-level roles and Africa’s potential to build a competitive cybersecurity workforce.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "13:00–14:00",
-          label: "Lunch, networking & Solutions Showcase",
-        },
-      },
-      {
-        number: 3,
-        title: "Education for jobs that exist",
-        timeRange: "14:00 – 15:00",
-        slots: [
-          {
-            id: "d1-g3-slider1",
-            sliderTimeLabel: "14:00 → 15:00",
-            sessions: [
-              {
-                id: "day1-g3-1",
-                format: "Education",
-                time: "14:00–15:00",
-                category: "EDUCATION",
-                title:
-                  "Are we educating for the jobs that exist—and the jobs yet to come?",
-                description:
-                  "Curriculum relevance, emerging occupations, technical skills and a changing world of work.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day1-g3-2",
-                format: "Education",
-                time: "14:00–15:00",
-                category: "PARTNER SESSION",
-                title: "From learning to earning",
-                description:
-                  "Inclusive routes to internships, apprenticeships, entry-level recruitment, career guidance and opportunity for young people.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "15:00–15:30",
-          label: "Networking break & Solutions Showcase",
-        },
-      },
-      {
-        number: 4,
-        title: "Talent spotlight, reflections & networking",
-        timeRange: "15:30 – 18:00",
-        slots: [
-          {
-            id: "d1-g4-slider1",
-            sliderTimeLabel: "15:30 → 16:30",
-            sessions: [
-              {
-                id: "day1-g4-1",
-                format: "Spotlight",
-                time: "15:30–16:30",
-                category: "THE TALENT PERSPECTIVE",
-                title: "What young Africans need to succeed at work",
-                description:
-                  "A genuine conversation with students, graduates, job seekers, young entrepreneurs and employers: barriers, gaps and solutions.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day1-g4-2",
-                format: "Spotlight",
-                time: "15:30–16:30",
-                category: "PARTNER SPOTLIGHT",
-                title: "Rethinking skills development for the future of work",
-                description:
-                  "A curated partner session sharing a practical approach, programme or solution.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-          {
-            id: "d1-g4-s2",
-            sessions: [
-              {
-                id: "day1-g4-3",
-                format: "Reflection",
-                time: "16:30–17:00",
-                category: "DAY 1 REFLECTIONS",
-                title: "From challenges to priorities",
-                description:
-                  "Consolidate the insights and questions to carry into Day 2.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d1-g4-s3",
-            sessions: [
-              {
-                id: "day1-g4-4",
-                format: "Networking",
-                time: "17:00–18:00",
-                category: "NETWORKING",
-                title: "Networking reception",
-                description:
-                  "Informal engagement among delegates, speakers, partners, employers and exhibitors.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    day: 2,
-    label: "Day 2",
-    date: "Thu 20 May",
-    fullDate: "Thu 20 May 2027",
-    themeTitle: "Advancing Solutions & Partnerships",
-    themeDesc:
-      "Scaling practical programmes, technology and institutional collaboration.",
-    groups: [
-      {
-        number: 1,
-        title: "Day 1 recap and future of work",
-        timeRange: "09:00 – 10:45",
-        slots: [
-          {
-            id: "d2-g1-s1",
-            sessions: [
-              {
-                id: "day2-g1-1",
-                format: "Keynote",
-                time: "09:00–09:15",
-                category: "DAY 1 RECAP",
-                title: "What we heard and what comes next",
-                description:
-                  "Key insights and priority challenges from the first day.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d2-g1-s2",
-            sessions: [
-              {
-                id: "day2-g1-2",
-                format: "Keynote",
-                time: "09:15–10:00",
-                category: "KEYNOTE",
-                title: "Building Africa’s workforce for the next economy",
-                description:
-                  "Institutional, policy and industry shifts needed to prepare for emerging opportunities.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d2-g1-s3",
-            sessions: [
-              {
-                id: "day2-g1-3",
-                format: "Future of work",
-                time: "10:00–10:45",
-                category: "THE FUTURE OF WORK",
-                title: "AI, technology and changing employment",
-                description:
-                  "How emerging technologies are reshaping occupations, skills, recruitment and opportunity for African talent.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "10:45–11:15",
-          label: "Networking break & Solutions Showcase",
-        },
-      },
-      {
-        number: 2,
-        title: "Solutions showcase, classroom to workplace",
-        timeRange: "11:15 – 13:00",
-        slots: [
-          {
-            id: "d2-g2-slider1",
-            sliderTimeLabel: "11:15 → 12:15",
-            sessions: [
-              {
-                id: "day2-g2-1",
-                format: "Showcase",
-                time: "11:15–12:15",
-                category: "SOLUTIONS SHOWCASE",
-                title: "What is working—and what can scale?",
-                description:
-                  "Selected organisations demonstrate practical technologies, programmes and innovations.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Solutions Showcase",
-              },
-              {
-                id: "day2-g2-2",
-                format: "Session",
-                time: "11:15–12:15",
-                category: "PARTNER SESSION",
-                title: "Building digital and technology talent pipelines",
-                description:
-                  "Collaboration among universities, technology firms and training providers to connect relevant skills with jobs.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-          {
-            id: "d2-g2-slider2",
-            sliderTimeLabel: "12:15 → 13:00",
-            sessions: [
-              {
-                id: "day2-g2-3",
-                format: "Workplace",
-                time: "12:15–13:00",
-                category: "FROM CLASSROOM TO WORKPLACE",
-                title: "Making work-based learning count",
-                description:
-                  "Practical approaches to internships, apprenticeships, graduate placements, industry projects and employer engagement.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day2-g2-4",
-                format: "Session",
-                time: "12:15–13:00",
-                category: "PARTNER SESSION",
-                title: "From skills to enterprise",
-                description:
-                  "Entrepreneurship education, enterprise support, markets, finance and technology as routes to livelihoods and job creation.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "13:00–14:00",
-          label: "Lunch, networking & Solutions Showcase",
-        },
-      },
-      {
-        number: 3,
-        title: "Industry dialogue and partner session",
-        timeRange: "14:00 – 15:00",
-        slots: [
-          {
-            id: "d2-g3-slider1",
-            sliderTimeLabel: "14:00 → 15:00",
-            sessions: [
-              {
-                id: "day2-g3-1",
-                format: "Industry",
-                time: "14:00–15:00",
-                category: "INDUSTRY DIALOGUE",
-                title:
-                  "Making employers active partners in workforce development",
-                description:
-                  "How business can work with universities, TVETs and government on relevant curricula and employment pathways.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day2-g3-2",
-                format: "Session",
-                time: "14:00–15:00",
-                category: "PARTNER SESSION",
-                title: "From skills to enterprise",
-                description:
-                  "Entrepreneurship education, enterprise support, markets, finance and technology as routes to livelihoods and job creation.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "15:00–15:30",
-          label: "Networking break & Solutions Showcase",
-        },
-      },
-      {
-        number: 4,
-        title: "Financing workforce and investment roundtable",
-        timeRange: "15:30 – 17:15",
-        slots: [
-          {
-            id: "d2-g4-slider1",
-            sliderTimeLabel: "15:30 → 16:15",
-            sessions: [
-              {
-                id: "day2-g4-1",
-                format: "Financing",
-                time: "15:30–16:15",
-                category: "FINANCING AFRICA’S WORKFORCE",
-                title: "From investment to impact",
-                description:
-                  "How governments, business, investors and development partners can finance and scale effective initiatives.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-              {
-                id: "day2-g4-2",
-                format: "Partner investment",
-                time: "15:30–16:15",
-                category: "PARTNER INVESTMENT ROUNDTABLE",
-                title: "What will it take to scale workforce solutions?",
-                description:
-                  "A curated conversation among funders, implementers, employers and innovators.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-          {
-            id: "d2-g4-s2",
-            sessions: [
-              {
-                id: "day2-g4-3",
-                format: "Networking",
-                time: "16:15–17:00",
-                category: "",
-                title: "Partnership conversations & facilitated networking",
-                description:
-                  "Connect universities, employers, technology providers, investors and development partners ahead of the Partner Labs.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d2-g4-s3",
-            sessions: [
-              {
-                id: "day2-g4-4",
-                format: "Close",
-                time: "17:00–17:15",
-                category: "",
-                title: "Day 2 reflections & close",
-                description:
-                  "Key messages, opportunities and introduction to the Day 3 Partner Labs.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    day: 3,
-    label: "Day 3",
-    date: "Fri 21 May",
-    fullDate: "Fri 21 May 2027",
-    themeTitle: "Commitments & Follow-Through",
-    themeDesc:
-      "Turning shared priorities into agreements, partnerships and post-summit action.",
-    groups: [
-      {
-        number: 1,
-        title: "Partner contribution, objective, challenge and outcome",
-        timeRange: "09:00 – 10:45",
-        slots: [
-          {
-            id: "d3-g1-s1",
-            sessions: [
-              {
-                id: "day3-g1-1",
-                format: "Keynote",
-                time: "09:00–09:30",
-                category: "",
-                title: "Arrival, coffee & Partner Lab registration",
-                description: "Confirm lab groups, participants and materials.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d3-g1-s2",
-            sessions: [
-              {
-                id: "day3-g1-2",
-                format: "Keynote",
-                time: "09:30–10:00",
-                category: "",
-                title: "Welcome, objectives & cross-summit synthesis",
-                description:
-                  "Carry forward the priority challenges and opportunities surfaced on Days 1 and 2.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d3-g1-slider1",
-            sliderTimeLabel: "10:00 → 10:45",
-            sessions: [
-              {
-                id: "day3-g1-3",
-                format: "Lab",
-                time: "10:00–10:45",
-                category: "LAB 1",
-                title: "Define the challenge and intended outcome",
-                description:
-                  "Agree the problem to address, who is affected and what success should look like.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Partner Lab",
-              },
-              {
-                id: "day3-g1-4",
-                format: "Lab",
-                time: "10:00–10:45",
-                category: "",
-                title: "Facilitated lab teams",
-                description:
-                  "Work in curated, cross-sector groups around selected priorities.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "10:45–11:00",
-          label: "Networking break",
-        },
-      },
-      {
-        number: 2,
-        title: "Design and practical solution",
-        timeRange: "11:00 – 12:30",
-        slots: [
-          {
-            id: "d3-g2-slider1",
-            sliderTimeLabel: "11:00 → 12:30",
-            sessions: [
-              {
-                id: "day3-g2-1",
-                format: "Lab 2",
-                time: "11:00–12:30",
-                category: "LAB 2",
-                title: "Co-design a practical solution",
-                description:
-                  "Map the target group, delivery approach, partner roles and key assumptions.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Partner Lab",
-              },
-              {
-                id: "day3-g2-2",
-                format: "Lab 2",
-                time: "11:00–12:30",
-                category: "",
-                title: "Specialist support",
-                description:
-                  "Invite relevant employers, educators, practitioners or technical experts into the design process.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "12:30–13:30",
-          label: "Lunch & informal partner conversations",
-        },
-      },
-      {
-        number: 3,
-        title: "Build, implement pathway",
-        timeRange: "13:30 – 14:45",
-        slots: [
-          {
-            id: "d3-g3-slider1",
-            sliderTimeLabel: "13:30 → 14:45",
-            sessions: [
-              {
-                id: "day3-g3-1",
-                format: "Lab 3",
-                time: "13:30–14:45",
-                category: "LAB 3",
-                title: "Build the implementation pathway",
-                description:
-                  "Define milestones, resources, measures of progress, risks and ownership.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Partner Lab",
-              },
-              {
-                id: "day3-g3-2",
-                format: "Lab 3",
-                time: "13:30–14:45",
-                category: "",
-                title: "Action planning",
-                description:
-                  "Capture a concise partnership concept and immediate next steps for each lab.",
-                speakers: "to be announced",
-                venue: "Breakout Room",
-                track: "Partner & Specialist",
-              },
-            ],
-          },
-        ],
-        breakAfter: {
-          time: "14:45–15:00",
-          label: "Networking break",
-        },
-      },
-      {
-        number: 4,
-        title: "Reports, collaboration, commitment & follow-through",
-        timeRange: "15:00 – 16:45",
-        slots: [
-          {
-            id: "d3-g4-s1",
-            sessions: [
-              {
-                id: "day3-g4-1",
-                format: "Lab report",
-                time: "15:00–16:15",
-                category: "LAB REPORTS",
-                title: "Proposals, peer review & collaboration",
-                description:
-                  "Teams share proposed initiatives and receive focused feedback from other participants.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-          {
-            id: "d3-g4-s2",
-            sessions: [
-              {
-                id: "day3-g4-2",
-                format: "Commitment",
-                time: "16:15–16:45",
-                category: "",
-                title: "Commitments, follow-through & close",
-                description:
-                  "Confirm owners, first actions and a process for continuing the work after the summit.",
-                speakers: "to be announced",
-                venue: "Main Conference Room",
-                track: "Plenary",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-];
 
 function AgendaSessionCard({
   session,
@@ -882,6 +117,8 @@ function AgendaSessionCard({
 }
 
 interface AgendaSectionProps {
+  previewAgenda?: Agenda;
+  previewDay?: number;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;
@@ -889,12 +126,27 @@ interface AgendaSectionProps {
 }
 
 export default function AgendaSection({
+  previewAgenda, previewDay,
   primaryLabel = "Explore the Programme",
   primaryHref = "/programme",
   secondaryLabel = "Download the Programme",
   secondaryHref = "/programme",
 }: AgendaSectionProps = {}) {
-  const [activeDay, setActiveDay] = useState<number>(1);
+  const [published, setPublished] = useState(defaultAgenda);
+  const agenda = previewAgenda ?? published;
+  const days = agenda.days;
+  const isPreview = !!previewAgenda;
+  useEffect(() => {
+    if (isPreview) return;
+    const controller = new AbortController();
+    fetch("/api/agenda", { cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        if (response.ok) setPublished(await response.json());
+      })
+      .catch(() => { /* Keep the built-in agenda if the network is offline. */ });
+    return () => controller.abort();
+  }, [isPreview]);
+  const [activeDay, setActiveDay] = useState<number>(previewDay ?? 1);
   // First accordion is open by default
   const [openAccordion, setOpenAccordion] = useState<number | null>(1);
   // Per-slot active slide index
@@ -903,7 +155,7 @@ export default function AgendaSection({
 
   const allSessions: FlatAgendaSession[] = useMemo(
     () =>
-      AGENDA_DAYS.flatMap((day) =>
+      days.flatMap((day) =>
         day.groups.flatMap((group) =>
           group.slots.flatMap((slot) =>
             slot.sessions.map((session, slideIndex) => ({
@@ -918,7 +170,7 @@ export default function AgendaSection({
           )
         )
       ),
-    []
+    [days]
   );
 
   const selectedIndex = selectedSessionId
@@ -999,7 +251,7 @@ export default function AgendaSection({
   }, [selectedSession, selectedIndex, allSessions]);
 
   const currentDay =
-    AGENDA_DAYS.find((item) => item.day === activeDay) ?? AGENDA_DAYS[0];
+    days.find((item) => item.day === activeDay) ?? days[0];
 
   return (
     <section
@@ -1022,19 +274,18 @@ export default function AgendaSection({
         {/* Top Centered Heading & Lead Text */}
         <div className="text-center max-w-3xl mx-auto mb-9">
           <h2 className="text-3xl sm:text-4xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-6">
-            Three days. <br />
-            <span className="text-[#F5A623]">One</span> shared agenda.
+            {agenda.heading} <br />
+            <span className="text-[#F5A623]">{agenda.accent}</span> {agenda.ending}
           </h2>
           <p className="text-neutral-200 text-base sm:text-lg leading-relaxed font-normal max-w-2xl mx-auto">
-            Understand the challenge, advance solutions and partnerships, then turn shared
-            priorities into collective action. Every session takes place in the conference hall.
+            {agenda.intro}
           </p>
         </div>
 
         {/* Almost-Transparent Day Switcher Pill */}
         <div className="flex justify-center mb-7">
           <div className="bg-white/[0.06] backdrop-blur-md border border-white/40 rounded-full p-1 inline-flex flex-wrap items-center justify-center gap-1">
-            {AGENDA_DAYS.map((item) => {
+            {days.map((item) => {
               const isActive = activeDay === item.day;
               return (
                 <button
@@ -1079,18 +330,18 @@ export default function AgendaSection({
               height={20}
               className="w-[18px] h-5 object-contain shrink-0"
             />
-            <span>Doors, Badges and Refreshments</span>
+            <span>{agenda.arrival}</span>
           </div>
 
           {/* Room Legend Row */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-1 text-xs sm:text-[13px] font-mono text-white/85">
             <span className="inline-flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623] shrink-0" />
-              <span>Main Conference Room &middot; Plenary</span>
+              <span>{agenda.mainRoom}</span>
             </span>
             <span className="inline-flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#3B82F6] shrink-0" />
-              <span>Breakout Room &middot; Partner &amp; Specialist</span>
+              <span>{agenda.breakout}</span>
             </span>
           </div>
 

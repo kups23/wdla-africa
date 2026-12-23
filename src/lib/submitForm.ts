@@ -14,6 +14,8 @@ export interface SubmitSiteFormInput {
   fields: FormFieldEntry[];
 }
 
+export type StaffSubmit = (input: SubmitSiteFormInput) => Promise<void>;
+
 export interface SubmitSiteFormResponse {
   ok: boolean;
   adminDelivered?: boolean;
