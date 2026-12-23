@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactContent from "@/components/contact/ContactContent";
@@ -13,6 +14,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="contact">
         <PageHero
           backgroundImage="/images/program/cot.png"
           titleLines={["Contact"]}
@@ -20,6 +22,7 @@ export default function ContactPage() {
         />
 
         <ContactContent />
+        </SiteSections>
       </main>
 
       <Footer />

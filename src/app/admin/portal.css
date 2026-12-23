@@ -1,0 +1,142 @@
+﻿.wa .portal {
+  display: grid;
+  grid-template-columns: 47.2% 1fr;
+  min-height: 100dvh;
+  background: white;
+  color: black;
+  font-size: clamp(13px, 1vw, 19px);
+}
+.portal .art {
+  position: relative;
+  background: #0b1f33;
+  overflow: hidden;
+  border-radius: 0 1.2vw 1.2vw 0;
+}
+.portal .art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portal .art span {
+  position: absolute;
+  top: 3%;
+  left: 5%;
+  background: white;
+  border-radius: 50px;
+  padding: 0.54em;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  letter-spacing: -0.04em;
+}
+.portal .art span svg {
+  color: white;
+  background: #0b1f33;
+  padding: 0.36em;
+  border-radius: 50%;
+  width: 2.1em;
+  height: 2.1em;
+}
+.portal .wordmark {
+  position: absolute;
+  bottom: 3.7%;
+  left: 5%;
+  width: 40%;
+  aspect-ratio: 9.5;
+  background: url(/images/dla.svg) left center/contain no-repeat;
+}
+.wa .portal form {
+  align-self: center;
+  width: 83.4%;
+  margin: 36px 7% 36px 9.6%;
+}
+.wa .portal h1 {
+  font:
+    500 clamp(26px, 3.23vw, 68px)/1.14 var(--font-manrope),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.073em;
+  margin: 0 0 0.73em;
+}
+.wa .portal label {
+  font-size: 0.9em;
+  color: #606060;
+  position: relative;
+  border: 1px solid #dfdfdf;
+  border-radius: 50px;
+  margin: 0 0 1.8em;
+  padding: 0.75em 1.5em;
+}
+.wa .portal label:focus-within {
+  border-color: #0b1f33;
+  box-shadow: 0 2px 4px #0b1f3330;
+}
+.wa .portal input {
+  border: 0;
+  outline: 0;
+  padding: 0 2em 0 0;
+  font-size: 1.11em;
+  margin: 0;
+  color: black;
+  background: transparent;
+}
+.wa .portal button {
+  border: 0;
+  font-size: 1em;
+  font-weight: 500;
+  color: #0b1f33;
+  padding: 0;
+}
+.wa .portal label button {
+  position: absolute;
+  right: 1.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+.wa .portal .forgot {
+  display: block;
+  margin: 0 0 2.1em auto;
+}
+.wa .portal .submit {
+  background: #0b1f33;
+  color: white;
+  width: 100%;
+  padding: 0.86em;
+  border-radius: 40px;
+}
+.wa .portal .submit:disabled {
+  opacity: 0.5;
+}
+.wa .portal p {
+  text-align: center;
+  color: #505050;
+  margin: 2.2em 0 0;
+}
+@media (max-width: 720px) {
+  .wa .portal {
+    display: flex;
+    flex-direction: column;
+  }
+  .portal .art {
+    height: 26svh;
+    border-radius: 0 0 16px 16px;
+  }
+  .portal .art span {
+    top: 12%;
+    font-size: 11px;
+  }
+  .portal .wordmark {
+    bottom: 12%;
+    width: 46%;
+  }
+  .wa .portal form {
+    width: 88%;
+    margin: auto;
+    padding: 30px 0;
+  }
+  .wa .portal h1 {
+    font-size: clamp(27px, 7.4vw, 36px);
+  }
+}

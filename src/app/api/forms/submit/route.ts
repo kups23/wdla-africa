@@ -1,3 +1,4 @@
+import { submissions } from "@/lib/admin/store";
 import { NextResponse } from "next/server";
 import {
   ADMIN_RECIPIENT_EMAIL,
@@ -63,6 +64,15 @@ function sanitizeFields(rawFields: unknown): FormFieldEntry[] {
     }
   }
   return cleaned;
+}
+
+async function attemptEmail(options: Parameters<typeof sendEmail>[0]) {
+  try {
+    const result = await sendEmail(options);
+    return { ...result, status: result.delivered ? "accepted" : "preview", attemptedAt: new Date() };
+  } catch {
+    return { delivered: false, status: "failed", provider: undefined, attemptedAt: new Date() };
+  }
 }
 
 export async function POST(request: Request) {
@@ -162,18 +172,29 @@ export async function POST(request: Request) {
 
     const baseUrl = resolveSiteBaseUrl(request);
 
+    const { insertedId } = await submissions.insertOne({
+      ...payload,
+      agreedToTerms: body.agreedToTerms === true,
+      gender: validatedGender,
+      createdAt: new Date(),
+      status: "new",
+      emails: { admin: { status: "pending" }, user: { status: "pending" } },
+    });
+
     // If user explicitly submits a subscription or registration form, clear any prior unsubscribe flag
     if (
       payload.formType === "register-interest" ||
       payload.formType === "insights-subscribe" ||
       payload.formType === "newsletter-subscribe"
     ) {
-      await removeUnsubscribe(senderEmail);
+      await removeUnsubscribe(senderEmail, payload.formType).catch(() => {
+        console.error("Could not update email preference for submission", insertedId);
+      });
     }
 
     // 1. Send internal branded notification to info@wdlafrica.org FIRST
     const adminEmail = renderAdminNotificationEmail(payload, baseUrl);
-    const adminResult = await sendEmail({
+    const adminResult = await attemptEmail({
       to: ADMIN_RECIPIENT_EMAIL,
       subject: adminEmail.subject,
       html: adminEmail.html,
@@ -189,7 +210,7 @@ export async function POST(request: Request) {
 
     const { oneClickApiUrl } = buildUnsubscribeUrls(baseUrl, senderEmail);
 
-    const userResult = await sendEmail({
+    const userResult = await attemptEmail({
       to: senderEmail,
       subject: userEmail.subject,
       html: userEmail.html,
@@ -199,6 +220,12 @@ export async function POST(request: Request) {
       unsubscribeMailto: ADMIN_RECIPIENT_EMAIL,
     });
 
+    // Tracking failures should not prompt duplicate submissions.
+    await submissions.updateOne(
+      { _id: insertedId },
+      { $set: { emails: { admin: adminResult, user: userResult } } }
+    ).catch(() => console.error("Could not record email results for submission", insertedId));
+
     return NextResponse.json({
       ok: true,
       adminDelivered: adminResult.delivered,
@@ -206,7 +233,7 @@ export async function POST(request: Request) {
       provider: adminResult.provider,
     });
   } catch (err) {
-    console.error("[WDLA Form Submission Error]", err);
+    console.error("[WDLA Form Submission Error]", err instanceof Error ? err.name : "Unknown error");
     return NextResponse.json(
       {
         ok: false,

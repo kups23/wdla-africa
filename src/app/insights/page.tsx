@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import InsightsHero from "@/components/insights/InsightsHero";
 import InsightsIntro from "@/components/insights/InsightsIntro";
@@ -15,6 +16,7 @@ export default function InsightsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="insights">
         {/* 1. Hero with insightimage.png, transparent header, title & breadcrumb */}
         <InsightsHero />
 
@@ -26,6 +28,7 @@ export default function InsightsPage() {
 
         {/* 4. Stay Informed: Get new insights in your inbox */}
         <InsightsSubscribe />
+        </SiteSections>
       </main>
 
       {/* 5. Shared Global Footer */}

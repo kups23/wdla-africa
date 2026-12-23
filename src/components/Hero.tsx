@@ -101,7 +101,7 @@ function getCountdownParts(nowSec: number | null) {
   ];
 }
 
-export default function Hero() {
+export default function Hero({block}:{block?:import("@/lib/admin/model").Block}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const nowSec = useSyncExternalStore(
     subscribeEverySecond,
@@ -115,7 +115,7 @@ export default function Hero() {
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/homeimage.png"
+          src={block?.image || "/images/homeimage.png"}
           alt="Workforce Deal Lab Africa Summit Hall"
           fill
           priority
@@ -205,22 +205,22 @@ export default function Hero() {
 
         {/* Main Headline */}
         <h1 className="text-[clamp(1.85rem,4.2vw,3.75rem)] font-bold text-white tracking-tight leading-[1.08] mb-5 max-w-4xl uppercase">
-          BRIDGING THE EDUCATION- <br className="hidden sm:inline" />
-          TO-EMPLOYMENT GAP
+          {block?.title || <>BRIDGING THE EDUCATION- <br className="hidden sm:inline" />
+          TO-EMPLOYMENT GAP</>}
         </h1>
 
         {/* Subtitle */}
         <p className="text-base sm:text-lg md:text-[21px] text-white/95 mb-8 max-w-2xl font-normal leading-relaxed">
-          Turning Workforce Challenges Into Solutions, Partnerships And Impact.
+          {block?.description || "Turning Workforce Challenges Into Solutions, Partnerships And Impact."}
         </p>
 
         {/* CTA Row */}
         <div className="flex flex-wrap items-center gap-6 sm:gap-8 mb-10 sm:mb-12">
           <Link
-            href="/register-interest"
+            href={block?.href || "/register-interest"}
             className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-4 rounded-lg transition-all inline-flex items-center gap-2.5 shadow-md"
           >
-            Register Interest
+            {block?.button || "Register Interest"}
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link

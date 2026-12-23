@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import PartnershipHero from "@/components/partnerships/PartnershipHero";
 import PartnershipIntro from "@/components/partnerships/PartnershipIntro";
@@ -17,6 +18,7 @@ export default function PartnershipsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="partnerships">
         {/* 1. Hero with partnership photo, floating header, and breadcrumb */}
         <PartnershipHero />
 
@@ -34,6 +36,7 @@ export default function PartnershipsPage() {
 
         {/* 6. Call to Action: Tell us how you'd like to help */}
         <PartnershipCta />
+        </SiteSections>
       </main>
 
       {/* 7. Shared Global Footer */}

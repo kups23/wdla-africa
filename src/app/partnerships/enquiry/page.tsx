@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import EnquiryHero from "@/components/partnerships/enquiry/EnquiryHero";
@@ -15,6 +16,7 @@ export default function PartnershipEnquiryPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="partnerships/enquiry">
         {/* 1. Hero with partenqiry01.png, floating header, title and 3-level breadcrumb */}
         <EnquiryHero />
 
@@ -26,6 +28,7 @@ export default function PartnershipEnquiryPage() {
         <Suspense fallback={<div className="w-full min-h-[1200px] bg-[#0B1F33]" />}>
           <EnquiryFormSection />
         </Suspense>
+        </SiteSections>
       </main>
 
       {/* 4. Shared Global Footer */}

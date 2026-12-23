@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import SolutionsHero from "@/components/solutions/SolutionsHero";
 import SolutionsShowcaseContent from "@/components/solutions/SolutionsShowcaseContent";
@@ -13,6 +14,7 @@ export default function SolutionsShowcasePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="solutions">
         {/* 1. Hero with solutionshowcas.png, transparent header + hover submenu, title & breadcrumb */}
         <SolutionsHero
           backgroundImage="/images/solutions/solutionshowcas.png"
@@ -21,6 +23,7 @@ export default function SolutionsShowcasePage() {
 
         {/* 2–10. Intro, What It Is, Five Areas, For Visitors, Take Part, How to Apply, Directory, Before You Apply, CTA */}
         <SolutionsShowcaseContent />
+        </SiteSections>
       </main>
 
       {/* 11. Shared Global Footer */}

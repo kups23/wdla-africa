@@ -5,6 +5,7 @@ import {
 } from "@/lib/email/config";
 
 export interface SendEmailOptions {
+  ticket?: Buffer;
   to: string;
   subject: string;
   html: string;
@@ -72,6 +73,7 @@ export async function sendEmail(
   }
 
   // 1. Primary Transport: Standard SMTP with TLS (Google Workspace, Zoho, Brevo, SES, Postmark, custom domain SMTP)
+  if (process.env.NODE_ENV === "development" && process.env.WDLA_LOCAL_PREVIEW === "true") return {delivered:false,provider:"preview"};
   const transporter = getSmtpTransporter();
   if (transporter) {
     const info = await transporter.sendMail({
@@ -82,6 +84,7 @@ export async function sendEmail(
       text: options.text,
       replyTo,
       headers: customHeaders,
+      attachments: options.ticket ? [{filename:'ticket.png',content:options.ticket,cid:'ticket'}] : undefined,
     });
     return {
       delivered: true,
@@ -107,6 +110,7 @@ export async function sendEmail(
         text: options.text,
         reply_to: replyTo,
         headers: customHeaders,
+        attachments: options.ticket ? [{filename:'ticket.png',content:options.ticket.toString('base64'),content_id:'ticket'}] : undefined,
       }),
     });
 

@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
@@ -32,6 +33,7 @@ export default function VolunteerPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="partnerships/volunteer">
         {/* 1. Hero with Hero.png, floating header, title and breadcrumb */}
         <PageHero
           backgroundImage="/images/partnerships/enquiry-hero.png"
@@ -127,6 +129,7 @@ export default function VolunteerPage() {
 
         {/* 3. Volunteer Application Form + Good to Know + Confirmation Modal */}
         <VolunteerFormSection />
+        </SiteSections>
       </main>
 
       {/* 4. Shared Global Footer */}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import {HeroContent} from "./HomeSections";
+import { useState,useContext } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -37,15 +38,19 @@ interface PageHeroProps {
 }
 
 export default function PageHero({
-  backgroundImage,
-  backgroundVideoId,
+  backgroundImage: originalImage,
+  backgroundVideoId: originalVideo,
   backgroundVideoLoopSeconds = 15,
-  titleLines,
+  titleLines: originalTitle,
   breadcrumbs,
   activeNav = "none",
   activeSubSlug,
   overlayClassName = "bg-[#0B1F33]/35",
 }: PageHeroProps) {
+  const block = useContext(HeroContent);
+  const titleLines = block?.title ? block.title.split("\n") : originalTitle;
+  const backgroundImage = block?.image || originalImage;
+  const backgroundVideoId = block?.image ? undefined : originalVideo;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -178,6 +183,8 @@ export default function PageHero({
           ))}
         </h1>
 
+        {block?.description && <p className="text-white mb-4">{block.description}</p>}
+        {block?.button && <Link className="mb-4 px-4 py-2 bg-brand-gold rounded" href={block.href||"/register-interest"}>{block.button}</Link>}
         {/* Breadcrumb */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 text-sm sm:text-lg font-bold">
           {breadcrumbs.map((crumb, idx) => (

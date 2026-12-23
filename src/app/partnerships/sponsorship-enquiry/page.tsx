@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
@@ -32,6 +33,7 @@ export default function SponsorshipEnquiryPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="partnerships/sponsorship-enquiry">
         {/* 1. Hero with Hero.png, floating header, title and breadcrumb */}
         <PageHero
           backgroundImage="/images/partnerships/enquiry-hero.png"
@@ -132,6 +134,7 @@ export default function SponsorshipEnquiryPage() {
 
         {/* 3. Sponsorship Form Section + Good to Know + Confirmation Modal */}
         <SponsorshipFormSection />
+        </SiteSections>
       </main>
 
       {/* 4. Shared Global Footer */}

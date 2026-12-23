@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ApplyToExhibitContent from "@/components/solutions/ApplyToExhibitContent";
@@ -13,6 +14,7 @@ export default function ApplyToExhibitPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="solutions/apply-to-exhibit">
         <PageHero
           backgroundImage="/images/solutions/applytoexhibit.png"
           titleLines={["Apply to exhibit"]}
@@ -26,6 +28,7 @@ export default function ApplyToExhibitPage() {
         />
 
         <ApplyToExhibitContent />
+        </SiteSections>
       </main>
 
       <Footer />

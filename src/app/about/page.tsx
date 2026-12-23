@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import AboutHero from "@/components/about/AboutHero";
 import AboutIntro from "@/components/about/AboutIntro";
@@ -21,6 +22,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="about">
         {/* 1. Hero with bridge photo, floating header and breadcrumb */}
         <AboutHero />
 
@@ -50,6 +52,7 @@ export default function AboutPage() {
 
         {/* 9. Be part of the conversation (Call to Action banner) */}
         <CtaSection />
+        </SiteSections>
       </main>
 
       {/* 10. Global Footer */}

@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import Image from "next/image";
 import Link from "next/link";
 import SolutionsHero from "@/components/solutions/SolutionsHero";
@@ -76,6 +77,7 @@ export default function SolutionsCategoryPage({
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page={"solutions/"+config.slug}>
         {/* 1. Hero with custom background, transparent header + hover submenu, title & 3-level breadcrumb */}
         <SolutionsHero
           backgroundImage={config.heroImage}
@@ -230,6 +232,7 @@ export default function SolutionsCategoryPage({
           )}
           <PresentSolutionCta />
         </section>
+        </SiteSections>
       </main>
 
       {/* 7. Shared Global Footer */}

@@ -1,6 +1,5 @@
 import crypto from "crypto";
-import fs from "fs/promises";
-import path from "path";
+import { store } from "@/lib/admin/store";
 
 export const CANONICAL_SITE_URL = "https://wdlafrica.org";
 export const ADMIN_RECIPIENT_EMAIL =
@@ -93,73 +92,25 @@ export function buildUnsubscribeUrls(baseUrl: string, email: string) {
   };
 }
 
-// Lightweight suppression list persistence (local .data/ with /tmp fallback for read-only containers)
-interface SuppressionRecord {
-  email: string;
-  unsubscribedAt: string;
-  source: string;
-}
-
-async function getStorePath(): Promise<string> {
-  const localDir = path.join(process.cwd(), ".data");
-  try {
-    await fs.mkdir(localDir, { recursive: true });
-    return path.join(localDir, "unsubscribed.json");
-  } catch {
-    return path.join("/tmp", "wdla-unsubscribed.json");
-  }
-}
-
-async function readSuppressionList(): Promise<SuppressionRecord[]> {
-  try {
-    const filePath = await getStorePath();
-    const raw = await fs.readFile(filePath, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-async function writeSuppressionList(records: SuppressionRecord[]): Promise<void> {
-  try {
-    const filePath = await getStorePath();
-    await fs.writeFile(filePath, JSON.stringify(records, null, 2), "utf8");
-  } catch {
-    // Non-fatal in ephemeral read-only environments
-  }
-}
+const preferences = store("email_preferences");
 
 export async function isUnsubscribed(email: string): Promise<boolean> {
-  const normalized = normalizeEmail(email);
-  const list = await readSuppressionList();
-  return list.some((r) => r.email === normalized);
+  const preference = await preferences.findOne({ _id: normalizeEmail(email) });
+  return preference?.unsubscribed ?? false;
 }
 
-export async function recordUnsubscribe(
-  email: string,
-  source: string
-): Promise<SuppressionRecord> {
-  const normalized = normalizeEmail(email);
-  const list = await readSuppressionList();
-  const existing = list.find((r) => r.email === normalized);
-  if (existing) return existing;
-
-  const entry: SuppressionRecord = {
-    email: normalized,
-    unsubscribedAt: new Date().toISOString(),
-    source,
-  };
-  list.push(entry);
-  await writeSuppressionList(list);
-  return entry;
+async function savePreference(email: string, unsubscribed: boolean, source: string) {
+  await preferences.updateOne(
+    { _id: normalizeEmail(email) },
+    { $set: { unsubscribed, source, updatedAt: new Date() } },
+    { upsert: true }
+  );
 }
 
-export async function removeUnsubscribe(email: string): Promise<void> {
-  const normalized = normalizeEmail(email);
-  const list = await readSuppressionList();
-  const filtered = list.filter((r) => r.email !== normalized);
-  if (filtered.length !== list.length) {
-    await writeSuppressionList(filtered);
-  }
+export function recordUnsubscribe(email: string, source: string) {
+  return savePreference(email, true, source);
+}
+
+export function removeUnsubscribe(email: string, source = "unsubscribe-page") {
+  return savePreference(email, false, source);
 }

@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ProgrammeContent from "@/components/programme/ProgrammeContent";
@@ -13,6 +14,7 @@ export default function ProgrammePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="programme">
         <PageHero
           backgroundImage="/images/program/pro.png"
           titleLines={["Programme"]}
@@ -21,6 +23,7 @@ export default function ProgrammePage() {
         />
 
         <ProgrammeContent />
+        </SiteSections>
       </main>
 
       <Footer />

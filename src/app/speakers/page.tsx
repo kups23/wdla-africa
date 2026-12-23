@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageHero from "@/components/PageHero";
@@ -14,6 +15,7 @@ export default function SpeakersPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="speakers">
         <PageHero
           backgroundImage="/images/program/sp.png"
           titleLines={["Speakers"]}
@@ -24,6 +26,7 @@ export default function SpeakersPage() {
         <Suspense fallback={<div className="min-h-[480px] bg-white" />}>
           <SpeakersContent />
         </Suspense>
+        </SiteSections>
       </main>
 
       <Footer />

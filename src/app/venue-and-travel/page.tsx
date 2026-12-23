@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,6 +64,7 @@ export default function VenueAndTravelPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="venue-and-travel">
         {/* 1. Hero Section — Autoplay silent 15-second looping YouTube video background */}
         <PageHero
           backgroundImage="/images/venue/venu.png"
@@ -383,6 +385,7 @@ export default function VenueAndTravelPage() {
             </div>
           </div>
         </section>
+        </SiteSections>
       </main>
 
       {/* 9. Shared Global Footer */}

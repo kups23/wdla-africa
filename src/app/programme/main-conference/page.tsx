@@ -1,3 +1,4 @@
+import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,6 +58,7 @@ export default function MainConferencePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
+        <SiteSections page="programme/main-conference">
         {/* 1. Hero */}
         <PageHero
           backgroundImage="/images/program/main.png"
@@ -241,6 +243,7 @@ export default function MainConferencePage() {
             </Link>
           </div>
         </section>
+        </SiteSections>
       </main>
 
       <Footer />
