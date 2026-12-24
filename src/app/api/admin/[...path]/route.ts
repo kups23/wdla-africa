@@ -1,4 +1,4 @@
-import { formDirectories } from "@/lib/admin/model";
+import { formDirectories, isEntryDirectory } from "@/lib/admin/model";
 import { processSubmission } from "@/lib/processSubmission";
 import { defaultAgenda, isAgenda } from "@/lib/agenda";
 import { hash } from "bcryptjs";
@@ -163,7 +163,7 @@ async function handle(
       (area === "users" && me.role !== "Super Admin")
     )
       return fail("Access denied.", 403);
-    if (post && (path === "registrations" || path === "partnerships")) {
+    if (post && isEntryDirectory(path)) {
       return processSubmission(req, body, { email: me.email, directory: path });
     }
     if (path === "users") {

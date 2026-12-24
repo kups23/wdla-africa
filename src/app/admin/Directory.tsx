@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { Download, ChevronRight, Plus } from "lucide-react";
 import { directoryRows } from "@/lib/admin/csv";
-import { formDirectories, reg, type Entry } from "@/lib/admin/model";
+import { addLabels, isEntryDirectory, formDirectories, reg, type Entry } from "@/lib/admin/model";
 import { api, csv, type Run } from "./api";
 const AddEntry = dynamic(() => import("./AddEntry"));
 
@@ -130,11 +130,11 @@ export default function Directory({
           <Download size={16} />
           Export CSV
         </button>
-        {write && (slug === "registrations" || slug === "partnerships") && (
+        {write && isEntryDirectory(slug) && (
           <>
             <button className="dark" onClick={() => setAdding(true)}>
               <Plus size={16} />
-              {slug === "registrations" ? "Add registration" : "Add partner"}
+              {addLabels[slug]}
             </button>
             {adding && (
               <AddEntry

@@ -9,6 +9,7 @@ import { COUNTRIES, type CountryOption } from "@/data/countries";
 import PartnershipSuccessModal from "@/components/partnerships/enquiry/PartnershipSuccessModal";
 import {
   GENDER_OPTIONS,
+  type StaffSubmit,
   submitSiteForm,
   type GenderOption,
 } from "@/lib/submitForm";
@@ -39,7 +40,7 @@ const GOOD_TO_KNOW_ITEMS = [
   "Only confirmed partners are listed on the site.",
 ];
 
-export default function SponsorshipFormSection() {
+export default function SponsorshipFormSection({onStaffSubmit}: {onStaffSubmit?: StaffSubmit; nomination?: boolean} = {}) {
   const [organisationName, setOrganisationName] = useState("");
   const [website, setWebsite] = useState("");
   const [contactName, setContactName] = useState("");
@@ -103,7 +104,7 @@ export default function SponsorshipFormSection() {
     setSubmitError(null);
 
     try {
-      await submitSiteForm({
+      await (onStaffSubmit ?? submitSiteForm)({
         formType: "sponsorship-enquiry",
         senderName: contactName.trim(),
         senderEmail: email.trim(),
@@ -149,26 +150,7 @@ export default function SponsorshipFormSection() {
     }
   };
 
-  return (
-    <section className="relative w-full py-16 sm:py-24 overflow-hidden">
-      {/* Full-bleed Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/partnerships/partnerenqiryimage.png"
-          alt="Workforce Deal Lab Africa Conference Room"
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-[#0B1F33]/35" />
-      </div>
-
-      {/* Content Grid */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Frosted Glass Sponsorship Enquiry Form matching Sponsorship Enquir.png */}
-          <div className="lg:col-span-7 bg-[#2E3F50]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-10 shadow-2xl">
-            <form onSubmit={handleSubmit} className="space-y-6">
+  const entryForm = (<form onSubmit={handleSubmit} className="space-y-6">
               {/* Row 1: Organisation name & Website */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
@@ -559,7 +541,28 @@ export default function SponsorshipFormSection() {
                   )}
                 </button>
               </div>
-            </form>
+            </form>);
+  if (onStaffSubmit) return entryForm;
+  return (
+    <section className="relative w-full py-16 sm:py-24 overflow-hidden">
+      {/* Full-bleed Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/partnerships/partnerenqiryimage.png"
+          alt="Workforce Deal Lab Africa Conference Room"
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[#0B1F33]/35" />
+      </div>
+
+      {/* Content Grid */}
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Frosted Glass Sponsorship Enquiry Form matching Sponsorship Enquir.png */}
+          <div className="lg:col-span-7 bg-[#2E3F50]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-10 shadow-2xl">
+            entryForm
           </div>
 
           {/* Right Column: Good to Know Card */}

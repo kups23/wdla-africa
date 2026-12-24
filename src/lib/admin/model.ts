@@ -240,3 +240,20 @@ export const formDirectories = [
   ["newsletter", "Newsletter subscribers", "newsletter-subscribe"],
   ["insights", "Insights subscribers", "insights-subscribe"],
 ] as const;
+
+export const addLabels = {
+  registrations: "Add registration",
+  partnerships: "Add partner",
+  speakers: "Add speaker",
+  "speaker-nominations": "Add nomination",
+  exhibitors: "Add exhibitor",
+  volunteers: "Add volunteer",
+  sponsorships: "Add sponsorship enquiry",
+  contact: "Add contact message",
+  newsletter: "Add newsletter subscriber",
+  insights: "Add insights subscriber",
+};
+export type EntryDirectory = keyof typeof addLabels;
+export function isEntryDirectory(slug: string): slug is EntryDirectory {
+  return Object.prototype.hasOwnProperty.call(addLabels, slug);
+}

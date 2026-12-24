@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import {
   GENDER_OPTIONS,
+  type StaffSubmit,
   submitSiteForm,
   type GenderOption,
 } from "@/lib/submitForm";
@@ -109,9 +110,9 @@ const SPEAKER_CATEGORIES = [
   "Solutions Showcase Presenter",
 ];
 
-export default function SpeakersContent() {
+export default function SpeakersContent({onStaffSubmit, nomination}: {onStaffSubmit?: StaffSubmit; nomination?: boolean} = {}) {
   const searchParams = useSearchParams();
-  const isNominateMode = searchParams.get("mode") === "nominate";
+  const isNominateMode = nomination ?? (searchParams.get("mode") === "nominate");
 
   // Express Interest to Speak State
   const [fullName, setFullName] = useState("");
@@ -127,7 +128,7 @@ export default function SpeakersContent() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Nominate a Speaker State (lazily restored from sessionStorage when returning via Back)
-  const [initialDraft] = useState<NominateDraft>(() => readNominateDraft());
+  const [initialDraft] = useState<NominateDraft>(() => onStaffSubmit ? EMPTY_NOMINATE_DRAFT : readNominateDraft());
   const [nominatorFullName, setNominatorFullName] = useState(
     initialDraft.nominatorFullName,
   );
@@ -159,7 +160,7 @@ export default function SpeakersContent() {
 
   // Sync Nominate a Speaker draft -> external sessionStorage so navigating to Privacy Policy / Terms & hitting Back keeps form inputs
   useEffect(() => {
-    if (!isNominateMode || nominateSubmitted) return;
+    if (onStaffSubmit || !isNominateMode || nominateSubmitted) return;
     try {
       sessionStorage.setItem(
         NOMINATE_DRAFT_KEY,
@@ -179,6 +180,7 @@ export default function SpeakersContent() {
       // Ignore storage errors
     }
   }, [
+    onStaffSubmit,
     isNominateMode,
     nominateSubmitted,
     nominatorFullName,
@@ -208,7 +210,7 @@ export default function SpeakersContent() {
     setNominateError(null);
 
     try {
-      await submitSiteForm({
+      await (onStaffSubmit ?? submitSiteForm)({
         formType: "speaker-nomination",
         senderName: nominatorFullName.trim(),
         senderEmail: nominatorEmail.trim(),
@@ -240,7 +242,7 @@ export default function SpeakersContent() {
       });
 
       try {
-        sessionStorage.removeItem(NOMINATE_DRAFT_KEY);
+        if (!onStaffSubmit) sessionStorage.removeItem(NOMINATE_DRAFT_KEY);
       } catch {
         // Ignore storage errors
       }
@@ -265,7 +267,7 @@ export default function SpeakersContent() {
     setSubmitError(null);
 
     try {
-      await submitSiteForm({
+      await (onStaffSubmit ?? submitSiteForm)({
         formType: "speaker-interest",
         senderName: fullName.trim(),
         senderEmail: email.trim(),
@@ -299,157 +301,7 @@ export default function SpeakersContent() {
     }
   };
 
-  return (
-    <>
-      {/* 2. Speakers Coming Soon Empty State matching Speakers - Empty state.png */}
-      <section className="relative bg-white pt-20 sm:pt-28 pb-0 overflow-hidden">
-        {/* Left Decorative Ring behind Speaker Cards */}
-        <div className="absolute -left-24 sm:-left-28 top-[320px] sm:top-[360px] w-[360px] sm:w-[460px] h-[320px] sm:h-[400px] pointer-events-none select-none opacity-85 z-0">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Left"
-            width={460}
-            height={400}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10 pb-20 sm:pb-24">
-          {/* Centered Heading & Gender Representation Lead */}
-          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-5">
-              Speakers <br />
-              <span className="text-[#F5A623]">Coming Soon</span>
-            </h2>
-            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-3xl mx-auto mb-7">
-              Workforce Deal Lab Africa promotes meaningful gender
-              representation, ensuring women&apos;s leadership, expertise and
-              perspectives are reflected across all sessions and programme
-              activities. We&apos;re putting the lineup together. Register your interest to speak or nominate a speaker.
-            </p>
-            <Link
-              href="/speakers#express-interest-speaker"
-              className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
-            >
-              Register Interest
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
-          </div>
-
-          {/* 3 Centered Stacked Coming Soon Cards */}
-          <div className="max-w-[740px] mx-auto space-y-5">
-            {SPEAKER_PLACEHOLDERS.map((item) => (
-              <article
-                key={item.title}
-                className="bg-[#F7F6F1] rounded-2xl px-7 sm:px-10 py-8 sm:py-9 text-left"
-              >
-                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B1F33] mb-3">
-                  TO BE ANNOUNCED
-                </p>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F33] tracking-tight mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed font-normal">
-                  {item.description}
-                </p>
-                <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-5" />
-              </article>
-            ))}
-          </div>
-        </div>
-
-        {/* Full-Width Dark Callout Banner */}
-        <div className="w-full bg-[#0B1F33] text-white">
-          <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 tracking-tight">
-                Speak at Workforce Deal Lab Africa
-              </h3>
-              <p className="text-neutral-300 text-[15px] max-w-3xl leading-relaxed font-normal">
-                Practitioners, researchers and institutional leaders with
-                practical experience of education-to-employment challenges are
-                invited to express interest.
-              </p>
-            </div>
-            <Link
-              href="/speakers#express-interest-speaker"
-              className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
-            >
-              Express Interest to Speak
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Express Interest to Speak Section (di.png background + glass form + What we look for) */}
-      <section
-        id="express-interest-speaker"
-        className="relative w-full py-20 sm:py-28 overflow-hidden scroll-mt-10"
-      >
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/program/di.png"
-            alt="Express interest to speak background"
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-[#0B1F33]/45" />
-        </div>
-
-        <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
-          <div className="mb-10 sm:mb-12">
-            {isNominateMode ? (
-              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-                <span className="text-[#F5A623]">Nominate</span> a <br />
-                Speaker
-              </h2>
-            ) : (
-              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-                Express interest <br />
-                to <span className="text-[#F5A623]">speak</span>
-              </h2>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: Almost-Transparent Frosted Glass Form Card */}
-            <div className="lg:col-span-7 bg-[#1A2B3C]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
-              {isNominateMode ? (
-                nominateSubmitted ? (
-                  <div className="py-12 text-center flex flex-col items-center">
-                    <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
-                    <h3 className="text-2xl font-bold text-white mb-2">
-                      Speaker Nomination Received
-                    </h3>
-                    <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                      Thank you, {nominatorFullName}. We have received your
-                      nomination of {nomineeFullName} and sent a confirmation to
-                      your email.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setNominateSubmitted(false);
-                        setNominatorFullName("");
-                        setNomineeFullName("");
-                        setNominatorEmail("");
-                        setNomineeEmail("");
-                        setNominatePhone("");
-                        setNominateCategory("");
-                        setNominateTopic("");
-                        setNominateAgreedTerms(false);
-                        setNominateReceiveUpdates(false);
-                      }}
-                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
-                    >
-                      Nominate Another Speaker
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleNominateSubmit} className="space-y-5">
+  const nominationForm = (<form onSubmit={handleNominateSubmit} className="space-y-5">
                     {/* Row 1: Nominator's Full Name + Nominee's Full Name */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
@@ -675,38 +527,8 @@ export default function SpeakersContent() {
                         )}
                       </button>
                     </div>
-                  </form>
-                )
-              ) : submitted ? (
-                <div className="py-12 text-center flex flex-col items-center">
-                  <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    Expression of Interest Received
-                  </h3>
-                  <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
-                    Thank you, {fullName}. Our programme team will review your
-                    proposed contribution and follow up directly.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFullName("");
-                      setEmail("");
-                      setPhone("");
-                      setGender("");
-                      setOrgRole("");
-                      setCategory("");
-                      setTopic("");
-                      setConsent(false);
-                    }}
-                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
-                  >
-                    Submit Another Proposal
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                  </form>);
+  const entryForm = (<form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-sm font-medium text-white mb-2">
@@ -890,7 +712,190 @@ export default function SpeakersContent() {
                       )}
                     </button>
                   </div>
-                </form>
+                </form>);
+  if (onStaffSubmit) return isNominateMode ? nominationForm : entryForm;
+  return (
+    <>
+      {/* 2. Speakers Coming Soon Empty State matching Speakers - Empty state.png */}
+      <section className="relative bg-white pt-20 sm:pt-28 pb-0 overflow-hidden">
+        {/* Left Decorative Ring behind Speaker Cards */}
+        <div className="absolute -left-24 sm:-left-28 top-[320px] sm:top-[360px] w-[360px] sm:w-[460px] h-[320px] sm:h-[400px] pointer-events-none select-none opacity-85 z-0">
+          <Image
+            src="/images/about/aboutring.png"
+            alt="Decorative Ring Left"
+            width={460}
+            height={400}
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10 pb-20 sm:pb-24">
+          {/* Centered Heading & Gender Representation Lead */}
+          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-5">
+              Speakers <br />
+              <span className="text-[#F5A623]">Coming Soon</span>
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-3xl mx-auto mb-7">
+              Workforce Deal Lab Africa promotes meaningful gender
+              representation, ensuring women&apos;s leadership, expertise and
+              perspectives are reflected across all sessions and programme
+              activities. We&apos;re putting the lineup together. Register your interest to speak or nominate a speaker.
+            </p>
+            <Link
+              href="/speakers#express-interest-speaker"
+              className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
+            >
+              Register Interest
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
+          </div>
+
+          {/* 3 Centered Stacked Coming Soon Cards */}
+          <div className="max-w-[740px] mx-auto space-y-5">
+            {SPEAKER_PLACEHOLDERS.map((item) => (
+              <article
+                key={item.title}
+                className="bg-[#F7F6F1] rounded-2xl px-7 sm:px-10 py-8 sm:py-9 text-left"
+              >
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B1F33] mb-3">
+                  TO BE ANNOUNCED
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F33] tracking-tight mb-2.5">
+                  {item.title}
+                </h3>
+                <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed font-normal">
+                  {item.description}
+                </p>
+                <div className="w-14 h-[2.5px] bg-[#F5A623] rounded-full mt-5" />
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Full-Width Dark Callout Banner */}
+        <div className="w-full bg-[#0B1F33] text-white">
+          <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 tracking-tight">
+                Speak at Workforce Deal Lab Africa
+              </h3>
+              <p className="text-neutral-300 text-[15px] max-w-3xl leading-relaxed font-normal">
+                Practitioners, researchers and institutional leaders with
+                practical experience of education-to-employment challenges are
+                invited to express interest.
+              </p>
+            </div>
+            <Link
+              href="/speakers#express-interest-speaker"
+              className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
+            >
+              Express Interest to Speak
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Express Interest to Speak Section (di.png background + glass form + What we look for) */}
+      <section
+        id="express-interest-speaker"
+        className="relative w-full py-20 sm:py-28 overflow-hidden scroll-mt-10"
+      >
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/program/di.png"
+            alt="Express interest to speak background"
+            fill
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-[#0B1F33]/45" />
+        </div>
+
+        <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
+          <div className="mb-10 sm:mb-12">
+            {isNominateMode ? (
+              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
+                <span className="text-[#F5A623]">Nominate</span> a <br />
+                Speaker
+              </h2>
+            ) : (
+              <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
+                Express interest <br />
+                to <span className="text-[#F5A623]">speak</span>
+              </h2>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Almost-Transparent Frosted Glass Form Card */}
+            <div className="lg:col-span-7 bg-[#1A2B3C]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
+              {isNominateMode ? (
+                nominateSubmitted ? (
+                  <div className="py-12 text-center flex flex-col items-center">
+                    <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
+                    <h3 className="text-2xl font-bold text-white mb-2">
+                      Speaker Nomination Received
+                    </h3>
+                    <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
+                      Thank you, {nominatorFullName}. We have received your
+                      nomination of {nomineeFullName} and sent a confirmation to
+                      your email.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNominateSubmitted(false);
+                        setNominatorFullName("");
+                        setNomineeFullName("");
+                        setNominatorEmail("");
+                        setNomineeEmail("");
+                        setNominatePhone("");
+                        setNominateCategory("");
+                        setNominateTopic("");
+                        setNominateAgreedTerms(false);
+                        setNominateReceiveUpdates(false);
+                      }}
+                      className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
+                    >
+                      Nominate Another Speaker
+                    </button>
+                  </div>
+                ) : (
+                  nominationForm
+                )
+              ) : submitted ? (
+                <div className="py-12 text-center flex flex-col items-center">
+                  <CheckCircle2 className="w-12 h-12 text-[#F5A623] mb-4" />
+                  <h3 className="text-2xl font-bold text-white mb-2">
+                    Expression of Interest Received
+                  </h3>
+                  <p className="text-neutral-200 text-sm sm:text-base max-w-md mb-6">
+                    Thank you, {fullName}. Our programme team will review your
+                    proposed contribution and follow up directly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFullName("");
+                      setEmail("");
+                      setPhone("");
+                      setGender("");
+                      setOrgRole("");
+                      setCategory("");
+                      setTopic("");
+                      setConsent(false);
+                    }}
+                    className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
+                  >
+                    Submit Another Proposal
+                  </button>
+                </div>
+              ) : (
+                entryForm
               )}
             </div>
 

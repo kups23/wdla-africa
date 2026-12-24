@@ -1,3 +1,4 @@
+import { formDirectories, type EntryDirectory } from "@/lib/admin/model";
 import { exportBatches } from "@/lib/admin/automaticExports";
 import { submissions } from "@/lib/admin/store";
 import { NextResponse } from "next/server";
@@ -95,7 +96,7 @@ async function attemptEmail(options: Parameters<typeof sendEmail>[0]) {
 export async function processSubmission(
   request: Request,
   body: Record<string, unknown> | null,
-  staff?: { email: string; directory: "registrations" | "partnerships" },
+  staff?: { email: string; directory: EntryDirectory },
 ) {
   try {
     if (!body || typeof body !== "object") {
@@ -109,8 +110,10 @@ export async function processSubmission(
       const expected =
         staff.directory === "registrations"
           ? "register-interest"
-          : "partnership-enquiry";
-      if (body.formType !== expected)
+          : staff.directory === "partnerships"
+            ? "partnership-enquiry"
+            : formDirectories.find(([slug]) => slug === staff.directory)?.[2];
+      if (!expected || body.formType !== expected)
         return NextResponse.json(
           { ok: false, error: "Incorrect form for this directory." },
           { status: 400 },
@@ -210,19 +213,40 @@ export async function processSubmission(
     };
 
     if (staff) {
-      const required =
-        staff.directory === "registrations"
-          ? ["Organization / Institution", "Stakeholder Category", "Country"]
-          : [
-              "Organisation Name",
-              "Job Title",
-              "Phone Number",
-              "Country",
-              "Organisation Type",
-              "Partnership Interest",
-            ];
+      const subscription =
+        staff.directory === "newsletter" || staff.directory === "insights";
+      const requiredByDirectory: Partial<Record<EntryDirectory, string[]>> = {
+        registrations: [
+          "Organization / Institution",
+          "Stakeholder Category",
+          "Country",
+        ],
+        partnerships: [
+          "Organisation Name",
+          "Job Title",
+          "Phone Number",
+          "Country",
+          "Organisation Type",
+          "Partnership Interest",
+        ],
+        speakers: ["Organisation and Role"],
+        "speaker-nominations": [
+          "Nominee's Full Name",
+          "Nominee's Email Address",
+        ],
+        exhibitors: ["Organisation Name", "Showcase Title"],
+        sponsorships: ["Organisation Name"],
+        volunteers: ["Full Name"],
+        contact: ["Message"],
+      };
+      const required = requiredByDirectory[staff.directory] ?? [];
       if (
-        !senderName ||
+        (subscription ? body.agreedToTerms !== true : !senderName) ||
+        (staff.directory === "speaker-nominations" &&
+          !isValidEmail(
+            fields.find((f) => f.label === "Nominee's Email Address")?.value ??
+              "",
+          )) ||
         required.some(
           (label) => !fields.some((f) => f.label === label && f.value.trim()),
         )

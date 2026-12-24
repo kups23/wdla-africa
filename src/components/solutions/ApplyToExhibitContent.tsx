@@ -8,6 +8,7 @@ import CountryDropdownList from "@/components/CountryDropdownList";
 import { COUNTRIES, type CountryOption } from "@/data/countries";
 import {
   GENDER_OPTIONS,
+  type StaffSubmit,
   submitSiteForm,
   type GenderOption,
 } from "@/lib/submitForm";
@@ -38,7 +39,7 @@ const SHOWCASE_AREAS = [
   "Enterprise and Innovation",
 ];
 
-export default function ApplyToExhibitContent() {
+export default function ApplyToExhibitContent({onStaffSubmit}: {onStaffSubmit?: StaffSubmit; nomination?: boolean} = {}) {
   const [orgName, setOrgName] = useState("");
   const [website, setWebsite] = useState("");
   const [contactName, setContactName] = useState("");
@@ -128,7 +129,7 @@ export default function ApplyToExhibitContent() {
     setSubmitError(null);
 
     try {
-      await submitSiteForm({
+      await (onStaffSubmit ?? submitSiteForm)({
         formType: "apply-to-exhibit",
         senderName: contactName.trim() || orgName.trim(),
         senderEmail: email.trim(),
@@ -185,157 +186,7 @@ export default function ApplyToExhibitContent() {
     }
   };
 
-  return (
-    <>
-      {/* 2. Intro Section with rings + la.png + WHAT HAPPENS NEXT card */}
-      <section className="relative bg-white py-24 sm:py-32 overflow-hidden">
-        {/* Bottom-Left Decorative Ring */}
-        <div className="absolute -left-20 sm:-left-28 lg:-left-36 -bottom-20 sm:-bottom-24 lg:-bottom-28 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Bottom Left"
-            width={620}
-            height={430}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        {/* Top-Right Decorative Ring */}
-        <div className="absolute -right-24 sm:-right-32 lg:-right-36 -top-20 sm:-top-24 lg:-top-28 w-[460px] sm:w-[560px] lg:w-[640px] h-[340px] sm:h-[420px] lg:h-[460px] pointer-events-none select-none opacity-85 z-0 rotate-180">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Top Right"
-            width={640}
-            height={460}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-6">
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
-                <span className="text-[#F5A623]">Have a Solution to Share?</span>{" "}
-                Exhibit at <br />
-                Workforce Deal Lab Africa 2027.
-              </h2>
-              <div className="space-y-4 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
-                <p>
-                  Are you building an EdTech product, AI application, digital
-                  learning platform, recruitment solution or technology that can
-                  improve education, skills development or employment?
-                </p>
-                <p>
-                  We are inviting startups and innovators from across Africa to
-                  express interest in exhibiting at the Workforce Deal Lab
-                  Africa Solutions Showcase in Nairobi, 19–21 May 2027.
-                </p>
-                <p>
-                  We are looking to feature 20+ startups developing practical
-                  solutions for universities, employers, learners and the wider
-                  workforce ecosystem.
-                </p>
-                <p>
-                  Showcase what you are building, meet potential institutional
-                  and business partners, and explore opportunities to take your
-                  solution further.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Column: Arched semi-circle la.png with WHAT HAPPENS NEXT card inside bottom */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[430px] sm:max-w-[460px] min-h-[520px] sm:min-h-[580px] rounded-t-full rounded-b-[24px] overflow-hidden shadow-xl flex flex-col justify-end p-5 sm:p-6">
-                <Image
-                  src="/images/program/la.png"
-                  alt="Apply to Exhibit"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, 460px"
-                />
-
-                {/* White Card Inside Bottom of Arched Image */}
-                <div className="relative z-10 w-full bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.18)] border border-neutral-200/80">
-                  <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.1em] mb-5">
-                    WHAT HAPPENS NEXT
-                  </p>
-
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        1
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Submit your application
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          About 10 minutes
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        2
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Confirmation email
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          Sent straight away
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        3
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Review
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          Against the five areas
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Application Form Section (di.png background + frosted glass form + What we look for) */}
-      <section className="relative w-full py-20 sm:py-28 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/program/di.png"
-            alt="Application background"
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-[#0B1F33]/45" />
-        </div>
-
-        <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
-          <div className="mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-              Apply to Exhibit at the <br />
-              <span className="text-[#F5A623]">Solutions Showcase</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: Frosted Glass Form Card matching Apply to Exhibit.png */}
-            <div className="lg:col-span-7 bg-[#1A2B3C]/60 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
-              <form onSubmit={handleSubmit} className="space-y-6">
+  const entryForm = (<form onSubmit={handleSubmit} className="space-y-6">
                 {/* Part 1: Your Organization */}
                 <div className="space-y-5">
                   <p className="text-xs font-bold text-[#F5A623] tracking-wide">
@@ -810,7 +661,159 @@ export default function ApplyToExhibitContent() {
                     )}
                   </button>
                 </div>
-              </form>
+              </form>);
+  if (onStaffSubmit) return entryForm;
+  return (
+    <>
+      {/* 2. Intro Section with rings + la.png + WHAT HAPPENS NEXT card */}
+      <section className="relative bg-white py-24 sm:py-32 overflow-hidden">
+        {/* Bottom-Left Decorative Ring */}
+        <div className="absolute -left-20 sm:-left-28 lg:-left-36 -bottom-20 sm:-bottom-24 lg:-bottom-28 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0">
+          <Image
+            src="/images/about/aboutring.png"
+            alt="Decorative Ring Bottom Left"
+            width={620}
+            height={430}
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* Top-Right Decorative Ring */}
+        <div className="absolute -right-24 sm:-right-32 lg:-right-36 -top-20 sm:-top-24 lg:-top-28 w-[460px] sm:w-[560px] lg:w-[640px] h-[340px] sm:h-[420px] lg:h-[460px] pointer-events-none select-none opacity-85 z-0 rotate-180">
+          <Image
+            src="/images/about/aboutring.png"
+            alt="Decorative Ring Top Right"
+            width={640}
+            height={460}
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+            {/* Left Column */}
+            <div className="lg:col-span-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
+                <span className="text-[#F5A623]">Have a Solution to Share?</span>{" "}
+                Exhibit at <br />
+                Workforce Deal Lab Africa 2027.
+              </h2>
+              <div className="space-y-4 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
+                <p>
+                  Are you building an EdTech product, AI application, digital
+                  learning platform, recruitment solution or technology that can
+                  improve education, skills development or employment?
+                </p>
+                <p>
+                  We are inviting startups and innovators from across Africa to
+                  express interest in exhibiting at the Workforce Deal Lab
+                  Africa Solutions Showcase in Nairobi, 19–21 May 2027.
+                </p>
+                <p>
+                  We are looking to feature 20+ startups developing practical
+                  solutions for universities, employers, learners and the wider
+                  workforce ecosystem.
+                </p>
+                <p>
+                  Showcase what you are building, meet potential institutional
+                  and business partners, and explore opportunities to take your
+                  solution further.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Column: Arched semi-circle la.png with WHAT HAPPENS NEXT card inside bottom */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[430px] sm:max-w-[460px] min-h-[520px] sm:min-h-[580px] rounded-t-full rounded-b-[24px] overflow-hidden shadow-xl flex flex-col justify-end p-5 sm:p-6">
+                <Image
+                  src="/images/program/la.png"
+                  alt="Apply to Exhibit"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 640px) 100vw, 460px"
+                />
+
+                {/* White Card Inside Bottom of Arched Image */}
+                <div className="relative z-10 w-full bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.18)] border border-neutral-200/80">
+                  <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.1em] mb-5">
+                    WHAT HAPPENS NEXT
+                  </p>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        1
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
+                          Submit your application
+                        </h3>
+                        <p className="text-xs text-neutral-500 mt-0.5">
+                          About 10 minutes
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        2
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
+                          Confirmation email
+                        </h3>
+                        <p className="text-xs text-neutral-500 mt-0.5">
+                          Sent straight away
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        3
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
+                          Review
+                        </h3>
+                        <p className="text-xs text-neutral-500 mt-0.5">
+                          Against the five areas
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Application Form Section (di.png background + frosted glass form + What we look for) */}
+      <section className="relative w-full py-20 sm:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/program/di.png"
+            alt="Application background"
+            fill
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-[#0B1F33]/45" />
+        </div>
+
+        <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12">
+          <div className="mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
+              Apply to Exhibit at the <br />
+              <span className="text-[#F5A623]">Solutions Showcase</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Frosted Glass Form Card matching Apply to Exhibit.png */}
+            <div className="lg:col-span-7 bg-[#1A2B3C]/60 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
+              entryForm
             </div>
 
             {/* Right Column: Semi-Transparent What We Look For Card */}

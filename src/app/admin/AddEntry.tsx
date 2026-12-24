@@ -1,4 +1,10 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { addLabels, type EntryDirectory } from "@/lib/admin/model";
+import SpeakersContent from "@/components/speakers/SpeakersContent";
+import ApplyToExhibitContent from "@/components/solutions/ApplyToExhibitContent";
+import VolunteerFormSection from "@/components/partnerships/volunteer/VolunteerFormSection";
+import SponsorshipFormSection from "@/components/partnerships/sponsorship/SponsorshipFormSection";
+import ContactContent from "@/components/contact/ContactContent";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import RegisterInterestFlow from "@/components/register/RegisterInterestFlow";
@@ -11,7 +17,7 @@ export default function AddEntry({
   close,
   saved,
 }: {
-  directory: "registrations" | "partnerships";
+  directory: EntryDirectory;
   close: () => void;
   saved: (result: SubmitSiteFormResponse) => void;
 }) {
@@ -44,7 +50,7 @@ export default function AddEntry({
     >
       <div className="sticky top-0 z-50 bg-white flex justify-between items-center border-b border-slate-200 px-6 py-4">
         <h2 id="entry-heading" className="text-2xl font-bold">
-          {registration ? "Add registration" : "Add partner"}
+          {addLabels[directory]}
         </h2>
         <button
           type="button"
@@ -57,18 +63,101 @@ export default function AddEntry({
         </button>
       </div>
       <p className="text-sm px-6 py-4 bg-slate-50">
-        Only enter details with permission. Saving creates a new{" "}
-        {registration ? "registration of interest" : "partnership enquiry"} and
-        sends the usual emails to the contact and WDLA team.
+        Only enter details with permission. Saving sends the usual emails to the
+        contact and WDLA team.
       </p>
       <div className={registration ? "p-6 sm:p-9" : "bg-[#223b53] p-6 sm:p-9"}>
-        {registration ? (
+        {directory === "registrations" && (
           <RegisterInterestFlow onStaffSubmit={submit} />
-        ) : (
+        )}
+        {directory === "partnerships" && (
           <EnquiryFormSection onStaffSubmit={submit} />
+        )}
+        {(directory === "speakers" || directory === "speaker-nominations") && (
+          <SpeakersContent
+            nomination={directory === "speaker-nominations"}
+            onStaffSubmit={submit}
+          />
+        )}
+        {directory === "exhibitors" && (
+          <ApplyToExhibitContent onStaffSubmit={submit} />
+        )}
+        {directory === "volunteers" && (
+          <VolunteerFormSection onStaffSubmit={submit} />
+        )}
+        {directory === "sponsorships" && (
+          <SponsorshipFormSection onStaffSubmit={submit} />
+        )}
+        {directory === "contact" && <ContactContent onStaffSubmit={submit} />}
+        {(directory === "newsletter" || directory === "insights") && (
+          <Subscription directory={directory} submit={submit} saving={saving} />
         )}
       </div>
     </dialog>,
     document.body,
+  );
+}
+
+function Subscription({
+  directory,
+  submit,
+  saving,
+}: {
+  directory: "newsletter" | "insights";
+  submit: StaffSubmit;
+  saving: boolean;
+}) {
+  const [error, setError] = useState("");
+  return (
+    <form
+      className="space-y-5 text-white"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (saving) return;
+        const senderEmail = String(
+          new FormData(e.currentTarget).get("email"),
+        ).trim();
+        try {
+          await submit({
+            formType:
+              directory === "newsletter"
+                ? "newsletter-subscribe"
+                : "insights-subscribe",
+            senderEmail,
+            agreedToTerms: true,
+            fields: [
+              { label: "Email Address", value: senderEmail },
+              {
+                label: "Subscription Source",
+                value: "CMS with subscriber permission",
+              },
+            ],
+          });
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "Unable to save.");
+        }
+      }}
+    >
+      <label className="block">
+        Email address
+        <input
+          className="block w-full bg-white text-black rounded-lg p-3 mt-2"
+          type="email"
+          name="email"
+          required
+        />
+      </label>
+      <label className="block">
+        <input type="checkbox" required /> This person explicitly requested this
+        subscription, including resubscription if previously unsubscribed.
+      </label>
+      {error && <p role="alert">{error}</p>}
+      <button
+        disabled={saving}
+        className="rounded-lg bg-[#F5A623] text-black px-6 py-3"
+      >
+        {saving ? "Saving?" : "Add subscriber"}
+      </button>
+    </form>
   );
 }
