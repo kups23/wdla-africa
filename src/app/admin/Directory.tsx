@@ -1,7 +1,8 @@
 ﻿import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Download, ChevronRight, Plus } from "lucide-react";
-import { reg, type Entry } from "@/lib/admin/model";
+import { directoryRows } from "@/lib/admin/csv";
+import { formDirectories, reg, type Entry } from "@/lib/admin/model";
 import { api, csv, type Run } from "./api";
 const AddEntry = dynamic(() => import("./AddEntry"));
 
@@ -100,7 +101,7 @@ export default function Directory({
         <h1>{title}</h1>
         <button
           onClick={() =>
-            csv(slug, [
+            csv(slug, formDirectories.some(([key]) => key === slug) ? directoryRows(filtered) : [
               [
                 "ID",
                 "Name",

@@ -1,3 +1,4 @@
+import { formDirectories } from "@/lib/admin/model";
 import { processSubmission } from "@/lib/processSubmission";
 import { defaultAgenda, isAgenda } from "@/lib/agenda";
 import { hash } from "bcryptjs";
@@ -32,7 +33,9 @@ import { summarize } from "@/lib/admin/summary";
 import { isValidEmail } from "@/lib/email/config";
 import { sendEmail } from "@/lib/email/mailer";
 
+const directoryForms = new Map<string, string>(formDirectories.map(([slug, , type]) => [slug, type]));
 const routes: Record<string, Area> = {
+  ...Object.fromEntries(formDirectories.map(([slug]) => [slug, "submissions" as const])),
   dashboard: "dashboard",
   reports: "reports",
   registrations: "submissions",
@@ -341,6 +344,7 @@ async function handle(
       read &&
       !edit &&
       [
+        ...directoryForms.keys(),
         "registrations",
         "partnerships",
         "submissions",
@@ -351,7 +355,7 @@ async function handle(
       const rows = (await submissions.list(
         ["registrations", "payments", "attendance"].includes(path)
           ? { formType: reg }
-          : {},
+          : directoryForms.has(path) ? { formType: directoryForms.get(path) } : {},
       )) as Entry[];
       return json(
         rows

@@ -29,7 +29,7 @@ export default function SpeakersPage() {
         </SiteSections>
       </main>
 
-      <Footer />
+      <Footer speakerPage />
     </div>
   );
 }

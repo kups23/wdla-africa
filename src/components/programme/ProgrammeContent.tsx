@@ -129,7 +129,7 @@ export default function ProgrammeContent() {
             <div className="lg:col-span-6">
               <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
                 Three days. One <br />
-                shared <span className="text-[#F5A623]">agenda.</span>
+                shared <Link href="/#programme" className="text-[#F5A623] hover:underline">agenda.</Link>
               </h2>
 
               <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-xl">
@@ -146,10 +146,10 @@ export default function ProgrammeContent() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="#programme-overview"
+                  href="/#programme"
                   className="bg-white border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center transition-all"
                 >
-                  Understand How the Days Fit Together
+                  View the Agenda
                 </Link>
               </div>
             </div>

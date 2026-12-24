@@ -229,3 +229,14 @@ export type Summary = {
   awaiting: number;
   paid: number;
 };
+
+export const formDirectories = [
+  ["speakers", "Speakers", "speaker-interest"],
+  ["speaker-nominations", "Speaker nominations", "speaker-nomination"],
+  ["exhibitors", "Apply to exhibit", "apply-to-exhibit"],
+  ["volunteers", "Volunteers", "volunteer"],
+  ["sponsorships", "Sponsorship enquiries", "sponsorship-enquiry"],
+  ["contact", "Contact messages", "contact"],
+  ["newsletter", "Newsletter subscribers", "newsletter-subscribe"],
+  ["insights", "Insights subscribers", "insights-subscribe"],
+] as const;

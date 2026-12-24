@@ -145,12 +145,15 @@ export default function PageHero({
         {/* Right Action: Register Interest */}
         <div className="hidden md:flex items-center shrink-0">
           <Link
-            href="/register-interest"
+            href={activeNav === "speakers" ? "/speakers#express-interest-speaker" : "/register-interest"}
             className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-[10px] xl:text-[11px] 2xl:text-xs uppercase tracking-[0.06em] xl:tracking-[0.08em] px-3.5 xl:px-5 2xl:px-6 py-2.5 rounded-lg transition-all inline-flex items-center gap-1.5 xl:gap-2 shadow-md whitespace-nowrap"
           >
             Register Interest
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
+          {activeNav === "speakers" && (
+            <Link href="/speakers?mode=nominate#express-interest-speaker" className="block text-center text-xs font-semibold text-[#F5A623] underline underline-offset-4 ml-3 py-2">Nominate a Speaker</Link>
+          )}
         </div>
 
         {/* Mobile menu toggle */}

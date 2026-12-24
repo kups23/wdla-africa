@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { submitSiteForm } from "@/lib/submitForm";
 
-export default function Footer() {
+export default function Footer({ speakerPage = false }: { speakerPage?: boolean }) {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -253,11 +253,12 @@ export default function Footer() {
             <ul className="space-y-3 text-[13px] text-neutral-300">
               <li>
                 <Link
-                  href="/register-interest"
+                  href={speakerPage ? "/speakers#express-interest-speaker" : "/register-interest"}
                   className="hover:text-white transition-colors"
                 >
                   Register Interest
                 </Link>
+                {speakerPage && <Link className="ml-3 underline" href="/speakers?mode=nominate#express-interest-speaker">Nominate a Speaker</Link>}
               </li>
               <li>
                 <Link

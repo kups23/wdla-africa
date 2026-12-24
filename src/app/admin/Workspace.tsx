@@ -1,4 +1,5 @@
 ﻿"use client";
+import { formDirectories } from "@/lib/admin/model";
 import Login from "./Login";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -35,6 +36,7 @@ const nav = [
   ["agenda", "Summit Agenda", CalendarDays, "content", ""],
   ["registrations", "Registrations", Users, "submissions", "Operations"],
   ["partnerships", "Partnerships", Handshake, "submissions", ""],
+  ...formDirectories.map(([slug, title]) => [slug, title, Inbox, "submissions", ""] as const),
   ["submissions", "All submissions", Inbox, "submissions", ""],
   ["payments", "Payments", Banknote, "payments", ""],
   ["attendance", "Attendance", ScanLine, "attendance", ""],
@@ -187,7 +189,7 @@ export default function Workspace() {
           ) : ["dashboard", "reports"].includes(item[3]) ? (
             <SummaryView {...props} title={item[1]} access={me.access} />
           ) : (
-            <Directory {...props} title={item[1]} />
+            <Directory key={slug} {...props} title={item[1]} />
           )}
           <footer>
             WDLA 2027 &nbsp; / &nbsp; Admin workspace{" "}

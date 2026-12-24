@@ -255,7 +255,7 @@ export default function AgendaSection({
 
   return (
     <section
-      id="programme"
+      id={isPreview ? undefined : primaryHref === "/programme" ? "programme" : "programme-schedule"}
       className="relative w-full py-24 sm:py-28 lg:py-32 text-white overflow-hidden"
     >
       {/* Background Image: threedays.png */}

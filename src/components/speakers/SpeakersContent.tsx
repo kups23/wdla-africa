@@ -325,16 +325,16 @@ export default function SpeakersContent() {
               Workforce Deal Lab Africa promotes meaningful gender
               representation, ensuring women&apos;s leadership, expertise and
               perspectives are reflected across all sessions and programme
-              activities. We&apos;re putting the lineup together. Register your
-              interest to hear when the first speakers are announced.
+              activities. We&apos;re putting the lineup together. Register your interest to speak or nominate a speaker.
             </p>
             <Link
-              href="/register-interest"
+              href="/speakers#express-interest-speaker"
               className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
             >
               Register Interest
               <ArrowUpRight className="w-4 h-4" />
             </Link>
+            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
           </div>
 
           {/* 3 Centered Stacked Coming Soon Cards */}
@@ -927,15 +927,16 @@ export default function SpeakersContent() {
             Help shape the <span className="text-[#F5A623]">conversation.</span>
           </h2>
           <p className="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9 font-normal">
-            Register to attend, or tell us how you’d like to contribute.
+            Tell us how you’d like to contribute.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/register-interest"
+              href="/speakers#express-interest-speaker"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all shadow-md"
             >
               Register Interest
             </Link>
+            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
             <Link
               href="/partnerships"
               className="bg-transparent border border-white/80 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all"
