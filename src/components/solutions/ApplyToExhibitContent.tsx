@@ -813,7 +813,7 @@ export default function ApplyToExhibitContent({onStaffSubmit}: {onStaffSubmit?: 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Frosted Glass Form Card matching Apply to Exhibit.png */}
             <div className="lg:col-span-7 bg-[#1A2B3C]/60 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-9 shadow-2xl">
-              entryForm
+              {entryForm}
             </div>
 
             {/* Right Column: Semi-Transparent What We Look For Card */}

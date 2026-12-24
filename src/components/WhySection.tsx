@@ -42,7 +42,7 @@ export default function WhySection() {
               innovators sit at the same table, and leave with agreements, not just ideas.
             </p>
             <Link
-              href="#about-more"
+              href="/about"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-4 inline-flex items-center gap-2.5 transition-all shadow-sm rounded-lg"
             >
               Learn More

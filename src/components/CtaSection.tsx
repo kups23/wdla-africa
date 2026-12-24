@@ -27,7 +27,7 @@ export default function CtaSection() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
-            href="#partnerships"
+            href="/partnerships"
             className="bg-transparent border border-white text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-[0.12em] px-8 py-3.5 rounded-md inline-flex items-center gap-2 transition-all"
           >
             Partner With Us

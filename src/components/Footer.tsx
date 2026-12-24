@@ -210,38 +210,6 @@ export default function Footer({ speakerPage = false }: { speakerPage?: boolean 
                   Insights & News
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="#publications"
-                  className="hover:text-white transition-colors"
-                >
-                  Publications
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#downloads"
-                  className="hover:text-white transition-colors"
-                >
-                  Download Centre
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#media"
-                  className="hover:text-white transition-colors"
-                >
-                  Media Resources
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#faqs"
-                  className="hover:text-white transition-colors"
-                >
-                  FAQs
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -362,18 +330,6 @@ export default function Footer({ speakerPage = false }: { speakerPage?: boolean 
               className="hover:text-white transition-colors"
             >
               Terms and Conditions
-            </Link>
-            <Link
-              href="#cookies"
-              className="hover:text-white transition-colors"
-            >
-              Cookie Policy
-            </Link>
-            <Link
-              href="#accessibility"
-              className="hover:text-white transition-colors"
-            >
-              Accessibility Statement
             </Link>
           </div>
         </div>

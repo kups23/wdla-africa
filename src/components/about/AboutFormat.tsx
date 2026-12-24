@@ -120,7 +120,7 @@ export default function AboutFormat() {
                 </p>
               </div>
               <Link
-                href="/#partnerships"
+                href="/programme/partner-labs"
                 className="text-xs uppercase tracking-[0.1em] font-bold text-neutral-900 inline-flex items-center gap-2 hover:text-[#F5A623] transition-colors"
               >
                 LEARN ABOUT PARTNER LABS

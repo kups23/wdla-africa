@@ -645,7 +645,7 @@ export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: S
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Frosted Glass Volunteer Application Form matching Volunteer with us.png */}
           <div className="lg:col-span-7 bg-[#2E3F50]/65 backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-10 shadow-2xl">
-            entryForm
+            {entryForm}
           </div>
 
           {/* Right Column: Good to Know Card */}

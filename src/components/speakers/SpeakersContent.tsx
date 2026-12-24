@@ -125,6 +125,12 @@ export default function SpeakersContent({onStaffSubmit, nomination}: {onStaffSub
   const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  useEffect(() => {
+    if (!onStaffSubmit && window.location.hash === "#express-interest-speaker") {
+      document.getElementById("express-interest-speaker")?.scrollIntoView();
+    }
+  }, [isNominateMode, onStaffSubmit]);
+
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Nominate a Speaker State (lazily restored from sessionStorage when returning via Back)
@@ -742,14 +748,14 @@ export default function SpeakersContent({onStaffSubmit, nomination}: {onStaffSub
               perspectives are reflected across all sessions and programme
               activities. We&apos;re putting the lineup together. Register your interest to speak or nominate a speaker.
             </p>
-            <Link
+            <a
               href="/speakers#express-interest-speaker"
               className="text-base sm:text-lg font-mono font-medium text-[#F5A623] hover:text-[#e09419] inline-flex items-center gap-2 underline underline-offset-4 transition-colors"
             >
               Register Interest
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
+            </a>
+            <a href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</a>
           </div>
 
           {/* 3 Centered Stacked Coming Soon Cards */}
@@ -787,13 +793,13 @@ export default function SpeakersContent({onStaffSubmit, nomination}: {onStaffSub
                 invited to express interest.
               </p>
             </div>
-            <Link
+            <a
               href="/speakers#express-interest-speaker"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.08em] px-8 py-5 whitespace-nowrap inline-flex items-center gap-2.5 transition-all shadow-md self-start md:self-auto rounded-md"
             >
               Express Interest to Speak
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -935,13 +941,13 @@ export default function SpeakersContent({onStaffSubmit, nomination}: {onStaffSub
             Tell us how you’d like to contribute.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
+            <a
               href="/speakers#express-interest-speaker"
               className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all shadow-md"
             >
               Register Interest
-            </Link>
-            <Link href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</Link>
+            </a>
+            <a href="/speakers?mode=nominate#express-interest-speaker" className="inline-flex ml-4 text-[#F5A623] underline underline-offset-4 font-medium">Nominate a Speaker</a>
             <Link
               href="/partnerships"
               className="bg-transparent border border-white/80 text-white hover:bg-white/10 font-semibold text-xs uppercase tracking-[0.12em] px-7 py-3.5 rounded-lg inline-flex items-center transition-all"
