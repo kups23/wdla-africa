@@ -30,20 +30,13 @@ export default function AboutMoreThanConference() {
 
             <div className="space-y-6 text-neutral-300 text-base sm:text-lg leading-relaxed font-normal">
               <p>
-                Workforce Deal Lab Africa is a continental education-to-employment solutions summit
-                convened by Nanaade. It exists because the move from learning to meaningful work is
-                still a significant challenge.
+                Workforce Deal Lab Africa (WDLA) is a continental Education-to-Employment Solutions Summit convened by Nanaade. It responds to a persistent challenge: ensuring that education and skills development lead to meaningful work and economic participation.
               </p>
               <p>
-                Employers are seeking relevant skills, young people are navigating increasingly
-                complex labour markets, and education institutions are under pressure to respond to
-                changing economic needs.
+                Employers need relevant skills, young people face changing labour markets, and education institutions must respond to evolving economic and industry needs.
               </p>
               <p>
-                The summit brings these groups together to examine the challenges, share practical
-                solutions and advance collaboration. Its ambition is continental, and it is designed
-                to keep working after the three days, hosting knowledge, solutions, partnerships and
-                outcomes.
+                WDLA brings these stakeholders together to examine shared challenges, showcase practical solutions and advance partnerships. Its ambition extends beyond the three-day summit, creating opportunities for continued collaboration and follow-through.
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 
@@ -9,8 +10,6 @@ const FOUNDING_PARTNER_CATEGORIES = [
   "Development Partners",
 ];
 
-const PARTNER_LOGO_SLOTS = Array.from({ length: 4 }, (_, i) => i + 1);
-
 export default function PartnershipSection() {
   return (
     <section
@@ -21,18 +20,26 @@ export default function PartnershipSection() {
         {/* Left-Aligned Header matching Empty state for partnerships.png */}
         <div className="mb-10 sm:mb-12 text-left">
           <h2 className="text-3xl sm:text-4xl lg:text-[50px] xl:text-[54px] font-bold text-neutral-950 mb-3.5 tracking-tight">
-            Built Through <span className="text-[#F5A623]">Partnership</span>.
+            BUILT THROUGH <span className="text-[#F5A623]">PARTNERSHIP</span>
           </h2>
           <p className="text-neutral-600 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-            We are developing a carefully aligned group of institutional
-            partners. Approved partners will be recognised here as
-            collaborations are confirmed.
+            WDLA is bringing together institutional, corporate, technology and development
+            partners committed to strengthening Africa&apos;s education-to-employment pathways.
           </p>
+          <p className="mt-4 text-neutral-600 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
+            We welcome organisations interested in contributing expertise, solutions,
+            networks and practical collaboration opportunities.
+          </p>
+          <Link
+            href="/partnerships"
+            className="mt-6 bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
+          >
+            Explore Partnership Opportunities
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+          </Link>
         </div>
 
-        {/* 2-Column Layout matching ui/newupdates/Empty state for partnerships.png */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-stretch">
-          {/* Left Column: Founding Partners Dashed Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
           <div className="lg:col-span-7 bg-[#E7ECEF] border border-dashed border-[#0B1F33]/55 rounded-[24px] p-7 sm:p-9 lg:p-10 flex flex-col justify-between text-left">
             <div>
               {/* Pill Badge */}
@@ -42,11 +49,14 @@ export default function PartnershipSection() {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-bold text-[#0B1F33] tracking-tight mb-3">
-                Become A Founding Partner
+                BECOME A FOUNDING PARTNER
               </h3>
+              <p className="text-lg font-bold text-[#0B1F33] mb-3">
+                Help shape a practical continental platform.
+              </p>
               <p className="text-neutral-800 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-2xl mb-7">
-                Shape A Practical Continental Platform. Founding Partners Will
-                Be Recognised Here As Collaborations Are Confirmed.
+                Join us in building a platform that brings African universities, employers and
+                innovators together to advance solutions, partnerships and opportunities for the future workforce.
               </p>
 
               {/* Category Pills */}
@@ -64,29 +74,29 @@ export default function PartnershipSection() {
 
             <div>
               <Link
-                href="/partnerships"
+                href="/partnerships/enquiry"
                 className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
               >
-                <span>PARTNER WITH US</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Enquire About Becoming a Founding Partner</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </Link>
             </div>
           </div>
-
-          {/* Right Column: 2x2 Partner Logo Placeholders Card */}
-          <div className="lg:col-span-5 bg-white border border-neutral-300 rounded-[24px] p-6 sm:p-7 flex items-center">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full">
-              {PARTNER_LOGO_SLOTS.map((slot) => (
-                <div
-                  key={slot}
-                  className="bg-[#F7F6F1] border border-dashed border-neutral-400 rounded-2xl min-h-[120px] sm:min-h-[135px] flex items-center justify-center px-4"
-                >
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-600">
-                    PARTNER LOGO
-                  </span>
-                </div>
-              ))}
-            </div>
+          <div className="relative overflow-hidden lg:col-span-5 flex flex-col justify-center rounded-[24px] border border-neutral-300 p-7 sm:p-10 py-20 sm:py-24">
+            <Image
+              src="/images/about/aboutring.png"
+              alt=""
+              width={400}
+              height={340}
+              className="absolute -left-28 -top-24 opacity-80 pointer-events-none"
+            />
+            <h3 className="relative text-3xl sm:text-4xl xl:text-[54px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-6">
+              Partners <br />
+              <span className="text-[#F5A623]">Coming Soon</span>
+            </h3>
+            <p className="relative text-neutral-600 text-lg sm:text-xl leading-relaxed">
+              We&apos;ll introduce our partners here as they confirm their participation.
+            </p>
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@ export default function AboutGenderEquality() {
         {/* Top 2-Column Heading & Lead Copy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 sm:mb-16">
           <div className="lg:col-span-6">
-            <p className="text-xs font-mono font-semibold text-[#7D9B93] uppercase tracking-[0.14em] mb-4">
+            <p className="text-xs font-sans font-semibold text-[#7D9B93] uppercase tracking-[0.14em] mb-4">
               CROSS-CUTTING SUMMIT OBJECTIVE
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold leading-[1.08] tracking-tight">
@@ -69,8 +69,7 @@ export default function AboutGenderEquality() {
           </div>
         </div>
 
-        {/* Bottom Monospace Statement */}
-        <p className="text-xs sm:text-sm font-mono text-neutral-600 tracking-wide mt-12 sm:mt-16">
+        <p className="text-xs sm:text-sm font-sans text-neutral-600 tracking-wide mt-12 sm:mt-16">
           WDLA will place these issues within the broader conversation on Africa&apos;s workforce
           and economic transformation.
         </p>

@@ -1,38 +1,34 @@
 const leftObjectives = [
   {
     num: "01",
-    text: "Strengthen dialogue between education institutions and employers.",
+    text: "Strengthen dialogue and collaboration between education institutions and employers.",
   },
   {
     num: "02",
-    text: "Highlight practical approaches to education, training and employment.",
+    text: "Highlight practical approaches to education, skills development and employment.",
   },
   {
     num: "03",
-    text: "Facilitate institutional partnerships and collaboration.",
+    text: "Promote practical opportunities for internships, apprenticeships, graduate recruitment and enterprise development.",
   },
   {
     num: "04",
-    text: "Encourage continued engagement beyond the summit.",
+    text: "Explore how technology and AI can support education and workforce development.",
   },
 ];
 
 const rightObjectives = [
   {
     num: "05",
-    text: "Examine emerging workforce trends and skills requirements.",
+    text: "Examine emerging labour-market trends and changing skills requirements.",
   },
   {
     num: "06",
-    text: "Promote responsible use of technology and AI in workforce development.",
+    text: "Promote the use of research, evidence and practical experience in decision-making.",
   },
   {
     num: "07",
-    text: "Elevate research, evidence and practical experience.",
-  },
-  {
-    num: "08",
-    text: "Advance gender equality and women’s economic participation.",
+    text: "Encourage continued engagement and follow-through beyond the summit.",
   },
 ];
 
@@ -47,15 +43,13 @@ export default function AboutGoalAndObjectives() {
               C · OUR GOAL
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-white leading-[1.12] tracking-tight">
-              <span className="text-[#F5A623]">One platform</span> to examine, share and advance.
+              <span className="text-[#F5A623]">One platform</span> to examine, share and advance solutions.
             </h2>
           </div>
 
           <div className="lg:col-span-7 lg:pt-8">
             <p className="text-neutral-200 text-lg sm:text-xl lg:text-[22px] leading-relaxed font-normal">
-              To provide a platform for stakeholders across education, industry, government,
-              technology and development to examine workforce challenges, share solutions and advance
-              collaboration that strengthens transitions from education to employment.
+              To bring together stakeholders across education, business, government, technology and development to address workforce challenges, share practical solutions and advance collaboration that strengthens the transition from education to employment.
             </p>
           </div>
         </div>

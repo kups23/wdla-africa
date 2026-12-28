@@ -9,13 +9,14 @@ import AboutGenderEquality from "@/components/about/AboutGenderEquality";
 import AboutThemes from "@/components/about/AboutThemes";
 import AboutFormat from "@/components/about/AboutFormat";
 import AboutConvenor from "@/components/about/AboutConvenor";
+import AboutAmbition from "@/components/about/AboutAmbition";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About | Workforce Deal Lab Africa",
+  title: "About Workforce Deal Lab Africa",
   description:
-    "A continental platform turning education-to-employment challenges into solutions, partnerships and impact.",
+    "A continental platform bringing together the institutions, businesses, people and solutions shaping Africa’s education-to-employment landscape.",
 };
 
 export default function AboutPage() {
@@ -35,20 +36,23 @@ export default function AboutPage() {
         {/* 4. B · The challenge (4 connected gap pastel cards with dual icons) */}
         <AboutChallengeCards />
 
-        {/* 5. C · Our Goal & D · What the summit sets out to do (8-point numbered list) */}
+        {/* 5. C · Our Goal & D · What the summit sets out to do (7-point numbered list) */}
         <AboutGoalAndObjectives />
 
         {/* 5b. Cross-Cutting Summit Objective: Gender Equality and Inclusive Participation */}
         <AboutGenderEquality />
 
-        {/* 6. E · Key areas of focus (Six themes, one conversation: 6 pastel themed cards) */}
+        {/* 6. E · Key areas of focus (Five areas, one shared agenda: 5 pastel themed cards) */}
         <AboutThemes />
 
         {/* 7. F · The summit format (Three signature components on cream background) */}
         <AboutFormat />
 
         {/* 8. G · The convenor (Convened by Nanaade with link and divider) */}
-        <AboutConvenor />
+        <>
+          <AboutAmbition />
+          <AboutConvenor />
+        </>
 
         {/* 9. Be part of the conversation (Call to Action banner) */}
         <CtaSection />

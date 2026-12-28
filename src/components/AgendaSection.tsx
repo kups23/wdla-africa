@@ -314,7 +314,7 @@ export default function AgendaSection({
 
         {/* Day Theme Line */}
         <p className="text-center text-base sm:text-lg text-neutral-200 mb-9 font-normal">
-          <span className="font-bold text-white">{currentDay.themeTitle}</span>
+          <span className="font-bold text-white">{currentDay.label} | {currentDay.themeTitle}</span>
           {" · "}
           <span>{currentDay.themeDesc}</span>
         </p>

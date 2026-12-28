@@ -1,6 +1,6 @@
 import { formDirectories, isEntryDirectory } from "@/lib/admin/model";
 import { processSubmission } from "@/lib/processSubmission";
-import { defaultAgenda, isAgenda } from "@/lib/agenda";
+import { agendaWithUpdatedCopy, isAgenda } from "@/lib/agenda";
 import { hash } from "bcryptjs";
 import { NextRequest } from "next/server";
 import QRCode from "qrcode";
@@ -276,7 +276,7 @@ async function handle(
       return fail("New page creation is paused.", 403);
     if (path === "agenda" && read) {
       const record = await settings.findOne({ _id: "agenda" });
-      return json(record?.draft ?? record?.published ?? defaultAgenda);
+      return json(agendaWithUpdatedCopy(record?.draft ?? record?.published));
     }
     if ((path === "agenda" && patch) || (path === "agenda/publish" && post)) {
       if (!isAgenda(body.value))

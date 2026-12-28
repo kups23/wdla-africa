@@ -13,8 +13,7 @@ export default function CtaSection() {
 
         {/* Subtitle */}
         <p className="text-neutral-300 text-base sm:text-lg md:text-[19px] max-w-2xl mx-auto mb-12 leading-relaxed font-normal">
-          Register your interest for programme announcements, participation opportunities and
-          important summit updates.
+          Register your interest to receive programme announcements, participation opportunities and important summit updates.
         </p>
 
         {/* Buttons */}

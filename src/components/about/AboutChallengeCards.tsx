@@ -5,29 +5,29 @@ const challengeCards = [
     bg: "bg-[#FDF2F7]",
     iconTop: "/images/about/abouticon1.png",
     iconWatermark: "/images/about/abouticon01.png",
-    title: "Development partners and foundations",
-    desc: "The need to align learning and training with evolving workforce requirements.",
+    title: "Skills Development and Employer Demand",
+    desc: "Aligning education and training with the skills employers need now and in the future.",
   },
   {
     bg: "bg-[#EEF9F2]",
     iconTop: "/images/about/abouticone2.png",
     iconWatermark: "/images/about/abouticon02.png",
     title: "Education and Industry Alignment",
-    desc: "The need for stronger relationships between education providers and employers.",
+    desc: "Strengthening relationships between education institutions and employers so that learning responds to real economic and industry needs.",
   },
   {
     bg: "bg-[#F5F0FB]",
     iconTop: "/images/about/abouticon3.png",
     iconWatermark: "/images/about/abouticon03.png",
     title: "Technology and Workforce Transformation",
-    desc: "The implications of AI, automation and digital transformation for jobs and skills.",
+    desc: "Understanding how AI, automation and digital transformation are changing jobs, skills and the workplace.",
   },
   {
     bg: "bg-[#FEF7EC]",
     iconTop: "/images/about/abouticon4.png",
     iconWatermark: "/images/about/abouticon04.png",
     title: "Transitions into Meaningful Work",
-    desc: "The challenge of moving from education and training into employment, entrepreneurship and economic participation.",
+    desc: "Making it easier for people to move from education and training into employment, entrepreneurship and wider economic participation.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function AboutChallengeCards() {
         </h2>
 
         <p className="text-neutral-600 text-base sm:text-lg font-normal mb-14 max-w-2xl">
-          Four connected gaps sit between education and meaningful work.
+          Four connected challenges affect the transition from education and training into meaningful work.
         </p>
 
         {/* 4 Cards Grid */}

@@ -37,10 +37,18 @@ export default function AboutIntro() {
               Deal Lab Africa
             </h2>
 
-            <p className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-xl">
-              A continental platform where the people, institutions, ideas and solutions shaping
-              Africa’s education-to-employment landscape come together.
-            </p>
+            <div className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-xl space-y-5">
+              <p>
+                Across Africa, millions of young people are entering the workforce, while employers are navigating changing skills requirements, technological advances and new forms of work.
+              </p>
+              <p>
+                Universities and training institutions are adapting to these changes, but stronger relationships between education, industry and the wider economy are needed.
+              </p>
+              <p>Workforce Deal Lab Africa (WDLA) was created to help address this gap.</p>
+              <p>
+                WDLA is a continental platform bringing together the institutions, businesses, people and solutions shaping Africa’s education-to-employment landscape.
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">
               <Link

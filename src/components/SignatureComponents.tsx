@@ -14,8 +14,7 @@ export default function SignatureComponents() {
           Three signature <span className="text-[#F5A623]">components</span>
         </h2>
         <p className="text-neutral-700 text-lg md:text-[20px] max-w-4xl mb-14 leading-relaxed font-normal">
-          The Main Conference, Solutions Showcase and Partner Labs bring together dialogue, practical
-          solutions and follow-through.
+          The Main Conference, Solutions Showcase and Partner Labs bring together leadership dialogue, practical solutions and opportunities for collaboration.
         </p>
 
         {/* 3 Component Cards with Image Headers from ui/Component/ */}
@@ -42,8 +41,7 @@ export default function SignatureComponents() {
                   Main Conference
                 </h3>
                 <p className="text-neutral-600 text-[15px] leading-relaxed mb-8 font-normal">
-                  Leadership dialogues, keynotes, expert discussions and practical conversations on
-                  the future of education, skills and employment.
+                  Keynotes, leadership dialogues and expert discussions on education, skills, technology, employment and the future of work.
                 </p>
               </div>
               <Link
@@ -78,8 +76,7 @@ export default function SignatureComponents() {
                   Solutions Showcase
                 </h3>
                 <p className="text-neutral-600 text-[15px] leading-relaxed mb-8 font-normal">
-                  A curated space where organisations present technologies, programmes, research and
-                  practical approaches addressing workforce challenges.
+                  A curated platform for startups, organisations and innovators to demonstrate technologies, programmes and practical solutions addressing workforce challenges.
                 </p>
               </div>
               <Link
@@ -114,9 +111,7 @@ export default function SignatureComponents() {
                   Partner Labs
                 </h3>
                 <p className="text-neutral-600 text-[15px] leading-relaxed mb-8 font-normal">
-                  Facilitated working sessions bringing together selected institutions to explore
-                  shared challenges, develop collaboration opportunities and advance practical
-                  follow-through.
+                  Facilitated working sessions where universities and potential partners explore institutional needs, develop collaboration opportunities and agree on practical next steps.
                 </p>
               </div>
               <Link

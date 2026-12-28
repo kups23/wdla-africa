@@ -5,40 +5,35 @@ const themes = [
   {
     icon: "/images/about/iconrow.png",
     bg: "bg-[#E7F6ED]",
-    title: "Education–to–Employment Transitions",
-    desc: "How learners move from education and training into work, entrepreneurship and economic participation.",
+    title: "Education and Skills",
+    desc: "Improving the relevance of education, training and skills development in response to changing workforce needs.",
   },
   {
     icon: "/images/about/iconrow1.png",
     bg: "bg-[#EFF1F4]",
-    title: "Skills Development and Employer Demand",
-    desc: "Aligning what is taught and trained with what employers need now and next.",
+    title: "Jobs and Talent",
+    desc: "Strengthening pathways into employment through work readiness, internships, apprenticeships and access to decent work.",
   },
   {
     icon: "/images/about/iconrow2.png",
     bg: "bg-[#FDF2F8]",
-    title: "AI, Technology and the Future of Work",
-    desc: "What AI, automation and digital transformation mean for jobs, skills and the responsible use of technology.",
+    title: "AI and Technology",
+    desc: "Exploring how AI and digital technologies can transform learning, skills assessment, career development and the future of work.",
   },
   // Row 2
   {
     icon: "/images/about/iconrow3.png",
     bg: "bg-[#FEF7EC]",
-    title: "University–Industry Collaboration",
-    desc: "Practical models for institutions and employers to design, teach and hire together.",
+    title: "Enterprise and Innovation",
+    desc: "Supporting entrepreneurship, innovation and enterprise development as pathways to economic participation and job creation.",
   },
   {
     icon: "/images/about/iconrow2.png",
     bg: "bg-[#FDF2F8]",
-    title: "Youth Employment and Enterprise",
-    desc: "Routes into work and enterprise for young people and emerging professionals.",
+    title: "University–Industry Collaboration",
+    desc: "Building practical partnerships between universities and employers in areas such as curriculum development, research, work-based learning and recruitment.",
   },
-  {
-    icon: "/images/about/iconrow4.png",
-    bg: "bg-[#EEF4FF]",
-    title: "Workforce Policy, Research and Investment",
-    desc: "The policy settings, evidence and investment that sustain workforce progress.",
-  },
+
 ];
 
 export default function AboutThemes() {
@@ -51,11 +46,11 @@ export default function AboutThemes() {
         </p>
 
         <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight mb-3">
-          Six themes, <span className="text-[#F5A623]">one conversation</span>
+          Five areas, <span className="text-[#F5A623]">one shared agenda.</span>
         </h2>
 
         <p className="text-neutral-600 text-base sm:text-lg font-normal mb-14 max-w-2xl">
-          Every session, solution and article is tagged to one of these themes.
+          WDLA focuses on five connected areas that shape the transition from education to employment.
         </p>
 
         {/* 6 Themed Cards Grid (2 rows of 3) */}

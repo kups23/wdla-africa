@@ -25,17 +25,13 @@ export default function AboutConvenor() {
 
             <div className="space-y-4 text-neutral-200 text-base sm:text-lg lg:text-[19px] leading-relaxed font-normal">
               <p>
-                Workforce Deal Lab Africa is an initiative of Nanaade, an African technology
-                company incubated at the Harvard Innovation Labs, building AI-powered solutions to
-                strengthen the transition from education to employment. Nanaade develops technology
-                to improve career guidance, skills assessment, talent development and connections
-                between employers and job seekers.
+                Nanaade is an AI-powered education-to-employment venture working to improve career guidance, skills development and the connection between education and employment.
               </p>
               <p>
-                Recognizing that technology alone cannot address the broader
-                education-to-employment challenge, Nanaade is committed to strengthening
-                institutional collaboration, improving alignment between education and industry,
-                and advancing solutions that respond to real workforce needs.
+                WDLA extends this work beyond the platform, bringing together universities, employers, policymakers, technology companies and other partners to address shared workforce challenges and explore practical solutions.
+              </p>
+              <p>
+                Nanaade convenes the summit, while WDLA maintains its own identity, programme and partnerships.
               </p>
             </div>
 

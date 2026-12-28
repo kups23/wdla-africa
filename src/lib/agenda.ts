@@ -47,8 +47,8 @@ const AGENDA_DAYS: AgendaDay[] = [
     label: "Day 1",
     date: "Wed 19 May",
     fullDate: "Wed 19 May 2027",
-    themeTitle: "Understanding the Challenge",
-    themeDesc: "Aligning education, skills and labour-market demand.",
+    themeTitle: "Understand",
+    themeDesc: "Examine the challenges shaping education, skills and employment across Africa.",
     groups: [
       {
         number: 1,
@@ -304,9 +304,8 @@ const AGENDA_DAYS: AgendaDay[] = [
     label: "Day 2",
     date: "Thu 20 May",
     fullDate: "Thu 20 May 2027",
-    themeTitle: "Advancing Solutions & Partnerships",
-    themeDesc:
-      "Scaling practical programmes, technology and institutional collaboration.",
+    themeTitle: "Explore Solutions",
+    themeDesc: "Showcase innovations, exchange experiences and identify opportunities for collaboration.",
     groups: [
       {
         number: 1,
@@ -561,9 +560,8 @@ const AGENDA_DAYS: AgendaDay[] = [
     label: "Day 3",
     date: "Fri 21 May",
     fullDate: "Fri 21 May 2027",
-    themeTitle: "Commitments & Follow-Through",
-    themeDesc:
-      "Turning shared priorities into agreements, partnerships and post-summit action.",
+    themeTitle: "Advance Partnerships",
+    themeDesc: "Bring institutions and potential partners together through Partner Labs to develop practical next steps and commitments.",
     groups: [
       {
         number: 1,
@@ -767,11 +765,11 @@ const AGENDA_DAYS: AgendaDay[] = [
 ];
 
 export const defaultAgenda = {
-  heading: "Three days.",
-  accent: "One",
-  ending: "shared agenda.",
+  heading: "THREE DAYS.",
+  accent: "ONE",
+  ending: "SHARED AGENDA.",
   intro:
-    "Understand the challenge, advance solutions and partnerships, then turn shared priorities into collective action. Every session takes place in the conference hall.",
+    "Understand the challenges. Advance solutions and partnerships. Turn shared priorities into collective action.",
   arrival: "Doors, Badges and Refreshments",
   mainRoom: "Main Conference Room \u00b7 Plenary",
   breakout: "Breakout Room \u00b7 Partner & Specialist",
@@ -814,4 +812,26 @@ function matchesTemplate(template: unknown, value: unknown, key = ""): boolean {
 }
 export function isAgenda(value: unknown): value is Agenda {
   return matchesTemplate(defaultAgenda, value);
+}
+
+// Preserve CMS customisations while upgrading previously saved default copy.
+export function agendaWithUpdatedCopy(value: Agenda = defaultAgenda): Agenda {
+  if (value.intro !== "Understand the challenge, advance solutions and partnerships, then turn shared priorities into collective action. Every session takes place in the conference hall.") return value;
+  const previous = [
+    ["Understanding the Challenge", "Aligning education, skills and labour-market demand."],
+    ["Advancing Solutions & Partnerships", "Scaling practical programmes, technology and institutional collaboration."],
+    ["Commitments & Follow-Through", "Turning shared priorities into agreements, partnerships and post-summit action."],
+  ];
+  return {
+    ...value,
+    heading: value.heading === "Three days." ? defaultAgenda.heading : value.heading,
+    accent: value.accent === "One" ? defaultAgenda.accent : value.accent,
+    ending: value.ending === "shared agenda." ? defaultAgenda.ending : value.ending,
+    intro: defaultAgenda.intro,
+    days: value.days.map((day, i) => ({
+      ...day,
+      themeTitle: day.themeTitle === previous[i]?.[0] ? defaultAgenda.days[i].themeTitle : day.themeTitle,
+      themeDesc: day.themeDesc === previous[i]?.[1] ? defaultAgenda.days[i].themeDesc : day.themeDesc,
+    })),
+  };
 }

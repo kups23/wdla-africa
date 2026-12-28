@@ -14,8 +14,7 @@ export default function AboutFormat() {
           Three signature <span className="text-[#F5A623]">components</span>
         </h2>
         <p className="text-neutral-700 text-lg md:text-[20px] max-w-4xl mb-14 leading-relaxed font-normal">
-          The Main Conference, Solutions Showcase and Partner Labs bring together dialogue, practical
-          solutions and follow-through.
+          The Main Conference, Solutions Showcase and Partner Labs bring together leadership dialogue, practical solutions and opportunities for collaboration.
         </p>
 
         {/* 3 Component Cards with Image Headers from ui/Component/ */}
@@ -78,8 +77,7 @@ export default function AboutFormat() {
                   Solutions Showcase
                 </h3>
                 <p className="text-neutral-600 text-[15px] leading-relaxed mb-8 font-normal">
-                  A curated space where organisations present technologies, programmes, research and
-                  practical approaches addressing workforce challenges.
+                  A curated exhibition where organisations demonstrate technologies, programmes, research and practical approaches addressing education-to-employment challenges.
                 </p>
               </div>
               <Link
@@ -114,9 +112,7 @@ export default function AboutFormat() {
                   Partner Labs
                 </h3>
                 <p className="text-neutral-600 text-[15px] leading-relaxed mb-8 font-normal">
-                  Facilitated working sessions bringing together selected institutions to explore
-                  shared challenges, develop collaboration opportunities and advance practical
-                  follow-through.
+                  Facilitated working sessions bringing universities and other institutions together with companies, startups and potential solution partners to explore specific needs and advance practical collaborations.
                 </p>
               </div>
               <Link

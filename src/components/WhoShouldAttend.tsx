@@ -4,51 +4,39 @@ import {
   GraduationCap,
   Cpu,
   Globe,
-  MessageSquare,
-  Lightbulb,
   Users,
 } from "lucide-react";
 
 const attendees = [
   {
-    icon: Landmark,
-    title: "Governments and policymakers",
-    desc: "Policy priorities, system alignment and public-sector partnerships.",
+    icon: GraduationCap,
+    title: "Universities and higher education institutions",
+    desc: "Vice-Chancellors, university leaders, faculty, researchers and career services teams.",
   },
   {
     icon: Briefcase,
-    title: "Employers and industry leaders",
-    desc: "Skills needs, talent pipelines and working with education providers.",
+    title: "Employers and the private sector",
+    desc: "CEOs, HR leaders, industry associations and businesses shaping workforce demand.",
   },
   {
-    icon: GraduationCap,
-    title: "Universities and TVET institutions",
-    desc: "Employer engagement, curriculum relevance and Partner Labs.",
+    icon: Landmark,
+    title: "Government and policymakers",
+    desc: "Leaders responsible for education, skills, labour, employment and economic development.",
   },
   {
     icon: Cpu,
     title: "Technology companies and innovators",
-    desc: "Present solutions and demonstrate what works.",
+    desc: "AI, EdTech, HRTech, digital learning and workforce solution providers.",
   },
   {
     icon: Globe,
-    title: "Development partners and foundations",
-    desc: "Evidence, impact and strategic partnership opportunities.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Researchers and think tanks",
-    desc: "Contribute research, evidence and expertise.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Entrepreneurs and startups",
-    desc: "Meet collaborators, partners and potential adopters.",
+    title: "Development and research organisations",
+    desc: "Institutions supporting education, skills development, enterprise and employment.",
   },
   {
     icon: Users,
-    title: "Young professionals and emerging talent",
-    desc: "Learn, connect and take part in the conversation.",
+    title: "Young people and emerging entrepreneurs",
+    desc: "Students, graduates, young professionals and founders.",
   },
 ];
 
@@ -59,26 +47,20 @@ export default function WhoShouldAttend() {
         {/* Split Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start mb-16">
           <div className="lg:col-span-5">
+            <p className="text-xs font-semibold tracking-[0.2em] mb-3">WHO SHOULD ATTEND?</p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold text-white leading-[1.1] mb-5 tracking-tight">
-              Who should attend <br className="hidden sm:inline" />
-              the <span className="text-[#F5A623]">summit</span>?
+              Who should be part of the <span className="text-[#F5A623]">conversation</span>?
             </h2>
-            <p className="text-neutral-300 text-base md:text-[17px] leading-relaxed max-w-xl font-normal">
-              Workforce Deal Lab Africa is for everyone who shapes how Africa moves from learning to
-              meaningful work.
-            </p>
           </div>
           <div className="lg:col-span-7">
             <p className="text-xl sm:text-2xl lg:text-[26px] font-normal text-neutral-200 leading-[1.5]">
-              The summit’s theme, Bridging the Education-to-Employment Gap, asks us to look beyond
-              access to education and focus on what happens next: whether skills match real
-              opportunities, and whether institutions are working together to create them.
+              WDLA brings together the people and institutions shaping how Africa moves from education to meaningful work.
             </p>
           </div>
         </div>
 
-        {/* 8 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 6 Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {attendees.map((item, idx) => {
             const Icon = item.icon;
             return (

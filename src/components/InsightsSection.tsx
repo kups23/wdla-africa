@@ -50,7 +50,8 @@ export default function InsightsSection() {
         {/* Heading */}
         <div className="mb-12 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-950 tracking-tight">
-            Ideas for what comes <span className="text-[#F5A623]">next.</span>
+            BE PART OF THE CONVERSATION.<br />
+            <span className="text-[#F5A623]">HELP</span> SHAPE WHAT COMES NEXT.
           </h2>
         </div>
 
@@ -59,32 +60,25 @@ export default function InsightsSection() {
           {/* Left Dark Navy Card: Be Part of the Conversation */}
           <div className="bg-[#0B1F33] text-white rounded-[24px] p-8 sm:p-10 lg:p-11 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#8A9BB0] uppercase tracking-[0.14em] mb-4">
-                BE PART OF THE CONVERSATION
+              <p className="text-neutral-300 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-lg mb-5">
+                Join the people and institutions working to strengthen the relationship between education and employment across Africa.
               </p>
-              <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-[1.18] tracking-tight mb-4">
-                Help Shape What Comes Next.
-              </h3>
-              <p className="text-neutral-300 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-lg mb-8 sm:mb-10">
-                Register Your Interest For Programme Announcements,
-                Participation Opportunities And Important Summit Updates.
+              <p className="text-neutral-300 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-lg mb-8">
+                Register your interest to receive programme announcements, participation opportunities and important summit updates.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/register-interest"
-                className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
+                className="relative -top-6 bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
               >
-                <span>REGISTER INTEREST</span>
+                <span>Register Your Interest</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <Link
-                href="/partnerships"
-                className="bg-transparent hover:bg-white/10 border border-white/60 text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center justify-center transition-all"
-              >
-                PARTNER WITH US
-              </Link>
+              <p className="w-full text-sm sm:text-base font-bold">
+                Workforce Deal Lab Africa | 19–21 May 2027 | Nairobi, Kenya
+              </p>
             </div>
           </div>
 
