@@ -8,7 +8,8 @@ WORKDIR /app
 
 COPY package.json package-lock.json* ./
 # Use npm install to prevent npm ci lockfile version mismatch across environments
-RUN npm install --no-audit
+# Next.js needs the Tailwind loader even when Coolify sets NODE_ENV=production.
+RUN npm install --include=dev --no-audit
 
 # Step 2: Build the Next.js application
 FROM base AS builder
