@@ -337,9 +337,6 @@ export default function MobileNavDrawer({
             <span>Register Interest</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-          {activeNav === "speakers" && (
-            <Link href="/speakers?mode=nominate#express-interest-speaker" onClick={onClose} className="block text-center text-xs font-semibold text-[#F5A623] underline underline-offset-4 ml-3 py-2">Nominate a Speaker</Link>
-          )}
         </div>
       )}
     </div>

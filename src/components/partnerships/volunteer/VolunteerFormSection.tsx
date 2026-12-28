@@ -1,5 +1,11 @@
 "use client";
 
+import ParticipantFields from "@/components/ParticipantFields";
+import {
+  emptyParticipant,
+  displayName,
+  participantFields,
+} from "@/lib/participant";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -50,8 +56,10 @@ const GOOD_TO_KNOW_ITEMS = [
   "Only confirmed partners are listed on the site.",
 ];
 
-export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: StaffSubmit; nomination?: boolean} = {}) {
-  const [fullName, setFullName] = useState("");
+export default function VolunteerFormSection({
+  onStaffSubmit,
+}: { onStaffSubmit?: StaffSubmit; nomination?: boolean } = {}) {
+  const [person, setPerson] = useState(emptyParticipant);
   const [email, setEmail] = useState("");
 
   // Phone country flag + phone number
@@ -70,7 +78,6 @@ export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: S
   const [age, setAge] = useState("");
   const [gender, setGender] = useState<GenderOption | "">("");
   const [currentStatus, setCurrentStatus] = useState("");
-  const [institution, setInstitution] = useState("");
   const [areaOfInterest, setAreaOfInterest] = useState("");
   const [previousExperience, setPreviousExperience] = useState<
     "YES" | "NO" | null
@@ -119,13 +126,13 @@ export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: S
     try {
       await (onStaffSubmit ?? submitSiteForm)({
         formType: "volunteer",
-        senderName: fullName.trim(),
+        senderName: displayName(person),
         senderEmail: email.trim(),
         sourcePath: "/partnerships/volunteer",
         gender,
         agreedToTerms: agreedTerms,
         fields: [
-          { label: "Full Name", value: fullName.trim() },
+          ...participantFields(person),
           { label: "Email", value: email.trim() },
           { label: "Gender", value: gender },
           {
@@ -140,7 +147,6 @@ export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: S
           },
           { label: "Age Range", value: age },
           { label: "Current Status", value: currentStatus },
-          { label: "Institution / Organisation", value: institution.trim() },
           { label: "Area of Interest", value: areaOfInterest },
           {
             label: "Previous Event Experience",
@@ -167,464 +173,422 @@ export default function VolunteerFormSection({onStaffSubmit}: {onStaffSubmit?: S
     }
   };
 
-  const entryForm = (<form onSubmit={handleSubmit} className="space-y-6">
-              {/* Row 1: Full name & Email address */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label
-                    htmlFor="volunteer-name"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Full name
-                  </label>
-                  <input
-                    id="volunteer-name"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="volunteer-email"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Email address
-                  </label>
-                  <input
-                    id="volunteer-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                  />
-                </div>
-              </div>
+  const entryForm = (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="text-white">
+        <ParticipantFields value={person} onChange={setPerson} />
+      </div>
 
-              {/* Row 2: Phone number & Country */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div ref={phoneRef} className="relative">
-                  <label
-                    htmlFor="volunteer-phone"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Phone number
-                  </label>
-                  <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
-                    <button
-                      type="button"
-                      onClick={() => setPhoneDropdownOpen((prev) => !prev)}
-                      className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
-                      aria-label="Select phone country code"
-                    >
-                      <span className="text-base leading-none">
-                        {phoneCountry.flag}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
-                    </button>
-                    <input
-                      id="volunteer-phone"
-                      type="tel"
-                      required
-                      placeholder="800-0000-000"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
-                    />
-                  </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label
+            htmlFor="volunteer-email"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Email address
+          </label>
+          <input
+            id="volunteer-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
+          />
+        </div>
+      </div>
 
-                  {phoneDropdownOpen && (
-                    <CountryDropdownList
-                      selectedCode={phoneCountry.code}
-                      onSelect={(c) => {
-                        setPhoneCountry(c);
-                        setPhoneDropdownOpen(false);
-                      }}
-                      autoFocusSearch
-                      zIndexClass="z-30"
-                    />
-                  )}
-                </div>
+      {/* Row 2: Phone number & Country */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div ref={phoneRef} className="relative">
+          <label
+            htmlFor="volunteer-phone"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Phone number
+          </label>
+          <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+            <button
+              type="button"
+              onClick={() => setPhoneDropdownOpen((prev) => !prev)}
+              className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+              aria-label="Select phone country code"
+            >
+              <span className="text-base leading-none">
+                {phoneCountry.flag}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+            </button>
+            <input
+              id="volunteer-phone"
+              type="tel"
+              required
+              placeholder="800-0000-000"
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
+              className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+            />
+          </div>
 
-                <div ref={countryRef} className="relative">
-                  <label
-                    htmlFor="volunteer-country"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Country
-                  </label>
-                  <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCountryOpenedViaFlag(true);
-                        setCountryDropdownOpen((prev) => !prev);
-                      }}
-                      className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
-                      aria-label="Toggle country list"
-                    >
-                      <span className="text-base leading-none">
-                        {selectedCountry.flag}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
-                    </button>
-                    <input
-                      id="volunteer-country"
-                      type="text"
-                      required
-                      value={countryQuery}
-                      onFocus={() => {
-                        setCountryOpenedViaFlag(false);
-                        setCountryDropdownOpen(true);
-                      }}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setCountryOpenedViaFlag(false);
-                        setCountryQuery(val);
-                        setCountryDropdownOpen(true);
-                        const exact = COUNTRIES.find(
-                          (c) =>
-                            c.name.toLowerCase() === val.trim().toLowerCase(),
-                        );
-                        if (exact) setSelectedCountry(exact);
-                      }}
-                      className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
-                    />
-                  </div>
+          {phoneDropdownOpen && (
+            <CountryDropdownList
+              selectedCode={phoneCountry.code}
+              onSelect={(c) => {
+                setPhoneCountry(c);
+                setPhoneDropdownOpen(false);
+              }}
+              autoFocusSearch
+              zIndexClass="z-30"
+            />
+          )}
+        </div>
 
-                  {countryDropdownOpen && (
-                    <CountryDropdownList
-                      selectedCode={selectedCountry.code}
-                      externalQuery={countryQuery}
-                      currentCountryName={selectedCountry.name}
-                      onSelect={handleSelectCountry}
-                      autoFocusSearch={countryOpenedViaFlag}
-                      zIndexClass="z-30"
-                    />
-                  )}
-                </div>
-              </div>
+        <div ref={countryRef} className="relative">
+          <label
+            htmlFor="volunteer-country"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Country
+          </label>
+          <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
+            <button
+              type="button"
+              onClick={() => {
+                setCountryOpenedViaFlag(true);
+                setCountryDropdownOpen((prev) => !prev);
+              }}
+              className="pl-3.5 pr-2 py-3.5 inline-flex items-center gap-1.5 text-neutral-700 hover:text-neutral-950 shrink-0 cursor-pointer"
+              aria-label="Toggle country list"
+            >
+              <span className="text-base leading-none">
+                {selectedCountry.flag}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
+            </button>
+            <input
+              id="volunteer-country"
+              type="text"
+              required
+              value={countryQuery}
+              onFocus={() => {
+                setCountryOpenedViaFlag(false);
+                setCountryDropdownOpen(true);
+              }}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCountryOpenedViaFlag(false);
+                setCountryQuery(val);
+                setCountryDropdownOpen(true);
+                const exact = COUNTRIES.find(
+                  (c) => c.name.toLowerCase() === val.trim().toLowerCase(),
+                );
+                if (exact) setSelectedCountry(exact);
+              }}
+              className="w-full bg-transparent text-neutral-900 placeholder:text-neutral-400 pr-4 py-3.5 text-sm outline-none"
+            />
+          </div>
 
-              {/* Row 3: Age, Gender (Required) & Current Status */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div>
-                  <label
-                    htmlFor="volunteer-age"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Age
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="volunteer-age"
-                      required
-                      value={age}
-                      onChange={(e) => setAge(e.target.value)}
-                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                        age ? "text-neutral-900" : "text-neutral-500"
-                      }`}
-                    >
-                      <option value="" disabled>
-                        18–21
-                      </option>
-                      {AGE_RANGES.map((range) => (
-                        <option
-                          key={range}
-                          value={range}
-                          className="text-neutral-900"
-                        >
-                          {range}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
+          {countryDropdownOpen && (
+            <CountryDropdownList
+              selectedCode={selectedCountry.code}
+              externalQuery={countryQuery}
+              currentCountryName={selectedCountry.name}
+              onSelect={handleSelectCountry}
+              autoFocusSearch={countryOpenedViaFlag}
+              zIndexClass="z-30"
+            />
+          )}
+        </div>
+      </div>
 
-                <div>
-                  <label
-                    htmlFor="volunteer-gender"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Gender <span className="text-[#F5A623]">*</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="volunteer-gender"
-                      required
-                      value={gender}
-                      onChange={(e) => setGender(e.target.value as GenderOption | "")}
-                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                        gender ? "text-neutral-900" : "text-neutral-500"
-                      }`}
-                    >
-                      <option value="" disabled>
-                        Select...
-                      </option>
-                      {GENDER_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="text-neutral-900">
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
+      {/* Row 3: Age, Gender (Required) & Current Status */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div>
+          <label
+            htmlFor="volunteer-age"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Age
+          </label>
+          <div className="relative">
+            <select
+              id="volunteer-age"
+              required
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                age ? "text-neutral-900" : "text-neutral-500"
+              }`}
+            >
+              <option value="" disabled>
+                18–21
+              </option>
+              {AGE_RANGES.map((range) => (
+                <option key={range} value={range} className="text-neutral-900">
+                  {range}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </div>
+        </div>
 
-                <div>
-                  <label
-                    htmlFor="volunteer-status"
-                    className="block text-sm font-medium text-white mb-2"
-                  >
-                    Current Status
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="volunteer-status"
-                      required
-                      value={currentStatus}
-                      onChange={(e) => setCurrentStatus(e.target.value)}
-                      className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                        currentStatus ? "text-neutral-900" : "text-neutral-500"
-                      }`}
-                    >
-                      <option value="" disabled>
-                        University student
-                      </option>
-                      {CURRENT_STATUSES.map((status) => (
-                        <option
-                          key={status}
-                          value={status}
-                          className="text-neutral-900"
-                        >
-                          {status}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
-              </div>
+        <div>
+          <label
+            htmlFor="volunteer-gender"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Gender <span className="text-[#F5A623]">*</span>
+          </label>
+          <div className="relative">
+            <select
+              id="volunteer-gender"
+              required
+              value={gender}
+              onChange={(e) => setGender(e.target.value as GenderOption | "")}
+              className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                gender ? "text-neutral-900" : "text-neutral-500"
+              }`}
+            >
+              <option value="" disabled>
+                Select...
+              </option>
+              {GENDER_OPTIONS.map((opt) => (
+                <option key={opt} value={opt} className="text-neutral-900">
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </div>
+        </div>
 
-              {/* Row 4: Institution/Organization (Optional) */}
-              <div>
-                <label
-                  htmlFor="volunteer-institution"
-                  className="block text-sm font-medium text-white mb-2"
+        <div>
+          <label
+            htmlFor="volunteer-status"
+            className="block text-sm font-medium text-white mb-2"
+          >
+            Current Status
+          </label>
+          <div className="relative">
+            <select
+              id="volunteer-status"
+              required
+              value={currentStatus}
+              onChange={(e) => setCurrentStatus(e.target.value)}
+              className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+                currentStatus ? "text-neutral-900" : "text-neutral-500"
+              }`}
+            >
+              <option value="" disabled>
+                University student
+              </option>
+              {CURRENT_STATUSES.map((status) => (
+                <option
+                  key={status}
+                  value={status}
+                  className="text-neutral-900"
                 >
-                  Institution/Organization{" "}
-                  <span className="text-white/50 font-normal">(Optional)</span>
-                </label>
-                <input
-                  id="volunteer-institution"
-                  type="text"
-                  value={institution}
-                  onChange={(e) => setInstitution(e.target.value)}
-                  className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-                />
-              </div>
+                  {status}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </div>
+        </div>
+      </div>
 
-              {/* Row 5: Area of interest */}
-              <div>
-                <label
-                  htmlFor="volunteer-area"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Area of interest
-                </label>
-                <div className="relative">
-                  <select
-                    id="volunteer-area"
-                    required
-                    value={areaOfInterest}
-                    onChange={(e) => setAreaOfInterest(e.target.value)}
-                    className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                      areaOfInterest ? "text-neutral-900" : "text-neutral-500"
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select...
-                    </option>
-                    {VOLUNTEER_AREAS.map((area) => (
-                      <option
-                        key={area}
-                        value={area}
-                        className="text-neutral-900"
-                      >
-                        {area}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
+      {/* Row 5: Area of interest */}
+      <div>
+        <label
+          htmlFor="volunteer-area"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          Area of interest
+        </label>
+        <div className="relative">
+          <select
+            id="volunteer-area"
+            required
+            value={areaOfInterest}
+            onChange={(e) => setAreaOfInterest(e.target.value)}
+            className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+              areaOfInterest ? "text-neutral-900" : "text-neutral-500"
+            }`}
+          >
+            <option value="" disabled>
+              Select...
+            </option>
+            {VOLUNTEER_AREAS.map((area) => (
+              <option key={area} value={area} className="text-neutral-900">
+                {area}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+        </div>
+      </div>
 
-              {/* Row 6: Previous volunteering or event experience (YES / NO) */}
-              <div>
-                <p className="block text-sm font-medium text-white mb-2.5">
-                  Previous volunteering or event experience
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setPreviousExperience("YES")}
-                    className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      previousExperience === "YES"
-                        ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
-                        : "bg-white text-neutral-700 hover:bg-neutral-50"
-                    }`}
-                  >
-                    YES
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPreviousExperience("NO")}
-                    className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      previousExperience === "NO"
-                        ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
-                        : "bg-white text-neutral-700 hover:bg-neutral-50"
-                    }`}
-                  >
-                    NO
-                  </button>
-                </div>
-              </div>
+      {/* Row 6: Previous volunteering or event experience (YES / NO) */}
+      <div>
+        <p className="block text-sm font-medium text-white mb-2.5">
+          Previous volunteering or event experience
+        </p>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => setPreviousExperience("YES")}
+            className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              previousExperience === "YES"
+                ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }`}
+          >
+            YES
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreviousExperience("NO")}
+            className={`rounded-xl py-3.5 px-4 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              previousExperience === "NO"
+                ? "bg-[#F5A623] text-white shadow-md ring-2 ring-white/40"
+                : "bg-white text-neutral-700 hover:bg-neutral-50"
+            }`}
+          >
+            NO
+          </button>
+        </div>
+      </div>
 
-              {/* Row 7: Briefly tell us why you would like to volunteer */}
-              <div>
-                <label
-                  htmlFor="volunteer-motivation"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Briefly tell us why you would like to volunteer
-                </label>
-                <textarea
-                  id="volunteer-motivation"
-                  rows={5}
-                  value={motivation}
-                  onChange={(e) => setMotivation(e.target.value)}
-                  className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
-                />
-              </div>
+      {/* Row 7: Briefly tell us why you would like to volunteer */}
+      <div>
+        <label
+          htmlFor="volunteer-motivation"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          Briefly tell us why you would like to volunteer
+        </label>
+        <textarea
+          id="volunteer-motivation"
+          rows={5}
+          value={motivation}
+          onChange={(e) => setMotivation(e.target.value)}
+          className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
+        />
+      </div>
 
-              {/* Row 8: Availability */}
-              <div>
-                <label
-                  htmlFor="volunteer-availability"
-                  className="block text-sm font-medium text-white mb-2"
-                >
-                  Availability
-                </label>
-                <div className="relative">
-                  <select
-                    id="volunteer-availability"
-                    required
-                    value={availability}
-                    onChange={(e) => setAvailability(e.target.value)}
-                    className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-                      availability ? "text-neutral-900" : "text-neutral-500"
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select...
-                    </option>
-                    {AVAILABILITY_OPTIONS.map((opt) => (
-                      <option
-                        key={opt}
-                        value={opt}
-                        className="text-neutral-900"
-                      >
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-                </div>
-              </div>
+      {/* Row 8: Availability */}
+      <div>
+        <label
+          htmlFor="volunteer-availability"
+          className="block text-sm font-medium text-white mb-2"
+        >
+          Availability
+        </label>
+        <div className="relative">
+          <select
+            id="volunteer-availability"
+            required
+            value={availability}
+            onChange={(e) => setAvailability(e.target.value)}
+            className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
+              availability ? "text-neutral-900" : "text-neutral-500"
+            }`}
+          >
+            <option value="" disabled>
+              Select...
+            </option>
+            {AVAILABILITY_OPTIONS.map((opt) => (
+              <option key={opt} value={opt} className="text-neutral-900">
+                {opt}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+        </div>
+      </div>
 
-              {/* Checkboxes */}
-              <div className="space-y-4 pt-1">
-                <label className="flex items-start gap-3.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={agreedTerms}
-                    onChange={(e) => setAgreedTerms(e.target.checked)}
-                    className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-white/90 leading-relaxed">
-                    I have read and agree to the{" "}
-                    <Link
-                      href="/privacy-policy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
-                    >
-                      Privacy Policy
-                    </Link>{" "}
-                    and{" "}
-                    <Link
-                      href="/terms-and-conditions"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
-                    >
-                      Terms and Conditions
-                    </Link>
-                    . I understand how my information will be collected and used
-                    to process this submission.
-                  </span>
-                </label>
+      {/* Checkboxes */}
+      <div className="space-y-4 pt-1">
+        <label className="flex items-start gap-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            required
+            checked={agreedTerms}
+            onChange={(e) => setAgreedTerms(e.target.checked)}
+            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+          />
+          <span className="text-sm text-white/90 leading-relaxed">
+            I have read and agree to the{" "}
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+            >
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
+            >
+              Terms and Conditions
+            </Link>
+            . I understand how my information will be collected and used to
+            process this submission.
+          </span>
+        </label>
 
-                <label className="flex items-start gap-3.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={receiveUpdates}
-                    onChange={(e) => setReceiveUpdates(e.target.checked)}
-                    className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-white/90 leading-relaxed">
-                    I will also like to receive updates, news and future
-                    opportunities from Workforce Deal Lab Africa (optional).
-                  </span>
-                </label>
-              </div>
+        <label className="flex items-start gap-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={receiveUpdates}
+            onChange={(e) => setReceiveUpdates(e.target.checked)}
+            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+          />
+          <span className="text-sm text-white/90 leading-relaxed">
+            I will also like to receive updates, news and future opportunities
+            from Workforce Deal Lab Africa (optional).
+          </span>
+        </label>
+      </div>
 
-              {submitError && (
-                <p
-                  role="alert"
-                  className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
-                >
-                  {submitError}
-                </p>
-              )}
+      {submitError && (
+        <p
+          role="alert"
+          className="rounded-xl bg-red-500/20 border border-red-300/50 px-4 py-3 text-sm text-white"
+        >
+          {submitError}
+        </p>
+      )}
 
-              {/* Submit Button — disabled until Terms & Privacy checkbox is checked */}
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={!agreedTerms || isSubmitting}
-                  className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>SUBMITTING…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>SUBMIT</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>);
+      {/* Submit Button — disabled until Terms & Privacy checkbox is checked */}
+      <div className="pt-2">
+        <button
+          type="submit"
+          disabled={!agreedTerms || isSubmitting}
+          className="bg-[#F5A623] hover:bg-[#e09419] disabled:opacity-45 disabled:hover:bg-[#F5A623] disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-[0.14em] px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all shadow-md cursor-pointer"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>SUBMITTING…</span>
+            </>
+          ) : (
+            <>
+              <span>SUBMIT</span>
+              <ArrowRight className="w-4 h-4" />
+            </>
+          )}
+        </button>
+      </div>
+    </form>
+  );
   if (onStaffSubmit) return entryForm;
   return (
     <section className="relative w-full py-16 sm:py-24 overflow-hidden">

@@ -1,10 +1,17 @@
 "use client";
 
+import ParticipantFields from "@/components/ParticipantFields";
+import {
+  emptyParticipant,
+  displayName,
+  participantFields,
+} from "@/lib/participant";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { submitSiteForm } from "@/lib/submitForm";
 
 export default function InsightsSubscribe() {
+  const [person, setPerson] = useState(emptyParticipant);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,10 +26,12 @@ export default function InsightsSubscribe() {
 
     try {
       await submitSiteForm({
+        senderName: displayName(person),
         formType: "insights-subscribe",
         senderEmail: email.trim(),
         sourcePath: "/insights",
         fields: [
+          ...participantFields(person),
           { label: "Email Address", value: email.trim() },
           { label: "Subscription Source", value: "Insights & News Page" },
         ],
@@ -78,7 +87,10 @@ export default function InsightsSubscribe() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="w-full">
+              <form onSubmit={handleSubmit} className="w-full space-y-4">
+                <div className="text-white">
+                  <ParticipantFields value={person} onChange={setPerson} />
+                </div>
                 <label
                   htmlFor="insights-email"
                   className="block text-sm font-medium text-white mb-2.5"

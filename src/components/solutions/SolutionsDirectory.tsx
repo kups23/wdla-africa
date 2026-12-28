@@ -22,9 +22,9 @@ export default function SolutionsDirectory({
   forceEmpty = false,
 }: SolutionsDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<"all" | DirectoryCategoryKey>(
-    fixedCategory ?? "all"
-  );
+  const [activeFilter, setActiveFilter] = useState<
+    "all" | DirectoryCategoryKey
+  >(fixedCategory ?? "all");
   const [selectedSolution, setSelectedSolution] =
     useState<DirectorySolution | null>(null);
 
@@ -74,6 +74,12 @@ export default function SolutionsDirectory({
             Browse the <br />
             <span className="text-[#F5A623]">Solutions</span>
           </h2>
+          {!fixedCategory && (
+            <p className="mt-5 text-lg text-neutral-600">
+              Explore participating organisations and their solutions across the
+              five areas of the Showcase.
+            </p>
+          )}
         </div>
 
         {/* Search Input + Optional Filter Pills */}
@@ -116,11 +122,12 @@ export default function SolutionsDirectory({
         {isEmptyCategory ? (
           <div className="max-w-5xl mx-auto mt-10 bg-neutral-100/80 border-2 border-dashed border-neutral-600 rounded-[20px] py-16 sm:py-20 px-6 text-center">
             <h3 className="text-lg sm:text-xl font-bold text-neutral-950 mb-2">
-              No Solutions listed yet
+              No solutions listed yet
             </h3>
             <p className="text-sm sm:text-[15px] text-neutral-600 max-w-md mx-auto leading-relaxed mb-8">
-              Profiles go live after review and approval. Be among the first
-              organisations listed.
+              {fixedCategory
+                ? "Profiles go live after review and approval. Be among the first organisations listed."
+                : "The directory will feature selected organisations and solutions following application review and approval. Apply to exhibit and be considered for inclusion."}
             </p>
             <Link
               href="/solutions/apply-to-exhibit"

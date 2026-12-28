@@ -5,19 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-interface CategoryData {
-  id: string;
-  name: string;
-  summary: string;
-  points: string[];
-}
-
-const CATEGORIES: CategoryData[] = [
+const CATEGORIES = [
   {
     id: "hospitality",
     name: "Hospitality and Venue Partners",
     summary:
-      "Help create a welcoming and well-organized experience for Summit participants, speakers and partners.",
+      "Hotels, accommodation providers, transport companies and hospitality businesses supporting the experience of delegates, speakers and participants.",
     points: [
       "Provide conference venues, meeting rooms and exhibition spaces.",
       "Offer accommodation, catering and hospitality packages.",
@@ -29,7 +22,7 @@ const CATEGORIES: CategoryData[] = [
     id: "research",
     name: "Research and Knowledge Partners",
     summary:
-      "Bring evidence, research and practical insights into conversations on education, skills and employment across Africa.",
+      "Research institutions, think tanks, academic networks and knowledge organisations contributing evidence, publications, expertise and research perspectives.",
     points: [
       "Share research, labour market data and workforce insights.",
       "Contribute experts and speakers to Summit sessions.",
@@ -41,7 +34,7 @@ const CATEGORIES: CategoryData[] = [
     id: "education",
     name: "Education and Skills Partners",
     summary:
-      "Universities, TVET institutions, training providers and skills organisations.",
+      "Universities, TVET institutions, training providers and skills development organisations contributing programmes, institutional perspectives and practical approaches to education and workforce development.",
     points: [
       "Share practice and programmes",
       "Convene institutions in your network",
@@ -50,9 +43,9 @@ const CATEGORIES: CategoryData[] = [
   },
   {
     id: "technology",
-    name: "Technology and Innovation Ecosystem Partners",
+    name: "Technology and Innovation Partners",
     summary:
-      "Show how technology, digital tools and innovation can improve how young people prepare for and access employment opportunities.",
+      "Technology companies, startups, digital platforms and innovation ecosystem organisations with solutions relevant to education, skills and employment.",
     points: [
       "Demonstrate EdTech, AI and workforce technology solutions.",
       "Showcase digital platforms, products and emerging innovations.",
@@ -64,7 +57,7 @@ const CATEGORIES: CategoryData[] = [
     id: "industry",
     name: "Industry and Employer Partners",
     summary:
-      "Bring the voice of employers into the education-to-employment conversation and help shape practical talent pathways.",
+      "Companies, business associations and employer networks interested in workforce development, skills requirements, recruitment and stronger links with education institutions.",
     points: [
       "Share current and emerging workforce needs and skills gaps.",
       "Identify opportunities for internships, apprenticeships and work-based learning.",
@@ -76,7 +69,7 @@ const CATEGORIES: CategoryData[] = [
     id: "development",
     name: "Development, Foundation and Impact Partners",
     summary:
-      "Support initiatives that improve access to relevant skills, decent work and economic opportunities for young people.",
+      "Foundations, development agencies and impact organisations supporting education, youth employment, skills development, enterprise and inclusive economic participation.",
     points: [
       "Provide financial or in-kind support for Summit activities.",
       "Support participation by universities, young people and relevant stakeholders.",
@@ -88,7 +81,7 @@ const CATEGORIES: CategoryData[] = [
     id: "government",
     name: "Public Policy and Government Partners",
     summary:
-      "Help shape the policy environment and strengthen collaboration between government, education institutions and the private sector.",
+      "Government ministries, public agencies, regional institutions and policymakers working on education, labour, skills, innovation and economic development.",
     points: [
       "Share national and regional priorities on education, skills and employment.",
       "Contribute policymakers and technical experts to Summit discussions.",
@@ -100,7 +93,7 @@ const CATEGORIES: CategoryData[] = [
     id: "solutions",
     name: "Solutions Showcase and Exhibition Partners",
     summary:
-      "Use the Summit as a platform to present practical solutions, products and programmes addressing education-to-employment challenges.",
+      "Organisations supporting the participation of startups, EdTech companies, innovators and other solution providers in the WDLA Solutions Showcase.",
     points: [
       "Exhibit products, services, technologies and workforce solutions.",
       "Demonstrate tools and approaches to employers, universities and development partners.",
@@ -112,7 +105,7 @@ const CATEGORIES: CategoryData[] = [
     id: "media",
     name: "Media and Communications Partners",
     summary:
-      "Help bring the Summit’s conversations, ideas and outcomes to wider audiences across Africa and beyond.",
+      "Media houses, communications agencies, professional networks and platforms interested in sharing the summit's discussions, outcomes and insights.",
     points: [
       "Provide media coverage before, during and after the Summit.",
       "Support interviews, speaker features and event reporting.",
@@ -121,27 +114,29 @@ const CATEGORIES: CategoryData[] = [
     ],
   },
 ];
-
 export default function PartnershipCategories() {
-  // Education and Skills Partners selected by default matching mockup
-  const [selectedId, setSelectedId] = useState<string>("education");
+  const [selectedId, setSelectedId] = useState(CATEGORIES[0].id);
 
   const activeCategory =
-    CATEGORIES.find((cat) => cat.id === selectedId) || CATEGORIES[2];
+    CATEGORIES.find((cat) => cat.id === selectedId) || CATEGORIES[0];
 
   return (
-    <section id="categories" className="bg-[#0B1F33] py-24 sm:py-32 scroll-mt-20">
+    <section
+      id="categories"
+      className="bg-[#0B1F33] py-24 sm:py-32 scroll-mt-20"
+    >
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-14">
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
-            Why partner?
+            Find Where Your Organisation Fits
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-white leading-[1.1] tracking-tight mb-4">
-            Find where you <span className="text-[#F5A623]">fit</span>
+            Nine ways to <span className="text-[#F5A623]">contribute</span>
           </h2>
           <p className="text-neutral-300 text-base sm:text-lg font-normal">
-            Choose a category to see what it involves and how your organisation could contribute.
+            Partnership opportunities are open to organisations with relevant
+            expertise, networks, programmes, resources or solutions.
           </p>
         </div>
 
@@ -203,12 +198,11 @@ export default function PartnershipCategories() {
                     href={`/partnerships/enquiry?category=${activeCategory.id}`}
                     className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md"
                   >
-                    Submit a Partnership Enquiry Form
+                    Submit a Partnership Enquiry
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
-                {/* Right Content inside Card: 3 Numbered Contribution Bullets */}
                 <div className="md:col-span-5 space-y-5 border-t md:border-t border-white/10 pt-5">
                   {activeCategory.points.map((point, index) => {
                     const numeral = `0${index + 1}`;

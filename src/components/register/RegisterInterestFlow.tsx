@@ -1,5 +1,11 @@
 "use client";
 
+import ParticipantFields from "@/components/ParticipantFields";
+import {
+  emptyParticipant,
+  displayName,
+  participantFields,
+} from "@/lib/participant";
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,11 +48,11 @@ export default function RegisterInterestFlow({
   onStaffSubmit,
 }: { onStaffSubmit?: StaffSubmit } = {}) {
   const router = useRouter();
+  const [person, setPerson] = useState(emptyParticipant);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [rsvpModalOpen, setRsvpModalOpen] = useState(false);
 
   // Form State
-  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
@@ -56,7 +62,6 @@ export default function RegisterInterestFlow({
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
   const [gender, setGender] = useState<GenderOption | "">("");
-  const [organization, setOrganization] = useState("");
   const [stakeholderCategory, setStakeholderCategory] = useState("");
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
   const [areasDropdownOpen, setAreasDropdownOpen] = useState(false);
@@ -112,7 +117,7 @@ export default function RegisterInterestFlow({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (
-      !fullName.trim() ||
+      !displayName(person) ||
       !email.trim() ||
       !gender ||
       !consent ||
@@ -126,14 +131,14 @@ export default function RegisterInterestFlow({
     try {
       await (onStaffSubmit ?? submitSiteForm)({
         formType: "register-interest",
-        senderName: fullName.trim(),
+        senderName: displayName(person),
         senderEmail: email.trim(),
         sourcePath: "/register-interest",
         stakeholderCategory: stakeholderCategory || "General Delegate",
         gender,
         agreedToTerms: consent,
         fields: [
-          { label: "Full Name", value: fullName.trim() },
+          ...participantFields(person),
           { label: "Email Address", value: email.trim() },
           { label: "Gender", value: gender },
           { label: "Job Title", value: jobTitle.trim() },
@@ -141,7 +146,6 @@ export default function RegisterInterestFlow({
             label: "Country",
             value: countryQuery.trim() || selectedCountry.name,
           },
-          { label: "Organization / Institution", value: organization.trim() },
           {
             label: "Stakeholder Category",
             value: stakeholderCategory || "General Delegate",
@@ -176,20 +180,11 @@ export default function RegisterInterestFlow({
 
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Row 1: Full Name + Email Address */}
+      <div className="text-neutral-900">
+        <ParticipantFields value={person} onChange={setPerson} />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-            Full Name
-          </label>
-          <input
-            type="text"
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-xl border border-neutral-400 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]"
-          />
-        </div>
         <div>
           <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
             Email Address
@@ -276,7 +271,6 @@ export default function RegisterInterestFlow({
         </div>
       </div>
 
-      {/* Row 3: Gender (Required) + Organization/Institution */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label
@@ -306,18 +300,6 @@ export default function RegisterInterestFlow({
             </select>
             <ChevronDown className="w-4 h-4 text-neutral-600 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
-        </div>
-        <div>
-          <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-            Organization/Institution
-          </label>
-          <input
-            type="text"
-            required
-            value={organization}
-            onChange={(e) => setOrganization(e.target.value)}
-            className="w-full rounded-xl border border-neutral-400 bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623]"
-          />
         </div>
       </div>
 

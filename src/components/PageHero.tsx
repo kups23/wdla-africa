@@ -151,9 +151,6 @@ export default function PageHero({
             Register Interest
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
-          {activeNav === "speakers" && (
-            <Link href="/speakers?mode=nominate#express-interest-speaker" className="block text-center text-xs font-semibold text-[#F5A623] underline underline-offset-4 ml-3 py-2">Nominate a Speaker</Link>
-          )}
         </div>
 
         {/* Mobile menu toggle */}

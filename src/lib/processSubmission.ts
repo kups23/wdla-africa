@@ -1,3 +1,4 @@
+import { organisationTypes } from "@/lib/participant";
 import { formDirectories, type EntryDirectory } from "@/lib/admin/model";
 import { exportBatches } from "@/lib/admin/automaticExports";
 import { submissions } from "@/lib/admin/store";
@@ -178,10 +179,6 @@ export async function processSubmission(
       validatedGender = rawGender;
     }
 
-    const senderName =
-      typeof body.senderName === "string"
-        ? body.senderName.trim().slice(0, 200)
-        : undefined;
     const sourcePath =
       typeof body.sourcePath === "string" &&
       body.sourcePath.trim().startsWith("/")
@@ -193,6 +190,38 @@ export async function processSubmission(
         : undefined;
 
     const fields = sanitizeFields(body.fields);
+    const field = (label: string) =>
+      fields.find((f) => f.label === label)?.value.trim() ?? "";
+    const nomination = body.formType === "speaker-nomination";
+    const prefix = nomination ? "Nominator's " : "";
+    const firstName = field(prefix + "First Name"),
+      lastName = field(prefix + "Last Name");
+    const organisation = field("Organisation Name"),
+      organisationType = field("Organisation Type");
+    const footerSignup = !staff && body.formType === "newsletter-subscribe";
+    if (
+      !footerSignup &&
+      (!firstName ||
+        !lastName ||
+        !organisationTypes.includes(organisationType) ||
+        (!organisation && organisationType !== "Private Individual") ||
+        (nomination &&
+          (!field("Nominee's First Name") || !field("Nominee's Last Name"))) ||
+        (body.formType === "speaker-interest" &&
+          (!organisation ||
+            !field("Role") ||
+            !field("Speaker Category") ||
+            field("Speaker Category") === "Not specified" ||
+            !field("Proposed Topic / Contribution"))))
+    ) {
+      return NextResponse.json(
+        { ok: false, error: "Complete all required fields." },
+        { status: 400 },
+      );
+    }
+    const senderName = footerSignup
+      ? undefined
+      : (firstName + " " + lastName).slice(0, 200);
     if (
       validatedGender &&
       !fields.some((f) => f.label.toLowerCase() === "gender")
@@ -216,27 +245,18 @@ export async function processSubmission(
       const subscription =
         staff.directory === "newsletter" || staff.directory === "insights";
       const requiredByDirectory: Partial<Record<EntryDirectory, string[]>> = {
-        registrations: [
-          "Organization / Institution",
-          "Stakeholder Category",
-          "Country",
-        ],
+        registrations: ["Stakeholder Category", "Country"],
         partnerships: [
-          "Organisation Name",
           "Job Title",
           "Phone Number",
           "Country",
-          "Organisation Type",
+
           "Partnership Interest",
         ],
-        speakers: ["Organisation and Role"],
-        "speaker-nominations": [
-          "Nominee's Full Name",
-          "Nominee's Email Address",
-        ],
-        exhibitors: ["Organisation Name", "Showcase Title"],
-        sponsorships: ["Organisation Name"],
-        volunteers: ["Full Name"],
+
+        "speaker-nominations": ["Nominee's Email Address"],
+        exhibitors: ["Showcase Title"],
+
         contact: ["Message"],
       };
       const required = requiredByDirectory[staff.directory] ?? [];
@@ -262,6 +282,10 @@ export async function processSubmission(
 
     const { insertedId } = await submissions.insertOne({
       ...payload,
+      firstName,
+      lastName,
+      organisation,
+      organisationType,
       ...(staff ? { createdBy: staff.email } : {}),
       agreedToTerms: body.agreedToTerms === true,
       gender: validatedGender,

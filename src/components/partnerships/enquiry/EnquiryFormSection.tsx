@@ -1,5 +1,11 @@
 "use client";
 
+import ParticipantFields from "@/components/ParticipantFields";
+import {
+  emptyParticipant,
+  displayName,
+  participantFields,
+} from "@/lib/participant";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -13,19 +19,6 @@ import {
   type StaffSubmit,
   type GenderOption,
 } from "@/lib/submitForm";
-
-const ORGANISATION_TYPES = [
-  "University / Higher Education",
-  "TVET / Training Provider",
-  "Employer / Corporate",
-  "Technology / Innovation Ecosystem",
-  "Foundation / Development Partner",
-  "Government / Public Policy",
-  "Research / Think Tank",
-  "Hospitality / Venue",
-  "Media / Communications",
-  "Other",
-];
 
 const PARTNERSHIP_CATEGORIES = [
   { id: "hospitality", label: "Hospitality and Venue Partners" },
@@ -56,9 +49,8 @@ export default function EnquiryFormSection({
       (cat) => cat.id === categoryParam || cat.label === categoryParam,
     )?.label ?? "";
 
-  const [organisationName, setOrganisationName] = useState("");
+  const [person, setPerson] = useState(emptyParticipant);
   const [website, setWebsite] = useState("");
-  const [contactName, setContactName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [email, setEmail] = useState("");
   const [gender, setGender] = useState<GenderOption | "">("");
@@ -76,11 +68,14 @@ export default function EnquiryFormSection({
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
-  const [organisationType, setOrganisationType] = useState("");
-  const [selection, setSelection] = useState({ categoryParam, value: matchedInitialCategory });
-  const partnershipInterest = selection.categoryParam === categoryParam
-    ? selection.value
-    : matchedInitialCategory;
+  const [selection, setSelection] = useState({
+    categoryParam,
+    value: matchedInitialCategory,
+  });
+  const partnershipInterest =
+    selection.categoryParam === categoryParam
+      ? selection.value
+      : matchedInitialCategory;
   const [contribution, setContribution] = useState("");
   const [discussOpportunity, setDiscussOpportunity] = useState<
     "YES" | "NO" | null
@@ -142,15 +137,14 @@ export default function EnquiryFormSection({
     try {
       await (onStaffSubmit ?? submitSiteForm)({
         formType: "partnership-enquiry",
-        senderName: contactName.trim(),
+        senderName: displayName(person),
         senderEmail: email.trim(),
         sourcePath: "/partnerships/enquiry",
         gender,
         agreedToTerms: agreedTerms,
         fields: [
-          { label: "Organisation Name", value: organisationName.trim() },
+          ...participantFields(person),
           { label: "Website", value: website.trim() },
-          { label: "Contact Person's Name", value: contactName.trim() },
           { label: "Gender", value: gender },
           { label: "Job Title", value: jobTitle.trim() },
           { label: "Email", value: email.trim() },
@@ -164,7 +158,6 @@ export default function EnquiryFormSection({
             label: "Country",
             value: countryQuery.trim() || selectedCountry.name,
           },
-          { label: "Organisation Type", value: organisationType },
           { label: "Partnership Interest", value: partnershipInterest },
           { label: "Proposed Contribution", value: contribution.trim() },
           {
@@ -197,24 +190,11 @@ export default function EnquiryFormSection({
 
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Row 1: Organisation name & Website */}
+      <div className="text-white">
+        <ParticipantFields value={person} onChange={setPerson} />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label
-            htmlFor="organisationName"
-            className="block text-sm font-medium text-white mb-2"
-          >
-            Organisation name
-          </label>
-          <input
-            id="organisationName"
-            type="text"
-            required
-            value={organisationName}
-            onChange={(e) => setOrganisationName(e.target.value)}
-            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-          />
-        </div>
         <div>
           <label
             htmlFor="website"
@@ -232,24 +212,7 @@ export default function EnquiryFormSection({
         </div>
       </div>
 
-      {/* Row 2: Contact person's name & Job title */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label
-            htmlFor="contactName"
-            className="block text-sm font-medium text-white mb-2"
-          >
-            Contact person’s name
-          </label>
-          <input
-            id="contactName"
-            type="text"
-            required
-            value={contactName}
-            onChange={(e) => setContactName(e.target.value)}
-            className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
-          />
-        </div>
         <div>
           <label
             htmlFor="jobTitle"
@@ -422,37 +385,6 @@ export default function EnquiryFormSection({
         </div>
       </div>
 
-      {/* Row 5: Organisation type */}
-      <div>
-        <label
-          htmlFor="organisationType"
-          className="block text-sm font-medium text-white mb-2"
-        >
-          Organisation type
-        </label>
-        <div className="relative">
-          <select
-            id="organisationType"
-            required
-            value={organisationType}
-            onChange={(e) => setOrganisationType(e.target.value)}
-            className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
-              organisationType ? "text-neutral-900" : "text-neutral-500"
-            }`}
-          >
-            <option value="" disabled>
-              Select...
-            </option>
-            {ORGANISATION_TYPES.map((type) => (
-              <option key={type} value={type} className="text-neutral-900">
-                {type}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="w-4 h-4 text-neutral-600 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-        </div>
-      </div>
-
       {/* Row 6: What type of partnership interests you? */}
       <div>
         <label
@@ -466,7 +398,9 @@ export default function EnquiryFormSection({
             id="partnershipInterest"
             required
             value={partnershipInterest}
-            onChange={(e) => setSelection({ categoryParam, value: e.target.value })}
+            onChange={(e) =>
+              setSelection({ categoryParam, value: e.target.value })
+            }
             className={`w-full appearance-none bg-white rounded-xl px-4 py-3.5 pr-11 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow cursor-pointer ${
               partnershipInterest ? "text-neutral-900" : "text-neutral-500"
             }`}

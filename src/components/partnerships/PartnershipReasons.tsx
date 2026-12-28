@@ -11,38 +11,44 @@ const REASONS: ReasonCardProps[] = [
   {
     icon: "/images/partnerships/iconrow.png",
     bgColor: "bg-[#E7F6ED]",
-    title: "Join a continental conversation",
-    description: "Contribute to a significant discussion on Africa’s workforce.",
+    title: "Contribute to an Important Agenda",
+    description:
+      "Help advance conversations and practical responses to Africa’s education, skills and workforce challenges.",
   },
   {
     icon: "/images/partnerships/iconrow1.png",
     bgColor: "bg-[#EFF1F4]",
-    title: "Reach the right people",
-    description: "Engage employers, governments, universities and development partners.",
+    title: "Engage Key Stakeholders",
+    description:
+      "Connect with university leaders, employers, policymakers, technology innovators and development partners.",
   },
   {
     icon: "/images/partnerships/iconrow2.png",
     bgColor: "bg-[#FDF2F8]",
-    title: "Share practical knowledge",
-    description: "Bring your experience to people who can use it.",
+    title: "Share Knowledge and Experience",
+    description:
+      "Bring research, programmes and practical insights to discussions that can inform policy and institutional practice.",
   },
   {
     icon: "/images/partnerships/iconrow3.png",
     bgColor: "bg-[#FEF7EC]",
-    title: "Demonstrate solutions",
-    description: "Show technologies and approaches that work.",
+    title: "Demonstrate Solutions",
+    description:
+      "Present technologies, services and approaches that can help address education and workforce challenges.",
   },
   {
     icon: "/images/partnerships/iconrow2.png",
     bgColor: "bg-[#FDF2F8]",
-    title: "Build relationships",
-    description: "Develop institutional relationships that last beyond the summit.",
+    title: "Build Institutional Relationships",
+    description:
+      "Explore opportunities to work with universities, employers and other organisations beyond the summit.",
   },
   {
     icon: "/images/partnerships/iconrow4.png",
     bgColor: "bg-[#EEF4FF]",
-    title: "Explore collaboration",
-    description: "Identify future partnerships and shared work.",
+    title: "Support Practical Collaboration",
+    description:
+      "Help identify opportunities for partnerships, joint initiatives and continued engagement through the WDLA network.",
   },
 ];
 
@@ -56,10 +62,11 @@ export default function PartnershipReasons() {
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
           <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-4">
-            Why partner?
+            Why Partner with WDLA?
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
-            Six <span className="text-[#F5A623]">reasons</span> to be part of it
+            Be part of a <span className="text-[#F5A623]">shared effort</span>{" "}
+            to strengthen education-to-employment pathways.
           </h2>
         </div>
 

@@ -8,19 +8,19 @@ const WHAT_IT_IS_CARDS = [
     icon: "/images/solutions/fit1.png",
     title: "One Exhibition",
     description:
-      "A single curated space within the summit where solutions are presented side by side.",
+      "A curated exhibition within the summit where participating organisations present their solutions in one shared space.",
   },
   {
     icon: "/images/solutions/fit2.png",
     title: "Five Areas",
     description:
-      "Solutions are grouped by the challenge they address, so visitors can browse by what matters to them.",
+      "Solutions are organised around five areas of focus, helping visitors discover approaches relevant to their institutions, businesses and work.",
   },
   {
     icon: "/images/solutions/fit3.png",
-    title: "Working Solutions",
+    title: "Practical Demonstrations",
     description:
-      "Technologies, programmes, research and approaches that organisations can demonstrate and discuss.",
+      "Organisations have the opportunity to demonstrate their technologies, programmes, research and approaches, and discuss how they can be applied.",
   },
 ];
 
@@ -30,7 +30,7 @@ const FIVE_AREAS_GRID = [
     icon: "/images/solutions/sit1.png",
     title: "Education and Skills",
     description:
-      "Aligning education and skills with labour-market needs while expanding equitable access to STEM, digital and technical learning for girls and women.",
+      "Solutions that improve the relevance, accessibility and quality of education, training and skills development, including STEM, digital and technical learning.",
     href: "/solutions/education-and-skills",
     bgClass: "bg-[#FEF3DE]",
     borderClass: "border-[#F5A623]",
@@ -42,7 +42,7 @@ const FIVE_AREAS_GRID = [
     icon: "/images/solutions/sit2.png",
     title: "Jobs and Talent",
     description:
-      "Strengthening pathways into employment through internships, apprenticeships and decent work, while addressing barriers to women’s career progression.",
+      "Platforms, programmes and services that strengthen pathways into employment, including career guidance, recruitment, internships, apprenticeships and work-based learning.",
     href: "/solutions/jobs-and-talent",
     bgClass: "bg-[#DBE7FF]",
     borderClass: "border-[#3B82F6]",
@@ -54,7 +54,7 @@ const FIVE_AREAS_GRID = [
     icon: "/images/solutions/sit3.png",
     title: "AI and Technology",
     description:
-      "Exploring how AI and digital technologies can transform learning and careers while advancing women’s participation and addressing gender bias in technology.",
+      "AI, digital tools and emerging technologies that support learning, skills assessment, career development, workforce planning and productivity.",
     href: "/solutions/ai-and-tech",
     bgClass: "bg-[#EFE1F5]",
     borderClass: "border-[#7E228B]",
@@ -66,7 +66,7 @@ const FIVE_AREAS_GRID = [
     icon: "/images/solutions/sit5.png",
     title: "Enterprise and Innovation",
     description:
-      "Promoting entrepreneurship and innovation, with greater opportunities for women to access finance, markets, technology and business networks.",
+      "Solutions that support entrepreneurship, business development, innovation and access to finance, markets, technology and enterprise networks.",
     href: "/solutions/enterprise-and-innovation",
     bgClass: "bg-[#FCE0F5]",
     borderClass: "border-[#EB2FBD]",
@@ -78,9 +78,9 @@ const FIVE_AREAS_GRID = [
 const FIFTH_AREA = {
   num: "05",
   icon: "/images/solutions/sit4.png",
-  title: "University–industry Collaboration",
+  title: "University–Industry Collaboration",
   description:
-    "Building university–employer partnerships that expand equitable access to mentorship, internships, work-based learning and employment opportunities for women and young people.",
+    "Approaches and partnerships that strengthen collaboration between universities and employers through research, curriculum development, faculty engagement, internships and graduate recruitment.",
   href: "/solutions/university-industry-collab",
   bgClass: "bg-[#D8F3DA]",
   borderClass: "border-[#14A800]",
@@ -90,26 +90,30 @@ const FIFTH_AREA = {
 
 const WOMEN_INNOVATORS_LEFT = [
   {
-    title: "Women-led Start-ups",
-    subtitle: "Building solutions that work",
+    title: "Women-led Startups",
+    subtitle:
+      "Presenting solutions that address education, skills, employment and enterprise challenges.",
     image: "/images/solutions/pat.png",
   },
   {
     title: "Girls in STEM",
-    subtitle: "Opening doors to technical careers",
+    subtitle:
+      "Expanding access to science, technology, engineering and mathematics learning and careers.",
     image: "/images/solutions/pat1.png",
   },
 ];
 
 const WOMEN_INNOVATORS_RIGHT = [
   {
-    title: "Female Tech Founders",
-    subtitle: "Innovating in technology",
+    title: "Female Technology Founders",
+    subtitle:
+      "Showcasing women building and leading technology-driven solutions.",
     image: "/images/solutions/pat2.png",
   },
   {
-    title: "Skills, jobs & entrepreneurship",
-    subtitle: "Widening women’s access",
+    title: "Skills, Jobs and Entrepreneurship",
+    subtitle:
+      "Advancing women's participation in employment, business and economic life.",
     image: "/images/solutions/pat3.png",
   },
 ];
@@ -117,26 +121,26 @@ const WOMEN_INNOVATORS_RIGHT = [
 const VISITOR_STEPS = [
   {
     num: "1",
-    title: "Browse by area",
+    title: "Browse by Area",
     description:
-      "Start with the challenge you care about and see who is working on it.",
+      "Explore solutions based on the challenges and opportunities most relevant to your work.",
   },
   {
     num: "2",
     title: "Watch Demonstrations",
-    description: "See solutions in action, not only in slides.",
+    description: "See technologies, programmes and approaches in action.",
   },
   {
     num: "3",
     title: "Meet the Teams",
     description:
-      "Talk directly with the people who build and run each solution.",
+      "Speak directly with the people developing and delivering the solutions.",
   },
   {
     num: "4",
     title: "Start a Conversation",
     description:
-      "Find partners, pilots and follow-up with the institutions you meet.",
+      "Explore potential partnerships, institutional applications, pilots and other opportunities for collaboration.",
   },
 ];
 
@@ -145,18 +149,19 @@ const TAKE_PART_ROLES = [
     icon: "/images/solutions/mit1.png",
     title: "Showcase Exhibitor",
     description:
-      "Present your solution, programme or technology to the summit audience.",
-    badge: "Best for organizations with a solution to demonstrate",
+      "Present and demonstrate your organisation’s solution, programme, research or technology to the summit audience.",
+    badge: "Best suited to organisations with a relevant solution to showcase.",
     ctaLabel: "Apply to Exhibit",
     ctaHref: "/solutions/apply-to-exhibit",
     primary: true,
   },
   {
     icon: "/images/solutions/mit2.png",
-    title: "Showcase Mobilization Partner",
+    title: "Showcase Mobilisation Partner",
     description:
-      "Help identify and mobilise relevant organisations and innovators.",
-    badge: "Best for networks, associations and innovation hubs",
+      "Help identify and engage relevant startups, innovators, institutions and organisations to participate in the Showcase.",
+    badge:
+      "Best suited to networks, associations, accelerators and innovation hubs.",
     ctaLabel: "Make an Enquiry",
     ctaHref: "/partnerships/enquiry?category=solutions",
     primary: false,
@@ -165,8 +170,9 @@ const TAKE_PART_ROLES = [
     icon: "/images/solutions/mit3.png",
     title: "Showcase Infrastructure Partner",
     description:
-      "Support exhibition facilities, equipment and technical requirements.",
-    badge: "Best for technical, AV and connectivity providers",
+      "Support the facilities, equipment, connectivity and technical requirements needed to deliver the exhibition.",
+    badge:
+      "Best suited to technology, audiovisual, connectivity and exhibition service providers.",
     ctaLabel: "Make an Enquiry",
     ctaHref: "/partnerships/enquiry?category=solutions",
     primary: false,
@@ -178,34 +184,34 @@ const APPLY_STEPS = [
     num: "1",
     title: "Apply",
     description:
-      "Tell us about your organisation, your solution and what you would like to demonstrate.",
+      "Tell us about your organisation, the challenge your solution addresses and what you would like to present or demonstrate.",
   },
   {
     num: "2",
     title: "Review",
     description:
-      "The team reviews applications against the five areas.",
+      "The WDLA team reviews applications against the five areas of the Showcase.",
   },
   {
     num: "3",
     title: "Selection",
     description:
-      "Selected organisations are notified and receive participation details.",
+      "Selected organisations receive confirmation and further information about participation arrangements.",
   },
   {
     num: "4",
     title: "Showcase",
     description:
-      "Present and demonstrate your solution to the summit audience.",
+      "Present your solution, engage with summit participants and explore opportunities for collaboration.",
   },
 ];
 
 const STRONG_APPLICATION_POINTS = [
-  "Say which of the five areas your solution belongs in.",
-  "Describe the problem before the solution.",
-  "Share evidence or results, where you have them.",
-  "Be ready to demonstrate, not just describe.",
-  "Tell us what collaboration you are looking for.",
+  "Identify which of the five Showcase areas your solution addresses.",
+  "Explain the problem or need your solution is designed to address.",
+  "Describe how your solution works and who it serves.",
+  "Include evidence, results or examples of its application, where available.",
+  "Be prepared to demonstrate the solution and discuss potential collaboration.",
 ];
 
 export default function SolutionsShowcaseContent() {
@@ -238,17 +244,20 @@ export default function SolutionsShowcaseContent() {
         <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
           <div className="max-w-4xl">
             <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
-              Discover the <span className="text-[#F5A623]">Solutions</span> Shaping{" "}
-              <br className="hidden md:inline" />
-              Africa’s Education-to-Employment{" "}
-              <br className="hidden md:inline" />
-              Landscape.
+              Discover the <span className="text-[#F5A623]">solutions</span>{" "}
+              shaping Africa’s education-to-employment landscape.
             </h2>
 
-            <p className="text-base sm:text-lg lg:text-[19px] text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-2xl">
-              The Solutions Showcase is one curated exhibition inside the summit.
-              Organisations present practical solutions, grouped into five areas so visitors
-              can quickly find what matters to them.
+            <p className="text-base sm:text-lg lg:text-[19px] text-neutral-700 leading-relaxed font-normal mt-6 max-w-2xl">
+              The WDLA Solutions Showcase is a curated exhibition within the
+              summit, bringing together organisations to present technologies,
+              programmes, research and practical approaches addressing
+              education, skills, employment and enterprise challenges.
+            </p>
+            <p className="text-base sm:text-lg lg:text-[19px] text-neutral-700 leading-relaxed font-normal mt-4 mb-8 max-w-2xl">
+              Solutions are organised into five areas, making it easier for
+              visitors to explore relevant innovations, meet the teams behind
+              them and identify opportunities for collaboration.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -317,11 +326,14 @@ export default function SolutionsShowcaseContent() {
               BROWSE THE SHOWCASE
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight mb-4">
-              <span className="text-[#F5A623]">Five</span> areas, One floor.
+              <span className="text-[#F5A623]">Five</span> areas, one floor.
             </h2>
             <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
-              We particularly encourage applications from women-led startups, female technology
-              founders, organisations advancing girls’ participation in STEM.
+              The Showcase welcomes organisations with relevant solutions across
+              five areas. We particularly encourage applications from women-led
+              startups, female technology founders and organisations advancing
+              girls’ participation in STEM and women’s access to skills,
+              employment and enterprise opportunities.
             </p>
           </div>
 
@@ -417,28 +429,26 @@ export default function SolutionsShowcaseContent() {
             {/* Left Column: Heading, Copy & Apply to Exhibit CTA */}
             <div className="lg:col-span-6">
               <h2 className="text-3xl sm:text-5xl lg:text-[50px] font-bold text-neutral-950 leading-[1.1] tracking-tight mb-6 max-w-xl">
-                Where <span className="text-[#F599D3]">women innovators</span> shape Africa&apos;s
-                workforce
+                <span className="text-[#F599D3]">Women Innovators</span> and
+                Inclusive Workforce Opportunities
               </h2>
               <div className="space-y-5 text-base sm:text-lg text-neutral-700 leading-[1.65] font-normal max-w-xl mb-8">
                 <p>
-                  The WDLA Solutions Showcase highlights innovative solutions in education,
-                  skills, employment, and enterprise across Africa. We especially welcome{" "}
-                  <strong className="font-semibold text-neutral-900">
-                    women-led startups, female tech founders
-                  </strong>
-                  , and innovators advancing{" "}
-                  <strong className="font-semibold text-neutral-900">
-                    girls&apos; participation in STEM
-                  </strong>{" "}
-                  and{" "}
-                  <strong className="font-semibold text-neutral-900">
-                    women&apos;s access to skills, jobs, and entrepreneurship.
-                  </strong>
+                  WDLA welcomes women-led startups, female technology founders
+                  and organisations expanding girls’ participation in STEM and
+                  women&apos;s access to skills, employment and
+                  entrepreneurship.
                 </p>
                 <p>
-                  The Showcase increases visibility for women innovators and strengthens
-                  Africa&apos;s education-to-employment ecosystem.
+                  The Showcase will provide an opportunity for these
+                  organisations to present their work, reach potential partners
+                  and engage with universities, employers, investors and other
+                  ecosystem stakeholders.
+                </p>
+                <p>
+                  Gender equality and women&apos;s economic participation are
+                  important considerations across all five areas of the
+                  Showcase, not a separate theme.
                 </p>
               </div>
               <Link
@@ -520,7 +530,7 @@ export default function SolutionsShowcaseContent() {
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.08] tracking-tight">
               <span className="text-[#F5A623]">What</span> can you do at <br />
-              the showcase
+              the Showcase?
             </h2>
           </div>
 
@@ -559,12 +569,15 @@ export default function SolutionsShowcaseContent() {
               TAKE PART
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight mb-4">
-              Three <span className="text-[#F5A623]">ways</span> to be in <br />
+              Three <span className="text-[#F5A623]">ways</span> to be involved
+              in <br />
               the Showcase
             </h2>
             <p className="text-neutral-700 text-base sm:text-lg leading-relaxed font-normal max-w-2xl">
-              These are roles, not separate showcases. Exhibitors present solutions. The two
-              partner roles help the Showcase happen.
+              These are different ways to contribute to one exhibition.
+              Exhibitors present solutions, while partner organisations help
+              mobilise participation or provide the infrastructure needed to
+              deliver the Showcase.
             </p>
           </div>
 
@@ -653,8 +666,9 @@ export default function SolutionsShowcaseContent() {
           </div>
 
           <p className="text-xs text-neutral-400">
-            Deadlines will be announced when applications open. Submitting an application does
-            not automatically guarantee selection.
+            Application deadlines and participation details will be communicated
+            when applications open. Submitting an application does not guarantee
+            selection.
           </p>
         </div>
       </section>
@@ -672,8 +686,8 @@ export default function SolutionsShowcaseContent() {
                 BEFORE YOU APPLY
               </p>
               <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight">
-                What a <span className="text-[#F5A623]">strong</span> <br />
-                application looks like
+                What makes a <span className="text-[#F5A623]">strong</span>{" "}
+                application?
               </h2>
             </div>
 
@@ -700,10 +714,12 @@ export default function SolutionsShowcaseContent() {
         {/* Bottom Part: Show what works CTA */}
         <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 py-20 sm:py-24 text-center">
           <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.1] tracking-tight mb-4">
-            Show what <span className="text-[#F5A623]">works</span>
+            Show What <span className="text-[#F5A623]">Works</span>
           </h2>
           <p className="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9 font-normal">
-            Apply to present your solution to employers, institutions and funders.
+            Present your solution to universities, employers, policymakers,
+            technology leaders and other stakeholders shaping Africa’s
+            education-to-employment landscape.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -719,6 +735,11 @@ export default function SolutionsShowcaseContent() {
               Partner With Us
             </Link>
           </div>
+          <p className="mt-10 mx-auto max-w-3xl text-sm leading-relaxed text-neutral-300">
+            WDLA is committed to advancing inclusive education-to-employment
+            pathways and expanding equitable opportunities for women and men,
+            girls and boys across Africa’s changing workforce.
+          </p>
         </div>
       </section>
     </>

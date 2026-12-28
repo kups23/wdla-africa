@@ -1,3 +1,9 @@
+import ParticipantFields from "@/components/ParticipantFields";
+import {
+  emptyParticipant,
+  displayName,
+  participantFields,
+} from "@/lib/participant";
 import { addLabels, type EntryDirectory } from "@/lib/admin/model";
 import SpeakersContent from "@/components/speakers/SpeakersContent";
 import ApplyToExhibitContent from "@/components/solutions/ApplyToExhibitContent";
@@ -22,6 +28,7 @@ export default function AddEntry({
   saved: (result: SubmitSiteFormResponse) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+
   const [saving, setSaving] = useState(false);
   const registration = directory === "registrations";
   useEffect(() => {
@@ -107,6 +114,7 @@ function Subscription({
   submit: StaffSubmit;
   saving: boolean;
 }) {
+  const [person, setPerson] = useState(emptyParticipant);
   const [error, setError] = useState("");
   return (
     <form
@@ -119,6 +127,7 @@ function Subscription({
         ).trim();
         try {
           await submit({
+            senderName: displayName(person),
             formType:
               directory === "newsletter"
                 ? "newsletter-subscribe"
@@ -126,6 +135,7 @@ function Subscription({
             senderEmail,
             agreedToTerms: true,
             fields: [
+              ...participantFields(person),
               { label: "Email Address", value: senderEmail },
               {
                 label: "Subscription Source",
@@ -138,6 +148,7 @@ function Subscription({
         }
       }}
     >
+      <ParticipantFields value={person} onChange={setPerson} />
       <label className="block">
         Email address
         <input

@@ -33,16 +33,29 @@ export default function PartnershipIntro() {
           {/* Left Column: Heading, Copy, CTA Buttons */}
           <div className="lg:col-span-6 relative z-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
-              <span className="text-[#F5A623]">Partner</span> With Us to <br />
-              Advance Africa’s <br />
-              Education-to-Employment <br />
-              Agenda.
+              <span className="text-[#F5A623]">Partner</span> With Us to Advance
+              Africa’s Education-to-Employment Agenda
             </h2>
 
-            <p className="text-base sm:text-lg lg:text-[19px] text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-xl">
-              The summit welcomes different forms of partnership, not only financial sponsorship.
-              Bring your research, networks, technology, venue or voice.
-            </p>
+            <div className="mt-6 mb-9 space-y-4 text-lg leading-relaxed text-neutral-700">
+              <p>
+                Workforce Deal Lab Africa brings together universities,
+                employers, government, technology companies, innovators and
+                development partners to address challenges across education,
+                skills and employment.
+              </p>
+              <p>
+                We welcome organisations that want to contribute their
+                expertise, research, technology, networks, resources or
+                platforms to help make the summit meaningful and advance
+                collaboration beyond the event.
+              </p>
+              <p>
+                Partnership is not limited to financial sponsorship. We are
+                interested in contributions that bring practical value to the
+                summit and its wider objectives.
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">
               <Link
@@ -56,7 +69,7 @@ export default function PartnershipIntro() {
                 href="#categories"
                 className="bg-transparent border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg transition-all inline-flex items-center gap-2"
               >
-                Explore the Categories
+                Explore Partnership Opportunities
                 <ArrowDown className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -80,7 +93,7 @@ export default function PartnershipIntro() {
               {/* Floating White Partnership At A Glance Card overlapping bottom-left of image */}
               <div className="relative sm:absolute sm:left-0 sm:bottom-0 -mt-12 sm:mt-0 mx-auto sm:mx-0 w-full max-w-[345px] bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.14)] border border-neutral-200/90 z-20">
                 <p className="text-xs font-bold text-[#0B1F33] uppercase tracking-[0.1em] mb-5">
-                  Partnership at a glance
+                  Partnership at a Glance
                 </p>
 
                 <div className="space-y-4">
@@ -91,9 +104,11 @@ export default function PartnershipIntro() {
                     </div>
                     <div>
                       <h3 className="text-sm sm:text-[15px] font-bold text-[#0B1F33] leading-snug">
-                        Nine Categories
+                        Nine Partnership Areas
                       </h3>
-                      <p className="text-xs text-[#2C4257] mt-0.5">Choose where you fit</p>
+                      <p className="text-xs text-[#2C4257]">
+                        Different ways for organisations to contribute.
+                      </p>
                     </div>
                   </div>
 
@@ -104,10 +119,11 @@ export default function PartnershipIntro() {
                     </div>
                     <div>
                       <h3 className="text-sm sm:text-[15px] font-bold text-[#0B1F33] leading-snug">
-                        Partner Recognition
+                        Contribution-Based Recognition
                       </h3>
                       <p className="text-xs text-[#2C4257] mt-0.5">
-                        Recognition that reflects contribution
+                        Recognition reflects the nature and scope of each agreed
+                        contribution.
                       </p>
                     </div>
                   </div>
@@ -119,10 +135,12 @@ export default function PartnershipIntro() {
                     </div>
                     <div>
                       <h3 className="text-sm sm:text-[15px] font-bold text-[#0B1F33] leading-snug">
-                        No sponsorship tiers
+                        No Fixed Sponsorship Tiers
                       </h3>
                       <p className="text-xs text-[#2C4257] mt-0.5">
-                        No gold, silver or platinum tiers
+                        Partnerships are developed around shared objectives and
+                        agreed contributions, not Gold, Silver or Platinum
+                        packages.
                       </p>
                     </div>
                   </div>

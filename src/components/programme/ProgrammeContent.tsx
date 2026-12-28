@@ -1,105 +1,102 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCheck } from "lucide-react";
-import AgendaSection from "@/components/AgendaSection";
 
 const PROGRAMME_DAYS_OVERVIEW = [
   {
-    dayTag: "DAY 1 · WED 19 MAY",
+    dayTag: "DAY 1 · WEDNESDAY 19 MAY",
     title: "Understanding the Challenge",
     subtitle: "Aligning Education, Skills and Labour-Market Demand",
     description:
-      "Set out the education-to-employment gap, the evidence behind it and what employers and institutions say they need.",
+      "The opening day will examine the challenges affecting the transition from education and training into employment and enterprise. Discussions will bring together evidence, employer perspectives and institutional experience to identify shared priorities.",
+    bullets: [
+      "Opening address and leadership dialogue",
+      "Discussions on skills development and employer demand",
+      "Perspectives on education, training and labour-market trends",
+      "University and employer perspectives on graduate transitions",
+      "Day 1 synthesis and priorities",
+    ],
     accentBorder: "border-t-[#8EB7AA]",
-    bullets: [
-      "Opening dialogue and keynotes",
-      "Panels on skills and employer demand",
-      "Expert discussions on labour-market trends",
-    ],
   },
   {
-    dayTag: "DAY 2 · THU 20 MAY",
+    dayTag: "DAY 2 · THURSDAY 20 MAY",
     title: "Advancing Solutions and Partnerships",
-    subtitle: "Innovation, Industry Collaboration and Investment",
+    subtitle: "Innovation, Technology and Industry Collaboration",
     description:
-      "Move from diagnosis to response: practical solutions, technology and the partnerships and investment that sustain them.",
-    accentBorder: "border-t-[#F5A623]",
+      "Day 2 moves from understanding the challenges to exploring practical responses. Participants will examine how institutions, businesses and innovators can work together to improve education, skills development and access to employment.",
     bullets: [
-      "Conversations on AI, technology and innovation",
-      "Solutions Showcase presentations and demonstrations",
-      "Industry collaboration and investment discussions",
+      "Leadership conversations on AI, technology and the future of work",
+      "Solutions Showcase demonstrations and presentations",
+      "Discussions on enterprise, innovation and workforce development",
+      "University–industry partnership opportunities",
+      "Conversations on investment and scaling effective solutions",
     ],
+    accentBorder: "border-t-[#F5A623]",
   },
   {
-    dayTag: "DAY 3 · FRI 21 MAY",
+    dayTag: "DAY 3 · FRIDAY 21 MAY",
     title: "Partner Labs",
-    subtitle: "Turning Shared Priorities into Collective Action",
+    subtitle: "Turning Shared Priorities into Practical Collaboration",
     description:
-      "Bring selected institutions together in facilitated working sessions to agree practical next steps.",
-    accentBorder: "border-t-[#1E4D7B]",
+      "The final day focuses on facilitated working sessions that bring institutions together with potential solution partners. The objective is to identify opportunities, develop practical next steps and advance collaborations that can continue beyond the summit.",
     bullets: [
-      "Facilitated Partner Labs working sessions",
-      "Shared priorities and collaboration opportunities",
-      "Commitments, follow-through and closing",
+      "Facilitated Partner Labs",
+      "Institutional and industry collaboration discussions",
+      "Identification of shared priorities and potential commitments",
+      "Agreed next steps and follow-through",
+      "Closing reflections",
     ],
+    accentBorder: "border-t-[#1E4D7B]",
   },
 ];
 
-const SIX_THEMES = [
+const PROGRAMME_THEMES = [
   {
     icon: "/images/program/ic.png",
-    title: "Education-to-Employment Transitions",
+    title: "Education and Skills",
     description:
-      "How learners move from education and training into work, entrepreneurship and economic participation.",
+      "How education and training can respond to changing workforce needs and prepare people for meaningful participation in the economy.",
     bgClass: "bg-[#FEF3DE]",
     borderClass: "border-[#F5A623]",
   },
   {
     icon: "/images/program/ic1.png",
-    title: "Skills Development and Employer Demand",
+    title: "Jobs and Talent",
     description:
-      "Aligning what is taught and trained with what employers need now and next.",
+      "Strengthening pathways into employment through career guidance, work readiness, internships, apprenticeships and employer engagement.",
     bgClass: "bg-[#DBE7FF]",
     borderClass: "border-[#3B82F6]",
   },
   {
     icon: "/images/program/ic2.png",
-    title: "AI, Technology and the Future of Work",
+    title: "AI and Technology",
     description:
-      "What AI, automation and digital transformation mean for jobs, skills and the responsible use of technology.",
+      "Understanding how AI and digital technologies are changing learning, skills development, recruitment and the future of work.",
     bgClass: "bg-[#EFE1F5]",
     borderClass: "border-[#7E228B]",
   },
   {
     icon: "/images/program/ic3.png",
-    title: "University–Industry Collaboration",
+    title: "Enterprise and Innovation",
     description:
-      "Practical models for institutions and employers to design, teach and hire together.",
+      "Exploring entrepreneurship, innovation and enterprise development as drivers of economic participation and job creation.",
     bgClass: "bg-[#E7F6EA]",
     borderClass: "border-[#14A800]",
   },
   {
     icon: "/images/program/ic4.png",
-    title: "Youth Employment and Enterprise",
+    title: "University–Industry Collaboration",
     description:
-      "Routes into work and enterprise for young people and emerging professionals.",
+      "Building stronger relationships between education institutions and employers through research, curriculum development, work-based learning and recruitment.",
     bgClass: "bg-[#FDF0FA]",
     borderClass: "border-[#EB2FBD]",
-  },
-  {
-    icon: "/images/program/ic5.png",
-    title: "Workforce Policy, Research and Investment",
-    description:
-      "The policy settings, evidence and investment that sustain workforce progress.",
-    bgClass: "bg-[#EFE1F5]",
-    borderClass: "border-[#7E228B]",
   },
 ];
 
 export default function ProgrammeContent() {
   return (
     <>
-      {/* 2. Intro Section: Three days. One shared agenda. + pr.png + overlapping card + rings */}
+      {/* 2. Intro Section: Three days. One shared agenda. + pr.png + rings */}
       <section className="relative bg-white py-24 sm:py-32 overflow-hidden">
         {/* Bottom-Left Decorative Ring */}
         <div className="absolute -left-20 sm:-left-28 lg:-left-36 -bottom-20 sm:-bottom-24 lg:-bottom-28 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0">
@@ -129,12 +126,23 @@ export default function ProgrammeContent() {
             <div className="lg:col-span-6">
               <h2 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
                 Three days. One <br />
-                shared <Link href="/#programme" className="text-[#F5A623] hover:underline">agenda.</Link>
+                shared{" "}
+                <Link
+                  href="/#programme"
+                  className="text-[#F5A623] hover:underline"
+                >
+                  agenda.
+                </Link>
               </h2>
 
-              <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 mb-10 max-w-xl">
-                Understand the challenge, advance solutions and partnerships, then turn
-                shared priorities into collective action.
+              <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 mb-4 max-w-xl">
+                Understand the challenges shaping Africa’s
+                education-to-employment landscape, explore practical solutions
+                and partnerships, and turn shared priorities into collective
+                action.
+              </p>
+              <p className="mb-8 text-base font-bold text-[#0B1F33] sm:text-lg">
+                19–21 May 2027 | Nairobi, Kenya
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -142,21 +150,21 @@ export default function ProgrammeContent() {
                   href="/register-interest"
                   className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center gap-2.5 transition-all shadow-md"
                 >
-                  <span>Register Interest</span>
+                  <span>Register Your Interest</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="/#programme"
+                  href="#programme-overview"
                   className="bg-white border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white font-semibold text-xs uppercase tracking-[0.1em] px-7 py-4 rounded-lg inline-flex items-center transition-all"
                 >
-                  View the Agenda
+                  Explore the Three-Day Programme
                 </Link>
               </div>
             </div>
 
-            {/* Right Column: pr.png + Floating White Card Overlapping Bottom-Left */}
+            {/* Right Column: pr.png */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[560px] pb-4 sm:pb-8">
+              <div className="relative w-full max-w-[560px]">
                 <div className="relative w-[300px] sm:w-[355px] lg:w-[375px] aspect-[395/593] mx-auto sm:mr-0 sm:ml-auto rounded-2xl overflow-hidden shadow-lg">
                   <Image
                     src="/images/program/pr.png"
@@ -165,48 +173,6 @@ export default function ProgrammeContent() {
                     className="object-cover object-center"
                     sizes="(max-width: 640px) 300px, 375px"
                   />
-                </div>
-
-                {/* Floating Card */}
-                <div className="relative sm:absolute sm:left-0 sm:bottom-0 -mt-12 sm:mt-0 mx-auto sm:mx-0 w-full max-w-[380px] bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.14)] border border-neutral-200/90 z-20">
-                  <p className="text-xs font-semibold text-[#F5A623] mb-5">
-                    Proposed · 19–21 May 2027 · Nairobi
-                  </p>
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        1
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Understanding the Challenge
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">Day 1</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        2
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Advancing Solutions and Partnerships
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">Day 2</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        3
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Partner Labs
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">Day 3</p>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -229,8 +195,9 @@ export default function ProgrammeContent() {
               purposes
             </h2>
             <p className="text-neutral-300 text-base sm:text-lg leading-relaxed font-normal">
-              Each day has its own theme. The detailed agenda is published as sessions are
-              confirmed.
+              Each day builds on the conversations and outcomes of the previous
+              one. The detailed agenda, including session times and speakers,
+              will be updated as programme arrangements are confirmed.
             </p>
           </div>
 
@@ -272,7 +239,7 @@ export default function ProgrammeContent() {
         </div>
       </section>
 
-      {/* 4. THEMES: Six themes run through every day (2 rows x 3 cards + bottom-left & bottom-right rings) */}
+      {/* 4. Programme themes */}
       <section className="relative bg-white py-20 sm:py-28 overflow-hidden">
         {/* Bottom-Left Ring */}
         <div className="absolute -left-24 sm:-left-32 -bottom-24 sm:-bottom-28 w-[420px] sm:w-[540px] h-[300px] sm:h-[380px] pointer-events-none select-none opacity-85 z-0">
@@ -299,16 +266,20 @@ export default function ProgrammeContent() {
         <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
           <div className="max-w-3xl mb-12 sm:mb-14">
             <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.2em] mb-3">
-              THEMES
+              PROGRAMME THEMES
             </p>
             <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-neutral-900 leading-[1.08] tracking-tight">
-              <span className="text-[#F5A623]">Six themes</span> run through every <br />
-              day
+              <span className="text-[#F5A623]">Five areas</span> shape the
+              conversation
             </h2>
+            <p className="mt-5 text-lg leading-relaxed text-neutral-700">
+              The programme will explore five connected areas that influence the
+              relationship between education, skills and employment.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SIX_THEMES.map((theme) => (
+            {PROGRAMME_THEMES.map((theme) => (
               <div
                 key={theme.title}
                 className={`${theme.bgClass} ${theme.borderClass} border rounded-[20px] p-7 sm:p-8 min-h-[245px] flex flex-col justify-start`}
@@ -330,35 +301,68 @@ export default function ProgrammeContent() {
                 </p>
               </div>
             ))}
+            <p className="rounded-[20px] bg-[#0B1F33] p-8 text-lg leading-relaxed text-white flex items-center border-t-4 border-[#F5A623]">
+              Cross-cutting discussions will also consider workforce policy,
+              research, investment, inclusion and the broader economic context.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 5. Shared Three Days. One Shared Agenda Section (same as homepage with Programme buttons) */}
-      <AgendaSection
-        primaryLabel="Download the Programme"
-        primaryHref="#hold-your-place"
-        secondaryLabel="Add to Calendar"
-        secondaryHref="/register-interest"
-      />
+      <section className="bg-[#F4F1EA] px-6 py-20 sm:py-24 lg:px-12">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-neutral-600">
+            The Programme
+          </p>
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Explore the <span className="text-[#F5A623]">sessions</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-neutral-700">
+            The detailed programme will be published as sessions, contributors
+            and timings are confirmed. It will include leadership dialogues,
+            keynotes, panel discussions, practical sessions, Solutions Showcase
+            demonstrations and Partner Labs.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm font-bold">
+            <Link
+              href="/#programme"
+              className="rounded-lg bg-[#0B1F33] px-6 py-4 text-white hover:bg-[#1E4D7B]"
+            >
+              View the Detailed Programme
+            </Link>
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Workforce%20Deal%20Lab%20Africa&dates=20270519/20270522&location=Nairobi%2C%20Kenya&details=https%3A%2F%2Fwdlafrica.org%2Fprogramme"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#0B1F33] px-6 py-4 hover:bg-white"
+            >
+              Add to Google Calendar
+            </a>
+          </div>
+          <a href="/wdla-2027.ics" download className="mt-5 inline-block text-sm underline underline-offset-4">
+            Download calendar file for Outlook or Apple Calendar (.ics)
+          </a>
+        </div>
+      </section>
 
-      {/* 6. Hold your Place CTA */}
+      {/* 6. Hold Your Place CTA */}
       <section
         id="hold-your-place"
         className="bg-[#0B1F33] text-white py-20 sm:py-24 text-center border-b border-white/15"
       >
         <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12">
           <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.1] tracking-tight mb-4">
-            <span className="text-[#F5A623]">Hold</span> your Place
+            <span className="text-[#F5A623]">Hold</span> Your Place
           </h2>
           <p className="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9 font-normal">
-            Register your interest to receive the full agenda as it is confirmed.
+            Register your interest to receive programme announcements, speaker
+            updates and information about attending Workforce Deal Lab Africa.
           </p>
           <Link
             href="/register-interest"
             className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-8 py-4 rounded-lg inline-flex items-center transition-all shadow-md"
           >
-            Register Interest
+            Register Your Interest
           </Link>
         </div>
       </section>

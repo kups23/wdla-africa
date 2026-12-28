@@ -34,19 +34,29 @@ export default function PartnershipRecognition() {
               Partner recognition
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
-              <span className="text-[#F5A623]">Recognition</span> that reflects contribution.
+              <span className="text-[#F5A623]">Recognition</span> that reflects
+              contribution.
             </h2>
           </div>
 
           {/* Right Column: Paragraphs */}
           <div className="lg:col-span-7 relative z-10 max-w-2xl">
             <p className="text-neutral-900 text-lg sm:text-xl lg:text-[22px] leading-relaxed font-normal mb-8">
-              Recognition will reflect the nature and extent of each partner’s agreed contribution.
-              We do not use Gold, Silver and Bronze sponsorship tiers.
+              WDLA recognises partners according to the nature and extent of
+              their agreed contribution. Recognition may include appropriate
+              visibility across summit communications, programme materials, the
+              website, event activities and other agreed engagement
+              opportunities.
             </p>
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed font-normal">
-              Only organisations that have formally agreed to participate and approved the use of
-              their name and logo will be listed as partners.
+              The form of recognition will be discussed and agreed with each
+              partner. We do not use standard Gold, Silver or Platinum
+              sponsorship tiers.
+            </p>
+            <p className="mt-5 text-neutral-600 text-lg">
+              Only organisations that have formally agreed to participate and
+              approved the use of their name and logo will be presented as WDLA
+              partners.
             </p>
           </div>
         </div>
