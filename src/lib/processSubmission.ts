@@ -1,3 +1,4 @@
+import { COUNTRIES } from "@/data/countries";
 import { organisationTypes } from "@/lib/participant";
 import { formDirectories, type EntryDirectory } from "@/lib/admin/model";
 import { exportBatches } from "@/lib/admin/automaticExports";
@@ -22,6 +23,58 @@ import {
   renderRegisterInterestUserEmail,
 } from "@/lib/email/templates";
 
+const requiredFields: Partial<Record<FormType, string[]>> = {
+  "register-interest": ["Stakeholder Category", "Areas of Interest"],
+  contact: ["Message"],
+  "speaker-interest": [
+    "Role",
+    "Speaker Category",
+    "Proposed Topic / Contribution",
+  ],
+  "speaker-nomination": [
+    "Nominee's First Name",
+    "Nominee's Last Name",
+    "Speaker Category",
+    "Proposed Topic or Contribution",
+  ],
+  "partnership-enquiry": [
+    "Partnership Interest",
+    "Proposed Contribution",
+    "Discuss Opportunity with Team",
+    "Contribution Type",
+    "Summit Area",
+    "Stakeholders",
+  ],
+  "sponsorship-enquiry": [
+    "Sponsorship Type",
+    "Area of Support",
+  ],
+  volunteer: [
+    "Age Range",
+    "Current Status",
+    "Area of Interest",
+    "Previous Event Experience",
+    "Motivation",
+    "Availability",
+    "Relevant Skills",
+    "Preparation Availability",
+    "Days and Times",
+  ],
+  "apply-to-exhibit": [
+    "Showcase Title",
+    "Product / Solution Description",
+    "Solution Area",
+    "Requires Physical Exhibition Space",
+    "Interested in Product Demonstration",
+    "Problem Addressed",
+    "Solution Stage",
+    "Implementation",
+    "Evidence",
+    "Demonstration",
+    "Technical Requirements",
+    "Partnership Opportunities",
+  ],
+};
 const MAX_FIELDS = 40;
 const MAX_FIELD_VALUE_LENGTH = 5000;
 const MAX_LABEL_LENGTH = 140;
@@ -199,20 +252,21 @@ export async function processSubmission(
     const organisation = field("Organisation Name"),
       organisationType = field("Organisation Type");
     const footerSignup = !staff && body.formType === "newsletter-subscribe";
+    const required = requiredFields[body.formType] ?? [];
     if (
       !footerSignup &&
       (!firstName ||
         !lastName ||
+        !organisation ||
         !organisationTypes.includes(organisationType) ||
-        (!organisation && organisationType !== "Private Individual") ||
-        (nomination &&
-          (!field("Nominee's First Name") || !field("Nominee's Last Name"))) ||
-        (body.formType === "speaker-interest" &&
-          (!organisation ||
-            !field("Role") ||
-            !field("Speaker Category") ||
-            field("Speaker Category") === "Not specified" ||
-            !field("Proposed Topic / Contribution"))))
+        !COUNTRIES.some(
+          (c) => c.name.toLowerCase() === field("Country").toLowerCase(),
+        ) ||
+        (nomination && !isValidEmail(field("Nominee's Email Address"))) ||
+        required.some(
+          (label) => !field(label) || field(label) === "Not specified",
+        ) ||
+        !["Yes", "No"].includes(field("Receive WDLA Updates")))
     ) {
       return NextResponse.json(
         { ok: false, error: "Complete all required fields." },
@@ -244,33 +298,7 @@ export async function processSubmission(
     if (staff) {
       const subscription =
         staff.directory === "newsletter" || staff.directory === "insights";
-      const requiredByDirectory: Partial<Record<EntryDirectory, string[]>> = {
-        registrations: ["Stakeholder Category", "Country"],
-        partnerships: [
-          "Job Title",
-          "Phone Number",
-          "Country",
-
-          "Partnership Interest",
-        ],
-
-        "speaker-nominations": ["Nominee's Email Address"],
-        exhibitors: ["Showcase Title"],
-
-        contact: ["Message"],
-      };
-      const required = requiredByDirectory[staff.directory] ?? [];
-      if (
-        (subscription ? body.agreedToTerms !== true : !senderName) ||
-        (staff.directory === "speaker-nominations" &&
-          !isValidEmail(
-            fields.find((f) => f.label === "Nominee's Email Address")?.value ??
-              "",
-          )) ||
-        required.some(
-          (label) => !fields.some((f) => f.label === label && f.value.trim()),
-        )
-      ) {
+      if (subscription && body.agreedToTerms !== true) {
         return NextResponse.json(
           { ok: false, error: "Complete all required fields." },
           { status: 400 },
@@ -298,11 +326,12 @@ export async function processSubmission(
       console.error("CSV export pending for", payload.formType),
     );
 
-    // If user explicitly submits a subscription or registration form, clear any prior unsubscribe flag
+    // Only explicit opt-in can reverse an earlier unsubscribe.
     if (
-      payload.formType === "register-interest" ||
-      payload.formType === "insights-subscribe" ||
-      payload.formType === "newsletter-subscribe"
+      (footerSignup || field("Receive WDLA Updates") === "Yes") &&
+      (payload.formType === "register-interest" ||
+        payload.formType === "insights-subscribe" ||
+        payload.formType === "newsletter-subscribe")
     ) {
       await removeUnsubscribe(senderEmail, payload.formType).catch(() => {
         console.error(

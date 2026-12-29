@@ -1,5 +1,6 @@
 "use client";
 
+import UpdatesPreference from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -21,29 +22,31 @@ import {
 } from "@/lib/submitForm";
 
 const SPONSORSHIP_TYPES = [
-  "Headline / Lead Sponsorship",
-  "Financial Sponsorship",
-  "Programme / Track Sponsorship",
-  "Technology & Digital Support",
-  "In-Kind Contribution",
-  "Youth & Delegate Scholarship Sponsorship",
-  "Custom Sponsorship Package",
+  "Financial contribution",
+  "Technology or digital infrastructure",
+  "Venue, hospitality or transport",
+  "Programme or session support",
+  "Delegate participation or access support",
+  "Solutions Showcase support",
+  "Communications and media support",
+  "Other in-kind contribution",
 ];
 
 const SUPPORT_AREAS = [
-  "Main Conference Plenary",
-  "Partner Labs",
+  "Main Conference",
   "Solutions Showcase",
-  "Delegate & Youth Participation",
-  "Networking & Hospitality",
-  "Research & Post-Summit Publications",
-  "Overall Summit Delivery",
+  "Partner Labs",
+  "Delegate participation",
+  "Wider summit operations",
+  "Post-summit engagement",
 ];
 
 const GOOD_TO_KNOW_ITEMS = [
-  "Sponsorship includes financial, technology and in-kind contributions.",
-  "Recognition reflects your agreed contribution.",
-  "Only confirmed partners are listed on the site.",
+  "Sponsorship may involve financial, technology, programme or in-kind contributions.",
+  "The nature of each contribution and the associated recognition will be agreed with the WDLA team.",
+  "WDLA does not automatically assign standard Gold, Silver or Platinum sponsorship tiers.",
+  "Only formally confirmed partners will be presented as WDLA sponsors or partners.",
+  "Submitting an enquiry does not constitute a confirmed sponsorship arrangement.",
 ];
 
 export default function SponsorshipFormSection({
@@ -64,7 +67,7 @@ export default function SponsorshipFormSection({
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     COUNTRIES[0],
   );
-  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryQuery, setCountryQuery] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
@@ -72,7 +75,7 @@ export default function SponsorshipFormSection({
   const [supportArea, setSupportArea] = useState("");
   const [interestSummary, setInterestSummary] = useState("");
   const [agreedTerms, setAgreedTerms] = useState(false);
-  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -107,6 +110,14 @@ export default function SponsorshipFormSection({
     e.preventDefault();
     if (!gender || !agreedTerms || isSubmitting) return;
 
+    if (
+      !COUNTRIES.some(
+        (c) => c.name.toLowerCase() === countryQuery.trim().toLowerCase(),
+      )
+    ) {
+      setSubmitError("Choose a country from the list.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -132,14 +143,14 @@ export default function SponsorshipFormSection({
           },
           {
             label: "Country",
-            value: countryQuery.trim() || selectedCountry.name,
+            value: countryQuery.trim(),
           },
           { label: "Sponsorship Type", value: sponsorshipType },
           { label: "Area of Support", value: supportArea },
           { label: "Sponsorship Summary", value: interestSummary.trim() },
           {
             label: "Receive WDLA Updates",
-            value: receiveUpdates ? "Yes" : "No",
+            value: receiveUpdates,
           },
         ],
       });
@@ -158,6 +169,12 @@ export default function SponsorshipFormSection({
 
   const entryForm = (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        Sponsorship Enquiry Form
+      </h3>
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        About You and Your Organisation
+      </h3>
       <div className="text-white">
         <ParticipantFields value={person} onChange={setPerson} />
       </div>
@@ -168,7 +185,7 @@ export default function SponsorshipFormSection({
             htmlFor="sponsorship-website"
             className="block text-sm font-medium text-white mb-2"
           >
-            Website
+            Website (optional)
           </label>
           <input
             id="sponsorship-website"
@@ -186,12 +203,11 @@ export default function SponsorshipFormSection({
             htmlFor="sponsorship-job"
             className="block text-sm font-medium text-white mb-2"
           >
-            Job title
+            Job title (optional)
           </label>
           <input
             id="sponsorship-job"
             type="text"
-            required
             value={jobTitle}
             onChange={(e) => setJobTitle(e.target.value)}
             className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
@@ -206,7 +222,7 @@ export default function SponsorshipFormSection({
             htmlFor="sponsorship-email"
             className="block text-sm font-medium text-white mb-2"
           >
-            Email address
+            Email address *
           </label>
           <input
             id="sponsorship-email"
@@ -272,7 +288,6 @@ export default function SponsorshipFormSection({
             <input
               id="sponsorship-phone"
               type="tel"
-              required
               placeholder="800-0000-000"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
@@ -298,7 +313,7 @@ export default function SponsorshipFormSection({
             htmlFor="sponsorship-country"
             className="block text-sm font-medium text-white mb-2"
           >
-            Country
+            Country *
           </label>
           <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
             <button
@@ -311,7 +326,7 @@ export default function SponsorshipFormSection({
               aria-label="Toggle country list"
             >
               <span className="text-base leading-none">
-                {selectedCountry.flag}
+                {countryQuery ? selectedCountry.flag : "🌐"}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
             </button>
@@ -351,13 +366,14 @@ export default function SponsorshipFormSection({
         </div>
       </div>
 
-      {/* Row 5: What type of sponsorship are you interested in? */}
+      <h3 className="text-xl font-bold text-[#F5A623]">Sponsorship Interest</h3>
+      {/* Row 5: What type of support would your organisation like to explore? */}
       <div>
         <label
           htmlFor="sponsorship-type"
           className="block text-sm font-medium text-white mb-2"
         >
-          What type of sponsorship are you interested in?
+          What type of support would your organisation like to explore? *
         </label>
         <div className="relative">
           <select
@@ -382,13 +398,13 @@ export default function SponsorshipFormSection({
         </div>
       </div>
 
-      {/* Row 6: Which areas would you like to support? */}
+      {/* Row 6: Which areas of WDLA would you be interested in supporting? */}
       <div>
         <label
           htmlFor="sponsorship-area"
           className="block text-sm font-medium text-white mb-2"
         >
-          Which areas would you like to support?
+          Which areas of WDLA would you be interested in supporting? *
         </label>
         <div className="relative">
           <select
@@ -413,13 +429,16 @@ export default function SponsorshipFormSection({
         </div>
       </div>
 
-      {/* Row 7: Briefly tell us about your interest */}
+      <h3 className="text-xl font-bold text-[#F5A623]">Tell Us More</h3>
+      {/* Row 7: Briefly describe your organisation&apos;s interest, the contribution you would like to explore and any particular objectives you would like to achieve through the arrangement. */}
       <div>
         <label
           htmlFor="sponsorship-interest"
           className="block text-sm font-medium text-white mb-2"
         >
-          Briefly tell us about your interest
+          Briefly describe your organisation&apos;s interest, the contribution
+          you would like to explore and any particular objectives you would like
+          to achieve through the arrangement. (optional)
         </label>
         <textarea
           id="sponsorship-interest"
@@ -464,20 +483,16 @@ export default function SponsorshipFormSection({
             . I understand how my information will be collected and used to
             process this submission.
           </span>
+          *
         </label>
 
-        <label className="flex items-start gap-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={receiveUpdates}
-            onChange={(e) => setReceiveUpdates(e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+        <div className="text-white">
+          <UpdatesPreference
+            staff={!!onStaffSubmit}
+            value={receiveUpdates}
+            onChange={setReceiveUpdates}
           />
-          <span className="text-sm text-white/90 leading-relaxed">
-            I will also like to receive updates, news and future opportunities
-            from Workforce Deal Lab Africa (optional).
-          </span>
-        </label>
+        </div>
       </div>
 
       {submitError && (
@@ -503,7 +518,7 @@ export default function SponsorshipFormSection({
             </>
           ) : (
             <>
-              <span>SUBMIT</span>
+              <span>Submit Sponsorship Enquiry</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}

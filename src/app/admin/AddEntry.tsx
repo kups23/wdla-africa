@@ -1,3 +1,6 @@
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -136,6 +139,7 @@ function Subscription({
             agreedToTerms: true,
             fields: [
               ...participantFields(person),
+              updatesField(e.currentTarget),
               { label: "Email Address", value: senderEmail },
               {
                 label: "Subscription Source",
@@ -148,9 +152,12 @@ function Subscription({
         }
       }}
     >
-      <ParticipantFields value={person} onChange={setPerson} />
+      <ParticipantFields withCountry value={person} onChange={setPerson} />
+      <div className="mt-4">
+        <UpdatesPreference staff />
+      </div>
       <label className="block">
-        Email address
+        Email address *
         <input
           className="block w-full bg-white text-black rounded-lg p-3 mt-2"
           type="email"
@@ -160,7 +167,7 @@ function Subscription({
       </label>
       <label className="block">
         <input type="checkbox" required /> This person explicitly requested this
-        subscription, including resubscription if previously unsubscribed.
+        subscription, including resubscription if previously unsubscribed. *
       </label>
       {error && <p role="alert">{error}</p>}
       <button

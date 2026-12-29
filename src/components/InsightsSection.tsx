@@ -1,5 +1,8 @@
 "use client";
 
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -33,6 +36,7 @@ export default function InsightsSection() {
         sourcePath: "/",
         fields: [
           ...participantFields(person),
+          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           {
             label: "Subscription Source",
@@ -125,7 +129,14 @@ export default function InsightsSection() {
               ) : (
                 <form onSubmit={handleSubscribe} className="space-y-4 min-w-0">
                   <div className="text-neutral-900">
-                    <ParticipantFields value={person} onChange={setPerson} />
+                    <ParticipantFields
+                      withCountry
+                      value={person}
+                      onChange={setPerson}
+                    />
+                    <div className="mt-4">
+                      <UpdatesPreference />
+                    </div>
                   </div>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <input
@@ -133,7 +144,7 @@ export default function InsightsSection() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@company.com"
+                      placeholder="Email address *"
                       aria-label="Email address"
                       className="flex-1 bg-white border border-[#0B1F33]/65 text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-3.5 text-sm outline-none focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 transition-all"
                     />

@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  ApplicationQuestion,
+  collectAnswers,
+} from "@/components/ApplicationQuestion";
+import { Feature, Highlights } from "@/components/SummitFeatures";
+import UpdatesPreference from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -20,10 +26,12 @@ import {
 } from "@/lib/submitForm";
 
 const WHAT_WE_LOOK_FOR = [
-  "Practical experience of education-to-employment challenges",
-  "Evidence, data or results you can share",
-  "Insight that is useful to other institutions",
-  "A perspective that adds to the six themes",
+  "Relevance to one or more of the five Showcase areas.",
+  "A clearly identified education, skills, employment or enterprise challenge.",
+  "Practical value for universities, employers, learners or other stakeholders.",
+  "Evidence of implementation, results or potential for application, where available.",
+  "Readiness to present or demonstrate the solution.",
+  "We welcome early-stage innovations as well as established solutions. Applicants should be able to explain what they are developing and the problem they are working to address.",
 ];
 
 const SHOWCASE_AREAS = [
@@ -51,7 +59,7 @@ export default function ApplyToExhibitContent({
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     COUNTRIES[0],
   );
-  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryQuery, setCountryQuery] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
@@ -65,7 +73,7 @@ export default function ApplyToExhibitContent({
     null,
   );
   const [agreedTerms, setAgreedTerms] = useState(false);
-  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -113,6 +121,18 @@ export default function ApplyToExhibitContent({
     e.preventDefault();
     if (!email.trim() || !gender || !agreedTerms || isSubmitting) return;
 
+    if (
+      !COUNTRIES.some(
+        (c) => c.name.toLowerCase() === countryQuery.trim().toLowerCase(),
+      )
+    ) {
+      setSubmitError("Choose a country from the list.");
+      return;
+    }
+    if (!needsPhysicalSpace || !interestedInDemo) {
+      setSubmitError("Please answer all Yes/No questions.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -125,6 +145,7 @@ export default function ApplyToExhibitContent({
         gender,
         agreedToTerms: agreedTerms,
         fields: [
+          ...collectAnswers(e.currentTarget),
           ...participantFields(person),
           { label: "Website", value: website.trim() },
           { label: "Gender", value: gender },
@@ -137,7 +158,7 @@ export default function ApplyToExhibitContent({
           },
           {
             label: "Country",
-            value: countryQuery.trim() || selectedCountry.name,
+            value: countryQuery.trim(),
           },
           { label: "Showcase Title", value: showcaseTitle.trim() },
           {
@@ -155,7 +176,7 @@ export default function ApplyToExhibitContent({
           },
           {
             label: "Receive WDLA Updates",
-            value: receiveUpdates ? "Yes" : "No",
+            value: receiveUpdates,
           },
         ],
       });
@@ -174,22 +195,21 @@ export default function ApplyToExhibitContent({
 
   const entryForm = (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        About Your Organisation
+      </h3>
       <div className="text-white">
         <ParticipantFields value={person} onChange={setPerson} />
       </div>
       {/* Part 1: Your Organization */}
       <div className="space-y-5">
-        <p className="text-xs font-bold text-[#F5A623] tracking-wide">
-          Your Organization
-        </p>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label
               htmlFor="exhibit-website"
               className="block text-sm font-medium text-white mb-2"
             >
-              Website
+              Website (optional)
             </label>
             <input
               id="exhibit-website"
@@ -207,7 +227,7 @@ export default function ApplyToExhibitContent({
               htmlFor="exhibit-email"
               className="block text-sm font-medium text-white mb-2"
             >
-              Email address
+              Email address *
             </label>
             <input
               id="exhibit-email"
@@ -275,7 +295,6 @@ export default function ApplyToExhibitContent({
               <input
                 id="exhibit-phone"
                 type="tel"
-                required
                 placeholder="800-0000-000"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
@@ -301,7 +320,7 @@ export default function ApplyToExhibitContent({
               htmlFor="exhibit-country"
               className="block text-sm font-medium text-white mb-2"
             >
-              Country
+              Country *
             </label>
             <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
               <button
@@ -314,7 +333,7 @@ export default function ApplyToExhibitContent({
                 aria-label="Toggle country list"
               >
                 <span className="text-base leading-none">
-                  {selectedCountry.flag}
+                  {countryQuery ? selectedCountry.flag : "🌐"}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
               </button>
@@ -355,19 +374,20 @@ export default function ApplyToExhibitContent({
         </div>
       </div>
 
-      {/* Part 2: Your Showcase */}
+      <ApplicationQuestion name="Job Title" required={false} />
+      {/* Part 2: About Your Solution */}
       <div className="space-y-5 pt-2">
-        <p className="text-xs font-bold text-[#F5A623] tracking-wide">
-          Your Showcase
-        </p>
+        <h3 className="text-xl font-bold text-[#F5A623]">
+          About Your Solution
+        </h3>
 
-        {/* Row 5: What would you like to showcase? */}
+        {/* Row 5: Name of product, programme or solution */}
         <div>
           <label
             htmlFor="exhibit-showcase-title"
             className="block text-sm font-medium text-white mb-2"
           >
-            What would you like to showcase?
+            Name of product, programme or solution *
           </label>
           <input
             id="exhibit-showcase-title"
@@ -379,30 +399,32 @@ export default function ApplyToExhibitContent({
           />
         </div>
 
-        {/* Row 6: Briefly describe your product, solution or initiative */}
+        <ApplicationQuestion name="Problem Addressed" />
+        {/* Row 6: How does the solution work, and who does it serve? */}
         <div>
           <label
             htmlFor="exhibit-product-desc"
             className="block text-sm font-medium text-white mb-2"
           >
-            Briefly describe your product, solution or initiative
+            How does the solution work, and who does it serve? *
           </label>
           <textarea
             id="exhibit-product-desc"
             rows={5}
+            required
             value={productDescription}
             onChange={(e) => setProductDescription(e.target.value)}
             className="w-full rounded-xl bg-white px-4 py-3.5 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
           />
         </div>
 
-        {/* Row 7: Which area does your solution address? */}
+        {/* Row 7: Which of the five Showcase areas does it address? */}
         <div>
           <label
             htmlFor="exhibit-area"
             className="block text-sm font-medium text-white mb-2"
           >
-            Which area does your solution address?
+            Which of the five Showcase areas does it address? *
           </label>
           <div className="relative">
             <select
@@ -427,10 +449,17 @@ export default function ApplyToExhibitContent({
           </div>
         </div>
 
+        <ApplicationQuestion name="Solution Stage" />
+        <ApplicationQuestion name="Implementation" />
+        <ApplicationQuestion name="Evidence" />
+        <ApplicationQuestion name="Demonstration" />
+        <h3 className="text-xl font-bold text-[#F5A623]">
+          Exhibition Requirements
+        </h3>
         {/* Row 8: Would you require a physical exhibition space? (YES / NO) */}
         <div>
           <p className="block text-sm font-medium text-white mb-2.5">
-            Would you require a physical exhibition space?
+            Would you require a physical exhibition space? *
           </p>
           <div className="grid grid-cols-2 gap-3">
             <button
@@ -458,10 +487,10 @@ export default function ApplyToExhibitContent({
           </div>
         </div>
 
-        {/* Row 9: Would you be interested in delivering a product demonstration? (YES / NO) */}
+        {/* Row 9: Would you be interested in delivering a demonstration? (YES / NO) */}
         <div>
           <p className="block text-sm font-medium text-white mb-2.5">
-            Would you be interested in delivering a product demonstration?
+            Would you be interested in delivering a demonstration? *
           </p>
           <div className="grid grid-cols-2 gap-3">
             <button
@@ -490,6 +519,11 @@ export default function ApplyToExhibitContent({
         </div>
       </div>
 
+      <ApplicationQuestion name="Technical Requirements" />
+      <ApplicationQuestion
+        name="Partnership Opportunities"
+        options={["Yes", "No", "Unsure"]}
+      />
       {/* Checkboxes with properly separated words & Deal Lab spacing */}
       <div className="space-y-4 pt-1">
         <label className="flex items-start gap-3.5 cursor-pointer select-none">
@@ -524,20 +558,16 @@ export default function ApplyToExhibitContent({
             . I understand how my information will be collected and used to
             process this submission.
           </span>
+          *
         </label>
 
-        <label className="flex items-start gap-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={receiveUpdates}
-            onChange={(e) => setReceiveUpdates(e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+        <div className="text-white">
+          <UpdatesPreference
+            staff={!!onStaffSubmit}
+            value={receiveUpdates}
+            onChange={setReceiveUpdates}
           />
-          <span className="text-sm text-white/95 leading-relaxed">
-            I will also like to receive updates, news and future opportunities
-            from Workforce Deal Lab Africa (optional).
-          </span>
-        </label>
+        </div>
       </div>
 
       {submitError && (
@@ -563,7 +593,7 @@ export default function ApplyToExhibitContent({
             </>
           ) : (
             <>
-              <span>SUBMIT</span>
+              <span>Submit Application</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
@@ -575,130 +605,59 @@ export default function ApplyToExhibitContent({
   return (
     <>
       {/* 2. Intro Section with rings + la.png + WHAT HAPPENS NEXT card */}
-      <section className="relative bg-white py-24 sm:py-32 overflow-hidden">
-        {/* Bottom-Left Decorative Ring */}
-        <div className="absolute -left-20 sm:-left-28 lg:-left-36 -bottom-20 sm:-bottom-24 lg:-bottom-28 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Bottom Left"
-            width={620}
-            height={430}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        {/* Top-Right Decorative Ring */}
-        <div className="absolute -right-24 sm:-right-32 lg:-right-36 -top-20 sm:-top-24 lg:-top-28 w-[460px] sm:w-[560px] lg:w-[640px] h-[340px] sm:h-[420px] lg:h-[460px] pointer-events-none select-none opacity-85 z-0 rotate-180">
-          <Image
-            src="/images/about/aboutring.png"
-            alt="Decorative Ring Top Right"
-            width={640}
-            height={460}
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-6">
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold text-neutral-900 leading-[1.12] tracking-tight">
-                <span className="text-[#F5A623]">
-                  Have a Solution to Share?
-                </span>{" "}
-                Exhibit at <br />
-                Workforce Deal Lab Africa 2027.
-              </h2>
-              <div className="space-y-4 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal mt-6 max-w-xl">
-                <p>
-                  Are you building an EdTech product, AI application, digital
-                  learning platform, recruitment solution or technology that can
-                  improve education, skills development or employment?
-                </p>
-                <p>
-                  We are inviting startups and innovators from across Africa to
-                  express interest in exhibiting at the Workforce Deal Lab
-                  Africa Solutions Showcase in Nairobi, 19–21 May 2027.
-                </p>
-                <p>
-                  We are looking to feature 20+ startups developing practical
-                  solutions for universities, employers, learners and the wider
-                  workforce ecosystem.
-                </p>
-                <p>
-                  Showcase what you are building, meet potential institutional
-                  and business partners, and explore opportunities to take your
-                  solution further.
-                </p>
-              </div>
-            </div>
-
-            {/* Right Column: Arched semi-circle la.png with WHAT HAPPENS NEXT card inside bottom */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[430px] sm:max-w-[460px] min-h-[520px] sm:min-h-[580px] rounded-t-full rounded-b-[24px] overflow-hidden shadow-xl flex flex-col justify-end p-5 sm:p-6">
-                <Image
-                  src="/images/program/la.png"
-                  alt="Apply to Exhibit"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, 460px"
-                />
-
-                {/* White Card Inside Bottom of Arched Image */}
-                <div className="relative z-10 w-full bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.18)] border border-neutral-200/80">
-                  <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.1em] mb-5">
-                    WHAT HAPPENS NEXT
-                  </p>
-
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        1
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Submit your application
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          About 10 minutes
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        2
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Confirmation email
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          Sent straight away
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                        3
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-950 leading-snug">
-                          Review
-                        </h3>
-                        <p className="text-xs text-neutral-500 mt-0.5">
-                          Against the five areas
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Feature
+        label={"Apply to Exhibit"}
+        title={"Have a solution to share? Bring it to WDLA 2027."}
+      >
+        <p className="mt-5 text-lg leading-relaxed opacity-90">
+          Are you developing a product, programme, platform, service or
+          practical approach that can improve education, skills development,
+          employment or enterprise?
+        </p>
+        <p className="mt-5 text-lg leading-relaxed opacity-90">
+          Workforce Deal Lab Africa invites startups, technology companies,
+          education institutions, training providers, employers and innovators
+          from across Africa to apply to exhibit at the Solutions Showcase in
+          Nairobi, 19–21 May 2027.
+        </p>
+        <p className="mt-5 text-lg leading-relaxed opacity-90">
+          We aim to feature 20+ organisations presenting practical solutions for
+          universities, employers, learners and the wider workforce ecosystem.
+        </p>
+        <p className="mt-5 text-lg leading-relaxed opacity-90">
+          Show what you are building, meet potential institutional and business
+          partners, and explore opportunities for collaboration.
+        </p>
+        <h3 className="mt-12 text-2xl font-bold">What Happens Next</h3>
+        <Highlights
+          items={[
+            {
+              title: "Submit Your Application",
+              description:
+                "Tell us about your organisation and the solution you would like to present.",
+            },
+            {
+              title: "Application Confirmation",
+              description:
+                "You will receive confirmation that your application has been submitted.",
+            },
+            {
+              title: "Review and Selection",
+              description:
+                "The WDLA team will assess applications based on relevance to the five Showcase areas, the value of the solution and its potential contribution to the summit.",
+            },
+            {
+              title: "Participation Details",
+              description:
+                "Selected organisations will receive information about exhibition arrangements, demonstrations and participation requirements.",
+            },
+          ]}
+        />
+        <p className="mt-5 text-lg leading-relaxed opacity-90">
+          Submitting an application does not guarantee selection or exhibition
+          space.
+        </p>
+      </Feature>
 
       {/* 3. Application Form Section (di.png background + frosted glass form + What we look for) */}
       <section className="relative w-full py-20 sm:py-28 overflow-hidden">
@@ -732,6 +691,9 @@ export default function ApplyToExhibitContent({
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-6">
                 What we look for
               </h3>
+              <p className="mb-4 text-white">
+                Applications will be assessed on:
+              </p>
               <ul className="space-y-4">
                 {WHAT_WE_LOOK_FOR.map((item) => (
                   <li key={item} className="flex items-start gap-3.5">

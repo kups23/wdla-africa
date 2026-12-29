@@ -1,5 +1,8 @@
 "use client";
 
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -32,6 +35,7 @@ export default function InsightsSubscribe() {
         sourcePath: "/insights",
         fields: [
           ...participantFields(person),
+          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           { label: "Subscription Source", value: "Insights & News Page" },
         ],
@@ -89,13 +93,20 @@ export default function InsightsSubscribe() {
             ) : (
               <form onSubmit={handleSubmit} className="w-full space-y-4">
                 <div className="text-white">
-                  <ParticipantFields value={person} onChange={setPerson} />
+                  <ParticipantFields
+                    withCountry
+                    value={person}
+                    onChange={setPerson}
+                  />
+                  <div className="mt-4">
+                    <UpdatesPreference />
+                  </div>
                 </div>
                 <label
                   htmlFor="insights-email"
                   className="block text-sm font-medium text-white mb-2.5"
                 >
-                  Email Address
+                  Email Address *
                 </label>
                 <div className="flex items-center gap-3">
                   <input

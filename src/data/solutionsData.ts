@@ -39,34 +39,6 @@ export interface DirectorySolution {
   href: string;
 }
 
-export interface FitCard {
-  icon: string;
-  title: string;
-  description: string;
-}
-
-export interface CategoryPageConfig {
-  slug: SolutionsCategorySlug;
-  metaTitle: string;
-  metaDescription: string;
-  heroTitleLines: string[];
-  breadcrumbLabel: string;
-  heroImage: string;
-  introHeadingBefore?: string;
-  introHeadingGold: string;
-  introHeadingAfter?: string;
-  introHeadingLines?: Array<{
-    segments: Array<{ text: string; gold?: boolean }>;
-  }>;
-  introCopy: string;
-  problemCopy: string;
-  fitCards: [FitCard, FitCard, FitCard];
-  questions: [string, string, string];
-  directoryKey: DirectoryCategoryKey;
-  /** Jobs and Talent places Directory before Before You Apply, followed by HR + Present your Solution */
-  directoryBeforeQuestions?: boolean;
-}
-
 export const SOLUTIONS_MENU_ITEMS: SolutionsMenuItem[] = [
   {
     label: "AI and Tech",
@@ -118,8 +90,7 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
     initials: "KS",
     name: "Kijani Skills Lab",
     locationStage: "Kenya · Early implementation",
-    description:
-      "Short, job-ready courses co-designed with local employers.",
+    description: "Short, job-ready courses co-designed with local employers.",
     categoryKey: "education-and-skills",
     categoryBadge: "EDUCATION",
     areaPillLabel: "Education and Skills",
@@ -154,7 +125,8 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "TVET colleges struggle to scale hands-on digital learning and track practical mastery across campuses.",
     solution:
       "A blended learning platform combining offline-ready modules, instructor toolkits and employer-aligned assessments.",
-    whoItServes: "TVET colleges, technical instructors and vocational students.",
+    whoItServes:
+      "TVET colleges, technical instructors and vocational students.",
     evidence: "Results appear here when the organisation provides them.",
     collaboration:
       "Seeking TVET networks, curriculum bodies and industry sponsors to expand regional deployment.",
@@ -165,8 +137,7 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
     initials: "KS",
     name: "KayAdams Studio",
     locationStage: "South Africa · Prototype or Pilot",
-    description:
-      "Short, job-ready courses co-designed with local employers.",
+    description: "Short, job-ready courses co-designed with local employers.",
     categoryKey: "university-industry-collab",
     categoryBadge: "UNIVERSITY-INDUSTRY",
     areaPillLabel: "University–industry Collaboration",
@@ -178,7 +149,8 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "Universities and local employers rarely have a shared studio model to co-create applied learning projects.",
     solution:
       "Joint university–employer studio sprints where students solve real industry briefs with practitioner mentorship.",
-    whoItServes: "University faculties, final-year students and regional employers.",
+    whoItServes:
+      "University faculties, final-year students and regional employers.",
     evidence: "Results appear here when the organisation provides them.",
     collaboration:
       "Looking for partner universities and host employers to pilot joint studio cohorts.",
@@ -202,7 +174,8 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
       "First-time jobseekers often lack access to personalised career coaching, CV guidance and interview preparation.",
     solution:
       "A responsible AI career coach providing structured CV reviews, mock interviews and tailored job-readiness feedback.",
-    whoItServes: "University graduates, first-time jobseekers and career centres.",
+    whoItServes:
+      "University graduates, first-time jobseekers and career centres.",
     evidence: "Results appear here when the organisation provides them.",
     collaboration:
       "Looking for university career centres and youth employment programmes to integrate the tool.",
@@ -213,8 +186,7 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
     initials: "VN",
     name: "Vianney Placement Network",
     locationStage: "Ghana · Prototype or pilot",
-    description:
-      "Paid placements linking universities and growing employers.",
+    description: "Paid placements linking universities and growing employers.",
     categoryKey: "university-industry-collab",
     categoryBadge: "UNIVERSITY-INDUSTRY",
     areaPillLabel: "University–industry Collaboration",
@@ -237,8 +209,7 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
     initials: "DV",
     name: "Dan Ventures",
     locationStage: "Zambia · Early Implementation",
-    description:
-      "Short, job-ready courses co-designed with local employers.",
+    description: "Short, job-ready courses co-designed with local employers.",
     categoryKey: "enterprise-and-innovation",
     categoryBadge: "ENTERPRISE",
     areaPillLabel: "Enterprise and Innovation",
@@ -258,273 +229,231 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
   },
 ];
 
-export const SOLUTIONS_CATEGORIES: Record<
-  SolutionsCategorySlug,
-  CategoryPageConfig
-> = {
+export const SOLUTIONS_CATEGORIES = {
   "ai-and-tech": {
     slug: "ai-and-tech",
-    metaTitle: "AI and Technology | Solutions Showcase | Workforce Deal Lab Africa",
-    metaDescription:
-      "Technologies and tools applied to learning, skills and workforce challenges across Africa.",
+    heroImage: "/images/solutions/aiandtech.png",
     heroTitleLines: ["AI and Technology"],
     breadcrumbLabel: "AI and Technology",
-    heroImage: "/images/solutions/aiandtech.png",
-    introHeadingGold: "Technologies",
-    introHeadingLines: [
-      {
-        segments: [
-          { text: "Technologies", gold: true },
-          { text: " and tools applied to" },
-        ],
-      },
-      {
-        segments: [{ text: "learning, skills and workforce" }],
-      },
-      {
-        segments: [{ text: "challenges." }],
-      },
-    ],
+    metaTitle:
+      "AI and Technology | Solutions Showcase | Workforce Deal Lab Africa",
+    metaDescription:
+      "Technology and tools transforming learning, skills and work.",
     introCopy:
-      "AI and digital tools are changing which skills matter and how people find work, but responsible, practical applications are still emerging.",
+      "Artificial intelligence and digital technologies are changing how people learn, develop skills, find work and perform their jobs. This category highlights practical technologies that can help individuals, education institutions and employers respond to these changes.",
+    challenge: "Moving from technological potential to practical application.",
     problemCopy:
-      "AI and digital tools are changing which skills matter and how people find work, but responsible, practical applications are still emerging.",
+      "Many organisations are exploring AI and digital tools, but questions remain about their relevance, accessibility, responsible use and ability to address real education and workforce needs.",
     fitCards: [
       {
-        icon: "/images/solutions/fit1.png",
-        title: "Responsible AI",
+        title: "Artificial Intelligence Applications",
         description:
-          "Tools that connect people’s skills to real opportunities.",
+          "AI tools supporting learning, assessment, career guidance, skills development, recruitment and workforce management.",
       },
       {
-        icon: "/images/solutions/fit2.png",
-        title: "Workforce Analytics",
+        title: "Digital Infrastructure and Platforms",
         description:
-          "Data tools that show where labour-market demand is moving.",
+          "Cloud services, digital learning environments, connectivity and platforms that support education institutions and workforce development.",
       },
       {
-        icon: "/images/solutions/fit3.png",
-        title: "Skills Matching",
+        title: "Workforce Data and Analytics",
         description:
-          "Tools that connect people’s skills to real opportunities.",
+          "Tools that generate insights into labour-market trends, skills gaps, workforce planning and changing employer demand.",
       },
     ],
     questions: [
-      "Where does AI genuinely help learners and employers?",
-      "How are risks such as bias and privacy managed?",
-      "What infrastructure does a solution need to work at scale?",
+      "Where can AI and digital technologies make a meaningful difference to education and employment?",
+      "How are privacy, bias, accessibility and responsible AI use being addressed?",
+      "What infrastructure, skills and institutional support are needed to adopt these technologies effectively?",
     ],
-    directoryKey: "ai-and-tech",
+    browse:
+      "Explore organisations presenting technologies and digital solutions relevant to education, skills and employment.",
+    invitation:
+      "We welcome technology companies, startups, research teams and innovators developing practical applications for education institutions, employers and the wider workforce.",
   },
-
   "education-and-skills": {
     slug: "education-and-skills",
+    heroImage: "/images/solutions/educationandskills.png",
+    heroTitleLines: ["Education and Skills"],
+    breadcrumbLabel: "Education and Skills",
     metaTitle:
       "Education and Skills | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
-      "Programmes, platforms and approaches that build job-relevant skills across Africa.",
-    heroTitleLines: ["Education and Skills"],
-    breadcrumbLabel: "Education and Skills",
-    heroImage: "/images/solutions/educationandskills.png",
-    introHeadingGold: "Programmes",
-    introHeadingLines: [
-      {
-        segments: [
-          { text: "Programmes", gold: true },
-          { text: ", platforms and" },
-        ],
-      },
-      {
-        segments: [{ text: "approaches that build job-relevant skills." }],
-      },
-    ],
+      "Programmes and platforms that prepare people for changing workforce needs.",
     introCopy:
-      "Many learners finish education or training without the skills employers are hiring for, and many institutions lack structured, day-to-day links with employers.",
+      "Education and training must equip learners with knowledge, practical skills and experience that remain relevant as industries and occupations evolve. This category highlights approaches that improve the quality, relevance and accessibility of education and skills development.",
+    challenge: "Making education and training relevant to the world of work.",
     problemCopy:
-      "Many learners finish education or training without the skills employers are hiring for, and many institutions lack structured, day-to-day links with employers.",
+      "Many learners complete education or training without the practical skills and experience employers expect. Education institutions also need stronger relationships with employers to keep programmes responsive to changing workforce requirements.",
     fitCards: [
       {
-        icon: "/images/solutions/fit1.png",
-        title: "Skills Programme",
+        title: "Skills Development Programmes",
         description:
-          "Training linked to roles employers are hiring for, including TVET and short-course models.",
+          "Technical, vocational, professional and digital skills programmes linked to occupational and industry requirements.",
       },
       {
-        icon: "/images/solutions/fit2.png",
-        title: "Learning Platforms",
+        title: "Learning Platforms and Education Technology",
         description:
-          "Digital and blended tools that widen access and track progress.",
+          "Digital and blended learning solutions that improve access, teaching, assessment and learner progression.",
       },
       {
-        icon: "/images/solutions/fit3.png",
-        title: "Work-based Learning",
+        title: "Work-Based Learning",
         description:
-          "Apprenticeships, internships and placements that build experience.",
+          "Internships, apprenticeships, workplace learning and other approaches that give learners practical experience.",
       },
     ],
     questions: [
-      "Which approaches measurably improve job readiness?",
-      "How do institutions work with employers in practice?",
-      "What has worked across more than one country?",
+      "Which education and training approaches improve job readiness and employment outcomes?",
+      "How can institutions work with employers to keep curricula and training relevant?",
+      "How can quality learning and skills development reach more learners across different contexts?",
     ],
-    directoryKey: "education-and-skills",
+    browse:
+      "Explore programmes, platforms and approaches supporting education and skills development.",
+    invitation:
+      "We welcome education institutions, training providers, EdTech companies, skills development organisations and innovators with approaches that strengthen learning and workforce readiness.",
   },
-
   "enterprise-and-innovation": {
     slug: "enterprise-and-innovation",
+    heroImage: "/images/solutions/en.png",
+    heroTitleLines: ["Enterprise and Innovation"],
+    breadcrumbLabel: "Enterprise and Innovation",
     metaTitle:
       "Enterprise and Innovation | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
-      "Approaches that support entrepreneurship, enterprise growth and new markets across Africa.",
-    heroTitleLines: ["Enterprise and Innovation"],
-    breadcrumbLabel: "Enterprise and Innovation",
-    heroImage: "/images/solutions/en.png",
-    introHeadingGold: "entrepreneurship",
-    introHeadingLines: [
-      {
-        segments: [
-          { text: "Approaches that support " },
-          { text: "entrepreneurship", gold: true },
-          { text: "," },
-        ],
-      },
-      {
-        segments: [{ text: "enterprise growth and new markets." }],
-      },
-    ],
+      "Solutions that support entrepreneurship, enterprise growth and job creation.",
     introCopy:
-      "For many young people, work means building something. Enterprise needs training, finance, networks and access to markets.",
+      "Entrepreneurship and enterprise development are important pathways to economic participation and employment. This category highlights programmes, services and innovations that help people start businesses, grow enterprises and access the resources needed to succeed.",
+    challenge: "Helping enterprises move from ideas to sustainable businesses.",
     problemCopy:
-      "For many young people, work means building something. Enterprise needs training, finance, networks and access to markets.",
+      "Starting and growing a business requires more than an idea. Entrepreneurs need relevant skills, mentorship, finance, networks, technology and access to markets. Stronger support systems can help enterprises grow and create opportunities for others.",
     fitCards: [
       {
-        icon: "/images/solutions/fit1.png",
-        title: "Entrepreneurship Support",
-        description: "Training, mentoring and access to networks.",
+        title: "Entrepreneurship and Business Development",
+        description:
+          "Programmes offering business training, mentoring, technical assistance and support for entrepreneurs.",
       },
       {
-        icon: "/images/solutions/fit2.png",
-        title: "Enterprise Finance",
-        description: "Funding models for young and small businesses.",
+        title: "Enterprise Finance and Market Access",
+        description:
+          "Approaches that improve access to finance, investment, customers, supply chains and business opportunities.",
       },
       {
-        icon: "/images/solutions/fit3.png",
-        title: "Incubators and accelerators",
-        description: "Programmes that help ventures grow.",
+        title: "Incubation and Innovation Support",
+        description:
+          "Incubators, accelerators, innovation hubs and programmes that help new ventures develop, test and grow their solutions.",
       },
     ],
     questions: [
-      "What helps young entrepreneurs survive the first years?",
-      "How can finance reach people who need it?",
-      "How do enterprises create jobs for others?",
+      "What support helps entrepreneurs establish and grow sustainable businesses?",
+      "How can early-stage and growing enterprises access finance, markets and relevant expertise?",
+      "How can entrepreneurship and innovation contribute to job creation and local economic development?",
     ],
-    directoryKey: "enterprise-and-innovation",
+    browse:
+      "Explore organisations supporting entrepreneurship, innovation and enterprise development.",
+    invitation:
+      "We welcome startups, incubators, accelerators, enterprise support organisations, financial institutions and innovators contributing to business development and job creation.",
   },
-
   "jobs-and-talent": {
     slug: "jobs-and-talent",
+    heroImage: "/images/solutions/jobandtalent.png",
+    heroTitleLines: ["Jobs and Talent"],
+    breadcrumbLabel: "Jobs and Talent",
     metaTitle:
       "Jobs and Talent | Solutions Showcase | Workforce Deal Lab Africa",
     metaDescription:
-      "Solutions that connect people and employers to talent across Africa.",
-    heroTitleLines: ["Jobs and Talent"],
-    breadcrumbLabel: "Jobs and Talent",
-    heroImage: "/images/solutions/jobandtalent.png",
-    introHeadingGold: "talent.",
-    introHeadingLines: [
-      {
-        segments: [{ text: "Solutions that connect people" }],
-      },
-      {
-        segments: [
-          { text: "and employers to " },
-          { text: "talent.", gold: true },
-        ],
-      },
-    ],
+      "Solutions that strengthen pathways between people and employment.",
     introCopy:
-      "Employers struggle to find and assess the right people while jobseekers struggle to find credible opportunities and show what they can do.",
+      "Employers need effective ways to identify, assess and recruit people, while jobseekers need credible opportunities and ways to demonstrate their skills and experience. This category highlights solutions that improve recruitment, career development and access to employment.",
+    challenge:
+      "Improving how people find work and employers find the right skills.",
     problemCopy:
-      "Employers struggle to find and assess the right people while jobseekers struggle to find credible opportunities and show what they can do.",
+      "The transition from education into employment can be difficult. Employers face challenges identifying suitable candidates, while jobseekers often lack access to reliable opportunities, relevant career guidance and ways to demonstrate their capabilities.",
     fitCards: [
       {
-        icon: "/images/solutions/fit1.png",
-        title: "Employer tools",
+        title: "Recruitment and Employer Tools",
         description:
-          "Sourcing, assessment and onboarding that work for real hiring teams.",
+          "Platforms and services supporting candidate sourcing, skills assessment, recruitment, onboarding and workforce planning.",
       },
       {
-        icon: "/images/solutions/fit2.png",
-        title: "Placement models",
+        title: "Career Development and Placement",
         description:
-          "Graduate pathways, internships and apprenticeships.",
+          "Career guidance, job-matching services, graduate placement, internships, apprenticeships and employment programmes.",
       },
       {
-        icon: "/images/solutions/fit3.png",
-        title: "Credentials",
+        title: "Skills Recognition and Credentials",
         description:
-          "Ways to recognise and verify skills and experience.",
+          "Digital credentials, skills verification, competency assessments and approaches that help employers recognise practical capabilities.",
       },
     ],
     questions: [
-      "How do employers find talent they can trust?",
-      "How can young people evidence their skills?",
-      "How can young people evidence their skills?",
+      "How can employers identify, assess and recruit people with the skills they need?",
+      "How can jobseekers demonstrate their skills and access credible employment opportunities?",
+      "How can employers and institutions improve the quality and accessibility of entry-level jobs, internships and apprenticeships?",
     ],
-    directoryKey: "jobs-and-talent",
-    directoryBeforeQuestions: true,
+    browse:
+      "Explore platforms, programmes and services supporting recruitment, career development and employment.",
+    invitation:
+      "We welcome recruitment platforms, employers, HR technology companies, career services, job placement organisations and innovators improving access to employment.",
   },
-
   "university-industry-collab": {
     slug: "university-industry-collab",
-    metaTitle:
-      "University-Industry Collaboration | Solutions Showcase | Workforce Deal Lab Africa",
-    metaDescription:
-      "Models that help universities and employers design, teach and hire together.",
-    heroTitleLines: ["University-industry", "collaboration"],
-    breadcrumbLabel: "University–industry collaboration",
     heroImage: "/images/solutions/university-industry.png",
-    introHeadingGold: "together.",
-    introHeadingLines: [
-      {
-        segments: [{ text: "Models that help universities and" }],
-      },
-      {
-        segments: [
-          { text: "employers design, teach and hire " },
-          { text: "together.", gold: true },
-        ],
-      },
-    ],
+    heroTitleLines: ["University–Industry", "Collaboration"],
+    breadcrumbLabel: "University–Industry Collaboration",
+    metaTitle:
+      "University–Industry Collaboration | Solutions Showcase | Workforce Deal Lab Africa",
+    metaDescription:
+      "Models that help universities and employers work together.",
     introCopy:
-      "Graduates often leave university without the practical experience employers expect, while employers struggle to shape what is taught. Closing that loop takes structured, sustained collaboration.",
+      "Stronger relationships between universities and employers can improve education, research, innovation and pathways into employment. This category highlights practical approaches that help institutions and businesses collaborate in ways that benefit learners, organisations and the wider economy.",
+    challenge:
+      "Building sustained relationships between education and industry.",
     problemCopy:
-      "Graduates often leave university without the practical experience employers expect, while employers struggle to shape what is taught. Closing that loop takes structured, sustained collaboration.",
+      "Universities and employers often work separately, limiting opportunities to align curricula, share expertise, develop applied research and prepare students for the workplace. Effective collaboration requires shared priorities, clear responsibilities and sustained engagement.",
     fitCards: [
       {
-        icon: "/images/solutions/fit1.png",
-        title: "Joint Curricula",
+        title: "Curriculum and Academic Collaboration",
         description:
-          "Programmes designed with employers and reviewed together on a regular basis.",
+          "Programmes through which employers contribute to curriculum development, teaching, professional learning and industry-relevant academic content.",
       },
       {
-        icon: "/images/solutions/fit2.png",
-        title: "Industry Placements",
+        title: "Research and Innovation Partnerships",
         description:
-          "Internships, apprenticeships and work-integrated learning at scale.",
+          "Joint research, applied innovation, university–industry laboratories, challenge programmes and technology transfer initiatives.",
       },
       {
-        icon: "/images/solutions/fit3.png",
-        title: "Innovation and incubation links",
+        title: "Work-Based Learning and Graduate Pathways",
         description:
-          "Campus-industry labs, challenge programmes and routes for student ventures.",
+          "Internships, apprenticeships, workplace projects and structured pathways connecting students and graduates with employers.",
       },
     ],
     questions: [
-      "What makes a university–industry partnership last?",
-      "How can employers shape what is taught without narrowing education?",
-      "Which models have worked in more than one country?",
+      "What makes university–industry partnerships relevant and sustainable?",
+      "How can employers contribute to education and research while respecting the broader role of universities?",
+      "Which collaboration models can be adapted and expanded across different institutions and industries?",
     ],
-    directoryKey: "university-industry-collab",
+    browse:
+      "Explore programmes, partnerships and approaches strengthening collaboration between universities and employers.",
+    invitation:
+      "We welcome universities, employers, industry associations, technology companies, research organisations and other partners with practical approaches to university–industry collaboration.",
   },
-};
+} satisfies Record<
+  SolutionsCategorySlug,
+  {
+    slug: SolutionsCategorySlug;
+    heroImage: string;
+    heroTitleLines: string[];
+    breadcrumbLabel: string;
+    metaTitle: string;
+    metaDescription: string;
+    introCopy: string;
+    challenge: string;
+    problemCopy: string;
+    fitCards: { title: string; description: string }[];
+    questions: string[];
+    browse: string;
+    invitation: string;
+  }
+>;
+export type CategoryPageConfig =
+  (typeof SOLUTIONS_CATEGORIES)[SolutionsCategorySlug];

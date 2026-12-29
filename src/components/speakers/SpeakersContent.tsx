@@ -1,5 +1,8 @@
 "use client";
 
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -30,7 +33,7 @@ interface NominateDraft {
   nominateCategory: string;
   nominateTopic: string;
   nominateAgreedTerms: boolean;
-  nominateReceiveUpdates: boolean;
+  nominateReceiveUpdates: string;
 }
 
 const EMPTY_NOMINATE_DRAFT: NominateDraft = {
@@ -42,7 +45,7 @@ const EMPTY_NOMINATE_DRAFT: NominateDraft = {
   nominateCategory: "",
   nominateTopic: "",
   nominateAgreedTerms: false,
-  nominateReceiveUpdates: false,
+  nominateReceiveUpdates: "",
 };
 
 function readNominateDraft(): NominateDraft {
@@ -71,9 +74,10 @@ function readNominateDraft(): NominateDraft {
           ? parsed.nominateAgreedTerms
           : false,
       nominateReceiveUpdates:
-        typeof parsed.nominateReceiveUpdates === "boolean"
+        parsed.nominateReceiveUpdates === "Yes" ||
+        parsed.nominateReceiveUpdates === "No"
           ? parsed.nominateReceiveUpdates
-          : false,
+          : "",
     };
   } catch {
     return EMPTY_NOMINATE_DRAFT;
@@ -231,7 +235,7 @@ export default function SpeakersContent({
           },
           {
             label: "Receive WDLA Updates",
-            value: nominateReceiveUpdates ? "Yes" : "No",
+            value: nominateReceiveUpdates,
           },
         ],
       });
@@ -277,6 +281,7 @@ export default function SpeakersContent({
         agreedToTerms: consent,
         fields: [
           ...participantFields(person),
+          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           { label: "Gender", value: gender },
           { label: "Phone Number", value: phone.trim() },
@@ -306,6 +311,7 @@ export default function SpeakersContent({
     <form onSubmit={handleNominateSubmit} className="space-y-5">
       <div className="text-white">
         <ParticipantFields
+          withCountry
           nomination
           value={nominator}
           onChange={setNominator}
@@ -339,7 +345,7 @@ export default function SpeakersContent({
             htmlFor="nominator-email"
             className="block text-sm font-medium text-white mb-2"
           >
-            Nominator&apos;s Email Address
+            Nominator&apos;s Email Address *
           </label>
           <input
             id="nominator-email"
@@ -355,7 +361,7 @@ export default function SpeakersContent({
             htmlFor="nominee-email"
             className="block text-sm font-medium text-white mb-2"
           >
-            Nominee&apos;s Email Address
+            Nominee&apos;s Email Address *
           </label>
           <input
             id="nominee-email"
@@ -394,11 +400,12 @@ export default function SpeakersContent({
           htmlFor="nominate-category"
           className="block text-sm font-medium text-white mb-2"
         >
-          Speaker Category
+          Speaker Category *
         </label>
         <div className="relative">
           <select
             id="nominate-category"
+            required
             value={nominateCategory}
             onChange={(e) => setNominateCategory(e.target.value)}
             className={`w-full appearance-none rounded-lg bg-white px-4 py-3.5 pr-10 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] cursor-pointer ${
@@ -422,18 +429,19 @@ export default function SpeakersContent({
           htmlFor="nominate-topic"
           className="block text-sm font-medium text-white mb-2"
         >
-          Proposed topic or contribution
+          Proposed topic or contribution *
         </label>
         <textarea
           id="nominate-topic"
           rows={5}
+          required
           value={nominateTopic}
           onChange={(e) => setNominateTopic(e.target.value)}
           className="w-full rounded-lg bg-white px-4 py-3 text-sm text-neutral-900 outline-none focus:ring-2 focus:ring-[#F5A623]"
         />
       </div>
 
-      {/* Required Policy & Terms of Use Checkbox + Optional Updates Checkbox */}
+      {/* Required Policy & Terms of Use Checkbox + Updates preference */}
       <div className="space-y-3.5 pt-1">
         <label className="flex items-start gap-3 text-xs sm:text-sm text-white/95 cursor-pointer select-none">
           <input
@@ -463,20 +471,16 @@ export default function SpeakersContent({
             . I understand how my information will be collected and used to
             process this submission.
           </span>
+          *
         </label>
 
-        <label className="flex items-start gap-3 text-xs sm:text-sm text-white/90 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={nominateReceiveUpdates}
-            onChange={(e) => setNominateReceiveUpdates(e.target.checked)}
-            className="mt-0.5 w-4 h-4 rounded border-white/60 accent-[#F5A623] shrink-0 cursor-pointer"
+        <div className="text-white">
+          <UpdatesPreference
+            staff={!!onStaffSubmit}
+            value={nominateReceiveUpdates}
+            onChange={setNominateReceiveUpdates}
           />
-          <span className="leading-relaxed">
-            I will also like to receive updates, news and future opportunities
-            from Workforce Deal Lab Africa. (Optional)
-          </span>
-        </label>
+        </div>
       </div>
 
       {nominateError && (
@@ -513,7 +517,10 @@ export default function SpeakersContent({
   const entryForm = (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="text-white">
-        <ParticipantFields requireOrganisation value={person} onChange={setPerson} />
+        <ParticipantFields withCountry value={person} onChange={setPerson} />
+        <div className="mt-4">
+          <UpdatesPreference staff={!!onStaffSubmit} />
+        </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
@@ -608,7 +615,8 @@ export default function SpeakersContent({
 
       <div>
         <label className="block text-sm font-medium text-white mb-2">
-          Proposed topic or contribution <span className="text-[#F5A623]">*</span>
+          Proposed topic or contribution{" "}
+          <span className="text-[#F5A623]">*</span>
         </label>
         <textarea
           rows={5}
@@ -647,7 +655,8 @@ export default function SpeakersContent({
             className="text-[#4F8BFF] hover:text-[#7AA8FF] underline font-medium"
           >
             Privacy Policy
-          </Link>. <span className="text-[#F5A623]">*</span>
+          </Link>
+          . <span className="text-[#F5A623]">*</span>
         </span>
       </label>
 
@@ -742,7 +751,7 @@ export default function SpeakersContent({
                         setNominateCategory("");
                         setNominateTopic("");
                         setNominateAgreedTerms(false);
-                        setNominateReceiveUpdates(false);
+                        setNominateReceiveUpdates("");
                       }}
                       className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.1em] px-6 py-3 rounded-lg cursor-pointer"
                     >

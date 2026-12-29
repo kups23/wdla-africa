@@ -1,139 +1,144 @@
+import { Feature, Highlights } from "@/components/SummitFeatures";
 import { SiteSections } from "@/components/HomeSections";
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import VolunteerFormSection from "@/components/partnerships/volunteer/VolunteerFormSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Volunteer with Us | Workforce Deal Lab Africa",
-  description:
-    "Be part of the team bringing Workforce Deal Lab Africa 2027 to life. Apply to volunteer and gain practical experience connecting with leaders across Africa.",
+  description: "Be part of the team bringing WDLA 2027 to life.",
 };
-
-const STEPS = [
-  {
-    number: "1",
-    title: "Submit your application",
-    subtitle: "Takes a few minutes",
-  },
-  {
-    number: "2",
-    title: "Confirmation email",
-    subtitle: "Sent straight away",
-  },
-  {
-    number: "3",
-    title: "Follow-up",
-    subtitle: "From the partnerships team",
-  },
-];
-
-export default function VolunteerPage() {
+export default function Page() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      <main className="flex-1">
+    <>
+      <main>
         <SiteSections page="partnerships/volunteer">
-        {/* 1. Hero with Hero.png, floating header, title and breadcrumb */}
-        <PageHero
-          backgroundImage="/images/partnerships/enquiry-hero.png"
-          titleLines={["Volunteer with us"]}
-          breadcrumbs={[
-            { label: "Home", href: "/" },
-            { label: "Partnerships", href: "/partnerships" },
-            { label: "Volunteer with us" },
-          ]}
-          activeNav="partnerships"
-          activeSubSlug="volunteer"
-          overlayClassName="bg-[#0B1F33]/25"
-        />
-
-        {/* 2. Intro Section: Volunteer at Workforce Deal Lab Africa 2027 + What happens next card + rings */}
-        <section className="relative bg-white py-24 sm:py-28 overflow-hidden">
-          <div className="absolute -left-20 sm:-left-28 lg:-left-32 -top-16 sm:-top-24 lg:-top-24 w-[420px] sm:w-[540px] lg:w-[620px] h-[300px] sm:h-[380px] lg:h-[430px] pointer-events-none select-none opacity-85 z-0 scale-y-[-1]">
-            <Image
-              src="/images/partnerships/aboutring.png"
-              alt="Decorative Ring Accent Top Left"
-              width={620}
-              height={430}
-              className="w-full h-full object-contain"
+          {/* 1. Hero with Hero.png, floating header, title and breadcrumb */}
+          <PageHero
+            backgroundImage="/images/partnerships/enquiry-hero.png"
+            titleLines={["Volunteer with us"]}
+            breadcrumbs={[
+              { label: "Home", href: "/" },
+              { label: "Partnerships", href: "/partnerships" },
+              { label: "Volunteer with us" },
+            ]}
+            activeNav="partnerships"
+            activeSubSlug="volunteer"
+            overlayClassName="bg-[#0B1F33]/25"
+          />
+          <Feature
+            label={"Volunteer with Us"}
+            title={"Be part of the team bringing WDLA 2027 to life."}
+          >
+            <p className="mt-5 text-lg leading-relaxed opacity-90">
+              Workforce Deal Lab Africa welcomes committed individuals
+              interested in supporting the planning and delivery of the summit
+              in Nairobi, 19–21 May 2027.
+            </p>
+            <p className="mt-5 text-lg leading-relaxed opacity-90">
+              Volunteers will have an opportunity to gain practical event
+              experience, work with a diverse team and engage with
+              professionals, institutions and organisations from across
+              different sectors.
+            </p>
+            <p className="mt-5 text-lg leading-relaxed opacity-90">
+              We are looking for people who are organised, reliable, willing to
+              learn and ready to contribute to a collaborative team.
+            </p>
+            <h3 className="mt-12 text-2xl font-bold">
+              Where You Can Contribute
+            </h3>
+            <Highlights
+              items={[
+                {
+                  title: "Delegate and Registration Support",
+                  description:
+                    "Assist with delegate check-in, registration, information desks and participant enquiries.",
+                },
+                {
+                  title: "Programme and Session Support",
+                  description:
+                    "Support session coordination, speaker liaison, room management and programme logistics.",
+                },
+                {
+                  title: "Solutions Showcase Support",
+                  description:
+                    "Assist exhibitors, guide visitors and support demonstrations and exhibition activities.",
+                },
+                {
+                  title: "Communications and Media Support",
+                  description:
+                    "Support content gathering, photography coordination, social media and event communications.",
+                },
+                {
+                  title: "Logistics and Event Operations",
+                  description:
+                    "Assist with venue coordination, signage, materials, movement of participants and general event operations.",
+                },
+                {
+                  title: "Partner and Guest Support",
+                  description:
+                    "Help welcome speakers, partners, institutional representatives and invited guests.",
+                },
+              ]}
             />
-          </div>
-
-          <div className="absolute right-[10%] sm:right-[14%] lg:right-[15%] -top-20 sm:-top-24 lg:-top-28 w-[340px] sm:w-[440px] lg:w-[520px] h-[260px] sm:h-[320px] lg:h-[380px] pointer-events-none select-none opacity-80 z-0 scale-y-[-1]">
-            <Image
-              src="/images/partnerships/aboutring.png"
-              alt="Decorative Ring Accent Right Column Top"
-              width={520}
-              height={380}
-              className="w-full h-full object-contain"
-            />
-          </div>
-
-          <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-              <div className="lg:col-span-6 relative z-10">
-                <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-bold text-neutral-900 leading-[1.1] tracking-tight">
-                  Volunteer at Workforce <br />
-                  Deal Lab Africa 2027
-                </h2>
-
-                <p className="mt-6 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-xl">
-                  Be part of the team bringing Workforce Deal Lab Africa to life! We welcome
-                  enthusiastic and committed individuals who would like to contribute to the
-                  successful delivery of the summit while gaining practical experience, developing
-                  new skills and connecting with leaders and organizations across different
-                  sectors.
+            <div className="mt-12 grid md:grid-cols-2 gap-8">
+              <div className="rounded-2xl bg-slate-50 p-7">
+                <h3 className="font-bold text-2xl">What We Look For</h3>
+                <ul className="mt-6 space-y-3 list-disc pl-5 marker:text-[#F5A623]">
+                  <li>Good communication and interpersonal skills.</li>
+                  <li>
+                    Reliability and a willingness to work as part of a team.
+                  </li>
+                  <li>
+                    An interest in education, skills, employment, technology or
+                    entrepreneurship.
+                  </li>
+                  <li>
+                    Ability to follow instructions and respond constructively in
+                    a busy event environment.
+                  </li>
+                </ul>
+                <p className="mt-5 text-lg leading-relaxed opacity-90">
+                  Previous event or volunteering experience is helpful but not
+                  essential.
                 </p>
               </div>
-
-              <div className="lg:col-span-6 relative z-10 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-[640px] sm:pb-20">
-                  <div className="relative w-full sm:w-[460px] lg:w-[498px] aspect-[498/332] ml-auto rounded-2xl overflow-hidden shadow-md">
-                    <Image
-                      src="/images/partnerships/patner.png"
-                      alt="Volunteer at Workforce Deal Lab Africa"
-                      fill
-                      className="object-cover object-center"
-                      sizes="(max-width: 640px) 100vw, 498px"
-                      priority
-                    />
-                  </div>
-
-                  <div className="relative sm:absolute sm:left-0 sm:bottom-0 -mt-10 sm:mt-0 mx-auto sm:mx-0 w-full max-w-[360px] bg-white rounded-[20px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(11,31,51,0.14)] border border-neutral-200/90 z-20">
-                    <p className="text-xs font-bold text-[#F5A623] uppercase tracking-[0.14em] mb-5">
-                      What happens next
-                    </p>
-
-                    <div className="space-y-4">
-                      {STEPS.map((step) => (
-                        <div key={step.number} className="flex items-center gap-3.5">
-                          <div className="w-8 h-8 rounded-full bg-[#F5A623] text-neutral-950 flex items-center justify-center font-bold text-xs shrink-0">
-                            {step.number}
-                          </div>
-                          <div>
-                            <h3 className="text-sm sm:text-[15px] font-bold text-neutral-900 leading-snug">
-                              {step.title}
-                            </h3>
-                            <p className="text-xs text-neutral-600 mt-0.5">{step.subtitle}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              <div className="rounded-2xl bg-slate-50 p-7">
+                <h3 className="font-bold text-2xl">
+                  What Volunteers Can Expect
+                </h3>
+                <ul className="mt-6 space-y-3 list-disc pl-5 marker:text-[#F5A623]">
+                  <li>
+                    Practical experience supporting an international summit.
+                  </li>
+                  <li>
+                    Opportunities to develop communication, coordination and
+                    teamwork skills.
+                  </li>
+                  <li>
+                    Exposure to discussions and organisations working across
+                    education, business and employment.
+                  </li>
+                  <li>
+                    A certificate of participation for volunteers who meet the
+                    agreed attendance and contribution requirements.
+                  </li>
+                </ul>
+                <p className="mt-5 text-lg leading-relaxed opacity-90">
+                  Volunteer roles are subject to selection, availability and
+                  operational requirements. Details of responsibilities,
+                  schedules and expectations will be shared with selected
+                  applicants.
+                </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* 3. Volunteer Application Form + Good to Know + Confirmation Modal */}
-        <VolunteerFormSection />
+          </Feature>
+          <VolunteerFormSection />
         </SiteSections>
       </main>
-
-      {/* 4. Shared Global Footer */}
       <Footer />
-    </div>
+    </>
   );
 }

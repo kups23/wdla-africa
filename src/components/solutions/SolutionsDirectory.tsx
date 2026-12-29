@@ -15,11 +15,13 @@ interface SolutionsDirectoryProps {
   fixedCategory?: DirectoryCategoryKey;
   /** If true, displays the empty state instead of listed solution cards */
   forceEmpty?: boolean;
+  introduction?: string;
 }
 
 export default function SolutionsDirectory({
   fixedCategory,
   forceEmpty = false,
+  introduction,
 }: SolutionsDirectoryProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<
@@ -74,6 +76,9 @@ export default function SolutionsDirectory({
             Browse the <br />
             <span className="text-[#F5A623]">Solutions</span>
           </h2>
+          {introduction && (
+            <p className="mt-5 text-lg text-neutral-600">{introduction}</p>
+          )}
           {!fixedCategory && (
             <p className="mt-5 text-lg text-neutral-600">
               Explore participating organisations and their solutions across the
@@ -90,6 +95,7 @@ export default function SolutionsDirectory({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search Solutions"
               placeholder="Search Solutions..."
               className="w-full rounded-full border border-neutral-300 bg-white pl-11 pr-5 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-[#F5A623] transition-colors"
             />

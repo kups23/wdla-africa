@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  ApplicationQuestion,
+  collectAnswers,
+} from "@/components/ApplicationQuestion";
+import UpdatesPreference from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -33,6 +38,7 @@ const PARTNERSHIP_CATEGORIES = [
 ];
 
 const GOOD_TO_KNOW_ITEMS = [
+  "Submitting an enquiry does not constitute a confirmed partnership. All contributions and arrangements will be discussed and agreed with the WDLA team.",
   "Partnership is not only financial sponsorship.",
   "Recognition reflects your agreed contribution.",
   "Only confirmed partners are listed on the site.",
@@ -64,7 +70,7 @@ export default function EnquiryFormSection({
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     COUNTRIES[0],
   );
-  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryQuery, setCountryQuery] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
@@ -81,7 +87,7 @@ export default function EnquiryFormSection({
     "YES" | "NO" | null
   >(null);
   const [agreedTerms, setAgreedTerms] = useState(false);
-  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -131,6 +137,18 @@ export default function EnquiryFormSection({
     e.preventDefault();
     if (!gender || !agreedTerms || isSubmitting) return;
 
+    if (
+      !COUNTRIES.some(
+        (c) => c.name.toLowerCase() === countryQuery.trim().toLowerCase(),
+      )
+    ) {
+      setSubmitError("Choose a country from the list.");
+      return;
+    }
+    if (!discussOpportunity) {
+      setSubmitError("Please answer all Yes/No questions.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -143,6 +161,22 @@ export default function EnquiryFormSection({
         gender,
         agreedToTerms: agreedTerms,
         fields: [
+          ...collectAnswers(e.currentTarget),
+          ...(searchParams.get("area") === "Partner Labs" &&
+          e.currentTarget.querySelector<HTMLSelectElement>(
+            '[name="Summit Area"]',
+          )?.value === "Partner Labs" &&
+          ["institution", "partner"].includes(searchParams.get("as") ?? "")
+            ? [
+                {
+                  label: "Partner Lab participation",
+                  value:
+                    searchParams.get("as") === "partner"
+                      ? "Potential partner"
+                      : "Institution",
+                },
+              ]
+            : []),
           ...participantFields(person),
           { label: "Website", value: website.trim() },
           { label: "Gender", value: gender },
@@ -156,7 +190,7 @@ export default function EnquiryFormSection({
           },
           {
             label: "Country",
-            value: countryQuery.trim() || selectedCountry.name,
+            value: countryQuery.trim(),
           },
           { label: "Partnership Interest", value: partnershipInterest },
           { label: "Proposed Contribution", value: contribution.trim() },
@@ -166,7 +200,7 @@ export default function EnquiryFormSection({
           },
           {
             label: "Receive WDLA Updates",
-            value: receiveUpdates ? "Yes" : "No",
+            value: receiveUpdates,
           },
         ],
       });
@@ -190,6 +224,12 @@ export default function EnquiryFormSection({
 
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        Partnership Enquiry Form
+      </h3>
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        About You and Your Organisation
+      </h3>
       <div className="text-white">
         <ParticipantFields value={person} onChange={setPerson} />
       </div>
@@ -200,7 +240,7 @@ export default function EnquiryFormSection({
             htmlFor="website"
             className="block text-sm font-medium text-white mb-2"
           >
-            Website
+            Website (optional)
           </label>
           <input
             id="website"
@@ -218,12 +258,11 @@ export default function EnquiryFormSection({
             htmlFor="jobTitle"
             className="block text-sm font-medium text-white mb-2"
           >
-            Job title
+            Job title (optional)
           </label>
           <input
             id="jobTitle"
             type="text"
-            required
             value={jobTitle}
             onChange={(e) => setJobTitle(e.target.value)}
             className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow"
@@ -238,7 +277,7 @@ export default function EnquiryFormSection({
             htmlFor="email"
             className="block text-sm font-medium text-white mb-2"
           >
-            Email address
+            Email address *
           </label>
           <input
             id="email"
@@ -305,7 +344,6 @@ export default function EnquiryFormSection({
             <input
               id="phoneNumber"
               type="tel"
-              required
               placeholder="800-0000-000"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
@@ -332,7 +370,7 @@ export default function EnquiryFormSection({
             htmlFor="country"
             className="block text-sm font-medium text-white mb-2"
           >
-            Country
+            Country *
           </label>
           <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
             <button
@@ -345,7 +383,7 @@ export default function EnquiryFormSection({
               aria-label="Toggle country list"
             >
               <span className="text-base leading-none">
-                {selectedCountry.flag}
+                {countryQuery ? selectedCountry.flag : "🌐"}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
             </button>
@@ -385,13 +423,14 @@ export default function EnquiryFormSection({
         </div>
       </div>
 
-      {/* Row 6: What type of partnership interests you? */}
+      <h3 className="text-xl font-bold text-[#F5A623]">Your Interest</h3>
+      {/* Row 6: Which area of WDLA are you interested in? */}
       <div>
         <label
           htmlFor="partnershipInterest"
           className="block text-sm font-medium text-white mb-2"
         >
-          What type of partnership interests you?
+          Which area of WDLA are you interested in? *
         </label>
         <div className="relative">
           <select
@@ -422,27 +461,49 @@ export default function EnquiryFormSection({
         </div>
       </div>
 
-      {/* Row 7: Briefly describe how your organisation could contribute */}
+      <ApplicationQuestion name="Contribution Type" />
+      <ApplicationQuestion
+        name="Summit Area"
+        options={[
+          "Main Conference",
+          "Solutions Showcase",
+          "Partner Labs",
+          "Delegate participation",
+          "Knowledge sharing",
+          "Wider collaboration",
+        ]}
+        initial={
+          searchParams.get("area") === "Partner Labs" ? "Partner Labs" : ""
+        }
+      />
+      {/* Row 7: Briefly describe your organisation&apos;s work and what you would like to contribute. */}
       <div>
         <label
           htmlFor="contribution"
           className="block text-sm font-medium text-white mb-2"
         >
-          Briefly describe how your organisation could contribute
+          Briefly describe your organisation&apos;s work and what you would like
+          to contribute. *
         </label>
         <textarea
           id="contribution"
           rows={5}
+          required
           value={contribution}
           onChange={(e) => setContribution(e.target.value)}
           className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
         />
       </div>
 
+      <ApplicationQuestion name="Stakeholders" />
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        Additional Information
+      </h3>
+      <ApplicationQuestion name="Additional Information" required={false} />
       {/* Row 8: Would you like to discuss the opportunity with our team (YES / NO) */}
       <div>
         <p className="block text-sm font-medium text-white mb-2.5">
-          Would you like to discuss the opportunity with our team
+          Would you like to discuss the opportunity with our team *
         </p>
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -507,22 +568,17 @@ export default function EnquiryFormSection({
               ? "."
               : ". I understand how my information will be collected and used to process this submission."}
           </span>
+          *
         </label>
 
-        {/* Row 10: Optional Updates Checkbox */}
-        <label className="flex items-start gap-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={receiveUpdates}
-            onChange={(e) => setReceiveUpdates(e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+        {/* Row 10: Updates preference */}
+        <div className="text-white">
+          <UpdatesPreference
+            staff={!!onStaffSubmit}
+            value={receiveUpdates}
+            onChange={setReceiveUpdates}
           />
-          <span className="text-sm text-white/90 leading-relaxed">
-            {onStaffSubmit
-              ? "The contact opted in to WDLA updates (optional)."
-              : "I will also like to receive updates, news and future opportunities from Workforce Deal Lab Africa (optional)."}
-          </span>
-        </label>
+        </div>
       </div>
 
       {submitError && (
@@ -548,7 +604,9 @@ export default function EnquiryFormSection({
             </>
           ) : (
             <>
-              <span>{onStaffSubmit ? "Add partner" : "SUBMIT"}</span>
+              <span>
+                {onStaffSubmit ? "Add partner" : "Submit Partnership Enquiry"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}

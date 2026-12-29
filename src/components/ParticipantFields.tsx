@@ -1,19 +1,19 @@
-﻿import { organisationTypes, type Participant } from "@/lib/participant";
+import { COUNTRIES } from "@/data/countries";
+import { organisationTypes, type Participant } from "@/lib/participant";
 
 export default function ParticipantFields({
   value,
   onChange,
   nomination = false,
   compact = false,
-  requireOrganisation = false,
+  withCountry = false,
 }: {
   value: Participant;
   onChange: (person: Participant) => void;
   nomination?: boolean;
   compact?: boolean;
-  requireOrganisation?: boolean;
+  withCountry?: boolean;
 }) {
-  const individual = !requireOrganisation && value.organisationType === "Private Individual";
   const control =
     "mt-2 w-full min-w-0 rounded-xl border border-neutral-300 bg-white px-3 py-3 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#F5A623]";
   return (
@@ -42,12 +42,12 @@ export default function ParticipantFields({
         </label>
       ))}
       <label className="min-w-0">
-        Organisation{individual ? " (optional)" : " *"}
+        Organisation *
         <input
           type="text"
           name="organisation"
           autoComplete="organization"
-          required={!individual}
+          required
           pattern=".*\S.*"
           value={value.organisation}
           onChange={(e) => onChange({ ...value, organisation: e.target.value })}
@@ -73,6 +73,28 @@ export default function ParticipantFields({
           ))}
         </select>
       </label>
+      {withCountry && (
+        <label className="min-w-0 sm:col-span-2">
+          Country *
+          <select
+            name="country"
+            autoComplete="country-name"
+            required
+            className={control}
+            value={value.country}
+            onChange={(e) => onChange({ ...value, country: e.target.value })}
+          >
+            <option value="" disabled>
+              Choose a country
+            </option>
+            {COUNTRIES.map((c) => (
+              <option key={c.code} value={c.name}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </div>
   );
 }

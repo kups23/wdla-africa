@@ -18,6 +18,7 @@ export const emptyParticipant = {
   lastName: "",
   organisation: "",
   organisationType: "",
+  country: "",
 };
 export type Participant = typeof emptyParticipant;
 export const displayName = (value: Participant) =>
@@ -29,5 +30,6 @@ export function participantFields(value: Participant, prefix = "") {
     { label: prefix + "Last Name", value: value.lastName.trim() },
     { label: "Organisation Name", value: value.organisation.trim() },
     { label: "Organisation Type", value: value.organisationType },
+    ...(value.country ? [{ label: "Country", value: value.country }] : []),
   ];
 }

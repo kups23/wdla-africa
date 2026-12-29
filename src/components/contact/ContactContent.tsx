@@ -1,5 +1,8 @@
 "use client";
 
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -80,6 +83,7 @@ export default function ContactContent({
         agreedToTerms: agreedTerms,
         fields: [
           ...participantFields(person),
+          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           { label: "Gender", value: gender },
           { label: "Phone Number", value: phone.trim() },
@@ -107,7 +111,10 @@ export default function ContactContent({
   const entryForm = (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="text-white">
-        <ParticipantFields value={person} onChange={setPerson} />
+        <ParticipantFields withCountry value={person} onChange={setPerson} />
+        <div className="mt-4">
+          <UpdatesPreference staff={!!onStaffSubmit} />
+        </div>
       </div>
       <p className="text-xs font-bold text-[#F5A623] tracking-wide">
         Your Organization
@@ -117,7 +124,7 @@ export default function ContactContent({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <label className="block text-sm font-medium text-white mb-2">
-            Email
+            Email *
           </label>
           <input
             type="email"
@@ -140,7 +147,7 @@ export default function ContactContent({
         </div>
       </div>
 
-      {/* Gender (Required) & Website (Optional) */}
+      {/* Gender (required) and website (optional) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label
@@ -174,8 +181,7 @@ export default function ContactContent({
 
         <div>
           <label className="block text-sm font-medium text-white mb-2">
-            Website{" "}
-            <span className="text-white/60 font-normal">(Optional)</span>
+            Website (optional)
           </label>
           <input
             type="text"
@@ -189,7 +195,7 @@ export default function ContactContent({
       {/* Message */}
       <div>
         <label className="block text-sm font-medium text-white mb-2">
-          Message
+          Message *
         </label>
         <textarea
           rows={6}
@@ -232,6 +238,7 @@ export default function ContactContent({
           </Link>
           .
         </span>
+        *
       </label>
 
       {submitError && (

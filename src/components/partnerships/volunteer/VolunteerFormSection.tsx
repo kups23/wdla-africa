@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  ApplicationQuestion,
+  collectAnswers,
+} from "@/components/ApplicationQuestion";
+import UpdatesPreference from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -23,37 +28,26 @@ import {
 const AGE_RANGES = ["18–21", "22–25", "26–30", "31–40", "41+"];
 
 const CURRENT_STATUSES = [
-  "University student",
-  "Recent graduate",
-  "Young professional",
-  "Mid-career professional",
-  "Educator / Academic",
-  "Independent / Other",
+  "Student",
+  "Employed",
+  "Self-employed",
+  "Seeking opportunities",
+  "Other",
 ];
 
 const VOLUNTEER_AREAS = [
-  "Event Operations & Logistics",
-  "Delegate Registration & Hospitality",
-  "Programme & Session Support",
+  "Delegate and Registration Support",
+  "Programme and Session Support",
   "Solutions Showcase Support",
-  "Media, Photography & Communications",
-  "Speaker & VIP Liaison",
-  "General Summit Support",
+  "Communications and Media Support",
+  "Logistics and Event Operations",
+  "Partner and Guest Support",
 ];
 
-const AVAILABILITY_OPTIONS = [
-  "Full summit (19–21 May 2027 + Pre-summit briefing)",
-  "All three summit days (19–21 May 2027)",
-  "Day 1 (Wed 19 May 2027)",
-  "Day 2 (Thu 20 May 2027)",
-  "Day 3 (Fri 21 May 2027)",
-  "Flexible / Partial availability",
-];
+const AVAILABILITY_OPTIONS = ["Yes", "No", "Part of the summit"];
 
 const GOOD_TO_KNOW_ITEMS = [
-  "Volunteers receive certifications at the close of the event.",
-  "Recognition reflects your agreed contribution.",
-  "Only confirmed partners are listed on the site.",
+  "We appreciate your interest in contributing to Workforce Deal Lab Africa. Selected applicants will be contacted with further information about roles, schedules and next steps.",
 ];
 
 export default function VolunteerFormSection({
@@ -71,7 +65,7 @@ export default function VolunteerFormSection({
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     COUNTRIES[0],
   );
-  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryQuery, setCountryQuery] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
 
@@ -85,7 +79,7 @@ export default function VolunteerFormSection({
   const [motivation, setMotivation] = useState("");
   const [availability, setAvailability] = useState("");
   const [agreedTerms, setAgreedTerms] = useState(false);
-  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -120,6 +114,18 @@ export default function VolunteerFormSection({
     e.preventDefault();
     if (!gender || !agreedTerms || isSubmitting) return;
 
+    if (
+      !COUNTRIES.some(
+        (c) => c.name.toLowerCase() === countryQuery.trim().toLowerCase(),
+      )
+    ) {
+      setSubmitError("Choose a country from the list.");
+      return;
+    }
+    if (!previousExperience) {
+      setSubmitError("Please answer all Yes/No questions.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -132,6 +138,7 @@ export default function VolunteerFormSection({
         gender,
         agreedToTerms: agreedTerms,
         fields: [
+          ...collectAnswers(e.currentTarget),
           ...participantFields(person),
           { label: "Email", value: email.trim() },
           { label: "Gender", value: gender },
@@ -143,7 +150,7 @@ export default function VolunteerFormSection({
           },
           {
             label: "Country",
-            value: countryQuery.trim() || selectedCountry.name,
+            value: countryQuery.trim(),
           },
           { label: "Age Range", value: age },
           { label: "Current Status", value: currentStatus },
@@ -156,7 +163,7 @@ export default function VolunteerFormSection({
           { label: "Availability", value: availability },
           {
             label: "Receive WDLA Updates",
-            value: receiveUpdates ? "Yes" : "No",
+            value: receiveUpdates,
           },
         ],
       });
@@ -175,6 +182,10 @@ export default function VolunteerFormSection({
 
   const entryForm = (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <h3 className="text-xl font-bold text-[#F5A623]">
+        Volunteer Application
+      </h3>
+      <h3 className="text-xl font-bold text-[#F5A623]">About You</h3>
       <div className="text-white">
         <ParticipantFields value={person} onChange={setPerson} />
       </div>
@@ -185,7 +196,7 @@ export default function VolunteerFormSection({
             htmlFor="volunteer-email"
             className="block text-sm font-medium text-white mb-2"
           >
-            Email address
+            Email address *
           </label>
           <input
             id="volunteer-email"
@@ -222,7 +233,6 @@ export default function VolunteerFormSection({
             <input
               id="volunteer-phone"
               type="tel"
-              required
               placeholder="800-0000-000"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
@@ -248,7 +258,7 @@ export default function VolunteerFormSection({
             htmlFor="volunteer-country"
             className="block text-sm font-medium text-white mb-2"
           >
-            Country
+            Country of residence *
           </label>
           <div className="flex items-center bg-white rounded-xl focus-within:ring-2 focus-within:ring-[#F5A623] transition-shadow">
             <button
@@ -261,7 +271,7 @@ export default function VolunteerFormSection({
               aria-label="Toggle country list"
             >
               <span className="text-base leading-none">
-                {selectedCountry.flag}
+                {countryQuery ? selectedCountry.flag : "🌐"}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
             </button>
@@ -308,7 +318,7 @@ export default function VolunteerFormSection({
             htmlFor="volunteer-age"
             className="block text-sm font-medium text-white mb-2"
           >
-            Age
+            Age range (for safeguarding and eligibility) *
           </label>
           <div className="relative">
             <select
@@ -368,7 +378,7 @@ export default function VolunteerFormSection({
             htmlFor="volunteer-status"
             className="block text-sm font-medium text-white mb-2"
           >
-            Current Status
+            Current Status *
           </label>
           <div className="relative">
             <select
@@ -381,7 +391,7 @@ export default function VolunteerFormSection({
               }`}
             >
               <option value="" disabled>
-                University student
+                Select...
               </option>
               {CURRENT_STATUSES.map((status) => (
                 <option
@@ -398,13 +408,14 @@ export default function VolunteerFormSection({
         </div>
       </div>
 
-      {/* Row 5: Area of interest */}
+      <h3 className="text-xl font-bold text-[#F5A623]">Your Interests</h3>
+      {/* Row 5: Which volunteer area interests you most? */}
       <div>
         <label
           htmlFor="volunteer-area"
           className="block text-sm font-medium text-white mb-2"
         >
-          Area of interest
+          Which volunteer area interests you most? *
         </label>
         <div className="relative">
           <select
@@ -429,10 +440,10 @@ export default function VolunteerFormSection({
         </div>
       </div>
 
-      {/* Row 6: Previous volunteering or event experience (YES / NO) */}
+      {/* Row 6: Do you have previous volunteering or event experience? (YES / NO) */}
       <div>
         <p className="block text-sm font-medium text-white mb-2.5">
-          Previous volunteering or event experience
+          Do you have previous volunteering or event experience? *
         </p>
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -460,30 +471,33 @@ export default function VolunteerFormSection({
         </div>
       </div>
 
-      {/* Row 7: Briefly tell us why you would like to volunteer */}
+      <ApplicationQuestion name="Relevant Skills" />
+      {/* Row 7: Why would you like to volunteer at WDLA? */}
       <div>
         <label
           htmlFor="volunteer-motivation"
           className="block text-sm font-medium text-white mb-2"
         >
-          Briefly tell us why you would like to volunteer
+          Why would you like to volunteer at WDLA? *
         </label>
         <textarea
           id="volunteer-motivation"
           rows={5}
+          required
           value={motivation}
           onChange={(e) => setMotivation(e.target.value)}
           className="w-full bg-white text-neutral-900 rounded-xl px-4 py-3.5 text-sm outline-none focus:ring-2 focus:ring-[#F5A623] transition-shadow resize-y"
         />
       </div>
 
+      <h3 className="text-xl font-bold text-[#F5A623]">Availability</h3>
       {/* Row 8: Availability */}
       <div>
         <label
           htmlFor="volunteer-availability"
           className="block text-sm font-medium text-white mb-2"
         >
-          Availability
+          Are you available in Nairobi during 19–21 May 2027? *
         </label>
         <div className="relative">
           <select
@@ -508,6 +522,11 @@ export default function VolunteerFormSection({
         </div>
       </div>
 
+      <ApplicationQuestion
+        name="Preparation Availability"
+        options={["Yes", "No", "Unsure"]}
+      />
+      <ApplicationQuestion name="Days and Times" />
       {/* Checkboxes */}
       <div className="space-y-4 pt-1">
         <label className="flex items-start gap-3.5 cursor-pointer select-none">
@@ -542,20 +561,16 @@ export default function VolunteerFormSection({
             . I understand how my information will be collected and used to
             process this submission.
           </span>
+          *
         </label>
 
-        <label className="flex items-start gap-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={receiveUpdates}
-            onChange={(e) => setReceiveUpdates(e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border border-white/60 bg-transparent accent-[#F5A623] shrink-0 cursor-pointer"
+        <div className="text-white">
+          <UpdatesPreference
+            staff={!!onStaffSubmit}
+            value={receiveUpdates}
+            onChange={setReceiveUpdates}
           />
-          <span className="text-sm text-white/90 leading-relaxed">
-            I will also like to receive updates, news and future opportunities
-            from Workforce Deal Lab Africa (optional).
-          </span>
-        </label>
+        </div>
       </div>
 
       {submitError && (
@@ -581,7 +596,7 @@ export default function VolunteerFormSection({
             </>
           ) : (
             <>
-              <span>SUBMIT</span>
+              <span>Submit Volunteer Application</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}

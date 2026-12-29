@@ -1,5 +1,8 @@
 "use client";
 
+import UpdatesPreference, {
+  updatesField,
+} from "@/components/UpdatesPreference";
 import ParticipantFields from "@/components/ParticipantFields";
 import {
   emptyParticipant,
@@ -58,7 +61,7 @@ export default function RegisterInterestFlow({
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     COUNTRIES[0], // First country in alphabetical order (Afghanistan)
   );
-  const [countryQuery, setCountryQuery] = useState(COUNTRIES[0].name);
+  const [countryQuery, setCountryQuery] = useState("");
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countryOpenedViaFlag, setCountryOpenedViaFlag] = useState(false);
   const [gender, setGender] = useState<GenderOption | "">("");
@@ -125,6 +128,18 @@ export default function RegisterInterestFlow({
     )
       return;
 
+    if (
+      !COUNTRIES.some(
+        (c) => c.name.toLowerCase() === countryQuery.trim().toLowerCase(),
+      )
+    ) {
+      setSubmitError("Choose a country from the list.");
+      return;
+    }
+    if (!selectedAreas.length) {
+      setSubmitError("Select at least one area of interest.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -139,12 +154,13 @@ export default function RegisterInterestFlow({
         agreedToTerms: consent,
         fields: [
           ...participantFields(person),
+          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           { label: "Gender", value: gender },
           { label: "Job Title", value: jobTitle.trim() },
           {
             label: "Country",
-            value: countryQuery.trim() || selectedCountry.name,
+            value: countryQuery.trim(),
           },
           {
             label: "Stakeholder Category",
@@ -182,12 +198,15 @@ export default function RegisterInterestFlow({
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="text-neutral-900">
         <ParticipantFields value={person} onChange={setPerson} />
+        <div className="mt-4">
+          <UpdatesPreference staff={!!onStaffSubmit} />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-            Email Address
+            Email Address *
           </label>
           <input
             type="email"
@@ -203,8 +222,7 @@ export default function RegisterInterestFlow({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-            Job Title{" "}
-            <span className="text-neutral-400 font-normal">(Optional)</span>
+            Job Title (optional)
           </label>
           <input
             type="text"
@@ -217,7 +235,7 @@ export default function RegisterInterestFlow({
         {/* Country Flag + Live Autocomplete Input */}
         <div ref={countryRef} className="relative">
           <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-            Country
+            Country *
           </label>
           <div className="flex items-center rounded-xl border border-neutral-400 bg-white px-3.5 py-2.5 focus-within:border-[#F5A623] focus-within:ring-1 focus-within:ring-[#F5A623]">
             <button
@@ -230,12 +248,13 @@ export default function RegisterInterestFlow({
               aria-label="Toggle country list"
             >
               <span className="text-xl leading-none">
-                {selectedCountry.flag}
+                {countryQuery ? selectedCountry.flag : "🌐"}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-500" />
             </button>
             <input
               type="text"
+              required
               value={countryQuery}
               onFocus={() => {
                 setCountryOpenedViaFlag(false);
@@ -306,7 +325,7 @@ export default function RegisterInterestFlow({
       {/* Row 4: Stakeholder Category */}
       <div>
         <label className="block text-xs sm:text-[13px] font-medium text-neutral-800 mb-1.5">
-          Stakeholder Category
+          Stakeholder Category *
         </label>
         <div className="relative">
           <select
@@ -333,6 +352,7 @@ export default function RegisterInterestFlow({
           <span className="text-neutral-400 font-normal">
             (Allow multiple selections)
           </span>
+          *
         </label>
         <button
           type="button"
@@ -425,6 +445,7 @@ export default function RegisterInterestFlow({
           </Link>
           .
         </span>
+        *
       </label>
 
       {submitError && (
