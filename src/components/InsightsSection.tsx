@@ -1,21 +1,11 @@
 "use client";
 
-import UpdatesPreference, {
-  updatesField,
-} from "@/components/UpdatesPreference";
-import ParticipantFields from "@/components/ParticipantFields";
-import {
-  emptyParticipant,
-  displayName,
-  participantFields,
-} from "@/lib/participant";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { submitSiteForm } from "@/lib/submitForm";
 
 export default function InsightsSection() {
-  const [person, setPerson] = useState(emptyParticipant);
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -30,17 +20,14 @@ export default function InsightsSection() {
 
     try {
       await submitSiteForm({
-        senderName: displayName(person),
         formType: "insights-subscribe",
         senderEmail: email.trim(),
         sourcePath: "/",
         fields: [
-          ...participantFields(person),
-          updatesField(e.currentTarget),
           { label: "Email Address", value: email.trim() },
           {
             label: "Subscription Source",
-            value: "Homepage — Ideas for What Comes Next",
+            value: "Homepage Summit News",
           },
         ],
       });
@@ -75,7 +62,7 @@ export default function InsightsSection() {
         {/* 2-Card Empty State matching ui/newupdates/Insights empty state.png */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
           {/* Left Dark Navy Card: Be Part of the Conversation */}
-          <div className="bg-[#0B1F33] text-white rounded-[24px] p-8 sm:p-10 lg:p-11 flex flex-col justify-between">
+          <div className="bg-[#0B1F33] text-white rounded-[24px] p-8 sm:p-10 lg:p-11 flex flex-col justify-center">
             <div>
               <p className="text-neutral-300 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-lg mb-5">
                 Join the people and institutions working to strengthen the
@@ -90,7 +77,7 @@ export default function InsightsSection() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/register-interest"
-                className="relative -top-6 bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
+                className="bg-[#F5A623] hover:bg-[#e09419] text-white font-semibold text-xs uppercase tracking-[0.12em] px-6 sm:px-7 py-4 rounded-xl inline-flex items-center gap-2.5 transition-all shadow-sm"
               >
                 <span>Register Your Interest</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -128,16 +115,6 @@ export default function InsightsSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="space-y-4 min-w-0">
-                  <div className="text-neutral-900">
-                    <ParticipantFields
-                      withCountry
-                      value={person}
-                      onChange={setPerson}
-                    />
-                    <div className="mt-4">
-                      <UpdatesPreference />
-                    </div>
-                  </div>
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <input
                       type="email"
@@ -146,7 +123,7 @@ export default function InsightsSection() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email address *"
                       aria-label="Email address"
-                      className="flex-1 bg-white border border-[#0B1F33]/65 text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-3.5 text-sm outline-none focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 transition-all"
+                      className="min-w-0 flex-1 bg-white border border-[#0B1F33]/65 text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-3.5 text-sm outline-none focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 transition-all"
                     />
                     <button
                       type="submit"

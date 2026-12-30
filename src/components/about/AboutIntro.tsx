@@ -72,11 +72,11 @@ export default function AboutIntro() {
           <div className="lg:col-span-6 relative z-10 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[513px] aspect-[513/579] overflow-hidden rounded-[22px] border border-[#F5A623] group drop-shadow-xl">
               <Image
-                src="/images/about/workshop-audience.jpg"
-                alt="Audience members listening during a workshop"
+                src="/images/about/coding-mentorship.jpg"
+                alt="A mentor pointing out code on a laptop to a learner in Lagos"
                 fill
                 priority
-                className="object-cover object-[center_50%] scale-105 group-hover:scale-[1.07] transition-transform duration-500"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 1024px) 100vw, 513px"
               />
             </div>

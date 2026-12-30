@@ -110,25 +110,56 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
   );
   const countdownItems = getCountdownParts(nowSec);
 
-  const heroImage = block?.image || "/images/connected-africa.png";
-  const isConnectedAfrica = heroImage === "/images/connected-africa.png";
+  const heroImage = block?.image || "/images/lagos-dialogue.jpg";
+  const isDialogue = heroImage === "/images/lagos-dialogue.jpg";
 
   return (
     <div className="relative w-full flex flex-col justify-between overflow-x-clip">
+      <style>{`
+        .hero-slide {
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-slide {
+            animation: hero-crossfade 15s ease-in-out infinite;
+          }
+        }
+
+        @keyframes hero-crossfade {
+          0%, 40%, 100% { opacity: 0; }
+          6.67%, 33.33% { opacity: 1; }
+        }
+      `}</style>
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#020d21]">
-        <div className={isConnectedAfrica
-          ? "absolute -right-[4%] top-4 sm:top-10 lg:top-0 w-[182%] sm:w-[110%] aspect-video blur-[clamp(2px,0.25vw,5px)] [mask-image:linear-gradient(black_45%,transparent_52%)]"
+        <div className={isDialogue
+          ? "absolute right-0 top-16 w-full aspect-[1/0.84] sm:w-[50%] sm:top-20 [mask-image:linear-gradient(transparent,black_12%,black_48%,transparent_92%)] sm:[mask-image:linear-gradient(transparent,black_28%,black_65%,transparent)]"
           : "absolute inset-0"}>
           <Image
             src={heroImage}
             alt=""
             fill
             priority
-            className="object-cover object-center"
-            sizes={isConnectedAfrica ? "(max-width: 639px) 182vw, 110vw" : "100vw"}
+            className={isDialogue ? "object-cover object-[25%_center] sm:object-left" : "object-cover object-center"}
+            sizes={isDialogue ? "(max-width: 639px) 100vw, 50vw" : "100vw"}
           />
+          {isDialogue && ["/images/hero.jpg", "/images/lagos-partnership.jpg"].map((src, index) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              loading="eager"
+              sizes="(max-width: 639px) 100vw, 50vw"
+              className="hero-slide object-cover"
+              style={{ animationDelay: index === 0 ? "4s" : "9s" }}
+            />
+          ))}
         </div>
+        {isDialogue && (
+          <div className="absolute inset-0 hidden sm:block bg-[linear-gradient(to_right,#020d21_50%,rgba(2,13,33,0.8)_55%,rgba(2,13,33,0.12)_65%,transparent_79%)]" />
+        )}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,51,0.35),rgba(11,31,51,0.18)_25%,rgba(11,31,51,0.22)_65%,rgba(11,31,51,0.3))]" />
       </div>
 
@@ -203,7 +234,7 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
       />
 
       {/* 2. Hero Content — Left-Aligned matching Homepage.png */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-[calc(48vw-2rem)] sm:pt-16 pb-14 sm:pb-16 text-left">
+      <div className={`relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 ${isDialogue ? "pt-[60vw]" : "pt-[calc(48vw-2rem)]"} sm:pt-16 pb-14 sm:pb-16 text-left`}>
         {/* Eyebrow */}
         <p className="text-[11px] sm:text-xs font-semibold text-[#F5A623] uppercase tracking-[0.14em] mb-4 sm:max-w-[58vw]">
           THE EDUCATION-TO-EMPLOYMENT SOLUTIONS SUMMIT

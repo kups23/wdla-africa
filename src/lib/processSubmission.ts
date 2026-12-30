@@ -251,10 +251,15 @@ export async function processSubmission(
       lastName = field(prefix + "Last Name");
     const organisation = field("Organisation Name"),
       organisationType = field("Organisation Type");
-    const footerSignup = !staff && body.formType === "newsletter-subscribe";
+    const emailOnlySignup =
+      !staff &&
+      (body.formType === "newsletter-subscribe" ||
+        (body.formType === "insights-subscribe" &&
+          sourcePath === "/" &&
+          !field("Receive WDLA Updates")));
     const required = requiredFields[body.formType] ?? [];
     if (
-      !footerSignup &&
+      !emailOnlySignup &&
       (!firstName ||
         !lastName ||
         !organisation ||
@@ -273,7 +278,7 @@ export async function processSubmission(
         { status: 400 },
       );
     }
-    const senderName = footerSignup
+    const senderName = emailOnlySignup
       ? undefined
       : (firstName + " " + lastName).slice(0, 200);
     if (
@@ -328,7 +333,7 @@ export async function processSubmission(
 
     // Only explicit opt-in can reverse an earlier unsubscribe.
     if (
-      (footerSignup || field("Receive WDLA Updates") === "Yes") &&
+      (emailOnlySignup || field("Receive WDLA Updates") === "Yes") &&
       (payload.formType === "register-interest" ||
         payload.formType === "insights-subscribe" ||
         payload.formType === "newsletter-subscribe")
