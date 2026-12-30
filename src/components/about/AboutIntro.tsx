@@ -70,13 +70,13 @@ export default function AboutIntro() {
 
           {/* Right Column: Workforce Image sitting over the top-right ring */}
           <div className="lg:col-span-6 relative z-10 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[513px] aspect-[513/579] group drop-shadow-xl">
+            <div className="relative w-full max-w-[513px] aspect-[513/579] overflow-hidden rounded-[22px] border border-[#F5A623] group drop-shadow-xl">
               <Image
-                src="/images/about/newimageabout.png"
-                alt="Workforce Deal Lab Africa Diverse Professionals"
+                src="/images/about/workshop-audience.jpg"
+                alt="Audience members listening during a workshop"
                 fill
                 priority
-                className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                className="object-cover object-[center_50%] scale-105 group-hover:scale-[1.07] transition-transform duration-500"
                 sizes="(max-width: 1024px) 100vw, 513px"
               />
             </div>

@@ -232,7 +232,7 @@ export const DIRECTORY_SOLUTIONS: DirectorySolution[] = [
 export const SOLUTIONS_CATEGORIES = {
   "ai-and-tech": {
     slug: "ai-and-tech",
-    heroImage: "/images/solutions/aiandtech.png",
+    heroImage: "/images/solutions/ai-team.jpg",
     heroTitleLines: ["AI and Technology"],
     breadcrumbLabel: "AI and Technology",
     metaTitle:
@@ -273,7 +273,7 @@ export const SOLUTIONS_CATEGORIES = {
   },
   "education-and-skills": {
     slug: "education-and-skills",
-    heroImage: "/images/solutions/educationandskills.png",
+    heroImage: "/images/solutions/education-group.jpg",
     heroTitleLines: ["Education and Skills"],
     breadcrumbLabel: "Education and Skills",
     metaTitle:
@@ -314,7 +314,7 @@ export const SOLUTIONS_CATEGORIES = {
   },
   "enterprise-and-innovation": {
     slug: "enterprise-and-innovation",
-    heroImage: "/images/solutions/en.png",
+    heroImage: "/images/solutions/entrepreneurship.webp",
     heroTitleLines: ["Enterprise and Innovation"],
     breadcrumbLabel: "Enterprise and Innovation",
     metaTitle:
@@ -355,7 +355,7 @@ export const SOLUTIONS_CATEGORIES = {
   },
   "jobs-and-talent": {
     slug: "jobs-and-talent",
-    heroImage: "/images/solutions/jobandtalent.png",
+    heroImage: "/images/solutions/jobs-mechanic.jpg",
     heroTitleLines: ["Jobs and Talent"],
     breadcrumbLabel: "Jobs and Talent",
     metaTitle:
@@ -397,7 +397,7 @@ export const SOLUTIONS_CATEGORIES = {
   },
   "university-industry-collab": {
     slug: "university-industry-collab",
-    heroImage: "/images/solutions/university-industry.png",
+    heroImage: "/images/solutions/university-convening.jpg",
     heroTitleLines: ["University–Industry", "Collaboration"],
     breadcrumbLabel: "University–Industry Collaboration",
     metaTitle:

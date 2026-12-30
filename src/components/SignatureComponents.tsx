@@ -58,10 +58,10 @@ export default function SignatureComponents() {
           <div className="flex flex-col rounded-2xl overflow-hidden border border-neutral-300 shadow-sm bg-white">
             <div className="relative h-56 w-full overflow-hidden">
               <Image
-                src="/images/component-02.png"
+                src="/images/solutions/showcase-demo.png"
                 alt="Solutions Showcase"
                 fill
-                className="object-cover"
+                className="object-cover scale-105 blur-[3px]"
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-black/40 flex items-center px-8">
@@ -93,10 +93,10 @@ export default function SignatureComponents() {
           <div className="flex flex-col rounded-2xl overflow-hidden border border-neutral-300 shadow-sm bg-white">
             <div className="relative h-56 w-full overflow-hidden">
               <Image
-                src="/images/component-03.png"
+                src="/images/partner-lab-homepage.jpg"
                 alt="Partner Labs"
                 fill
-                className="object-cover"
+                className="object-cover scale-105 blur-[3px] object-[center_75%]"
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-black/40 flex items-center px-8">

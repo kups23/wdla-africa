@@ -15,9 +15,9 @@ export default function SolutionsShowcasePage() {
     <div className="min-h-screen flex flex-col bg-white">
       <main className="flex-1">
         <SiteSections page="solutions">
-        {/* 1. Hero with solutionshowcas.png, transparent header + hover submenu, title & breadcrumb */}
+        {/* 1. Hero with showcase-demo.png, transparent header + hover submenu, title & breadcrumb */}
         <SolutionsHero
-          backgroundImage="/images/solutions/solutionshowcas.png"
+          backgroundImage="/images/solutions/showcase-demo.png"
           titleLines={["Solutions Showcase"]}
         />
 

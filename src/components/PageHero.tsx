@@ -28,6 +28,8 @@ export interface BreadcrumbItem {
 
 interface PageHeroProps {
   backgroundImage: string;
+  backgroundPosition?: string;
+  backgroundClassName?: string;
   backgroundVideoId?: string;
   backgroundVideoLoopSeconds?: number;
   titleLines: string[];
@@ -39,6 +41,8 @@ interface PageHeroProps {
 
 export default function PageHero({
   backgroundImage: originalImage,
+  backgroundPosition,
+  backgroundClassName = "",
   backgroundVideoId: originalVideo,
   backgroundVideoLoopSeconds = 15,
   titleLines: originalTitle,
@@ -54,7 +58,7 @@ export default function PageHero({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="relative w-full h-[500px] sm:h-[580px] lg:h-[640px] flex flex-col justify-between overflow-x-clip">
+    <div className={`relative w-full flex flex-col justify-between overflow-x-clip ${activeNav === "about" ? "h-[550px] sm:h-[660px] lg:h-[740px]" : "h-[500px] sm:h-[580px] lg:h-[640px]"}`}>
       {/* Hero Background Image or Auto-Looping Silent YouTube Video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         {backgroundVideoId ? (
@@ -70,7 +74,8 @@ export default function PageHero({
             alt={titleLines.join(" ")}
             fill
             priority
-            className="object-cover object-center"
+            style={{ objectPosition: block?.image ? undefined : backgroundPosition }}
+            className={`object-cover object-center ${block?.image ? "" : backgroundClassName}`}
             sizes="100vw"
           />
         )}
@@ -173,7 +178,7 @@ export default function PageHero({
       />
 
       {/* 2. Hero Center Content */}
-      <div className="relative z-10 w-full px-5 sm:px-8 md:px-10 lg:px-12 my-auto text-center flex flex-col items-center justify-center">
+      <div className={`relative z-10 w-full px-5 sm:px-8 md:px-10 lg:px-12 my-auto text-center flex flex-col items-center justify-center ${activeNav === "about" ? "sm:pt-32" : ""}`}>
         <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-bold text-white tracking-tight leading-[1.08] mb-4 drop-shadow-sm">
           {titleLines.map((line, idx) => (
             <span key={idx}>

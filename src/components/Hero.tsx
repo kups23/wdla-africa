@@ -110,20 +110,26 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
   );
   const countdownItems = getCountdownParts(nowSec);
 
+  const heroImage = block?.image || "/images/connected-africa.png";
+  const isConnectedAfrica = heroImage === "/images/connected-africa.png";
+
   return (
     <div className="relative w-full flex flex-col justify-between overflow-x-clip">
       {/* Hero Background Image */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src={block?.image || "/images/homeimage.png"}
-          alt="Workforce Deal Lab Africa Summit Hall"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        {/* Subtle Dark Blue Overlay to match mockup */}
-        <div className="absolute inset-0 bg-[#0B1F33]/75 via-[#0B1F33]/60 to-[#0B1F33]/90" />
+      <div className="absolute inset-0 z-0 overflow-hidden bg-[#020d21]">
+        <div className={isConnectedAfrica
+          ? "absolute -right-[4%] top-4 sm:top-10 lg:top-0 w-[182%] sm:w-[110%] aspect-video blur-[clamp(2px,0.25vw,5px)] [mask-image:linear-gradient(black_45%,transparent_52%)]"
+          : "absolute inset-0"}>
+          <Image
+            src={heroImage}
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes={isConnectedAfrica ? "(max-width: 639px) 182vw, 110vw" : "100vw"}
+          />
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,51,0.35),rgba(11,31,51,0.18)_25%,rgba(11,31,51,0.22)_65%,rgba(11,31,51,0.3))]" />
       </div>
 
       {/* 1. Transparent Header on Hero */}
@@ -197,20 +203,20 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
       />
 
       {/* 2. Hero Content — Left-Aligned matching Homepage.png */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-12 sm:pt-16 pb-14 sm:pb-16 text-left">
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-[calc(48vw-2rem)] sm:pt-16 pb-14 sm:pb-16 text-left">
         {/* Eyebrow */}
-        <p className="text-[11px] sm:text-xs font-semibold text-[#F5A623] uppercase tracking-[0.14em] mb-4">
+        <p className="text-[11px] sm:text-xs font-semibold text-[#F5A623] uppercase tracking-[0.14em] mb-4 sm:max-w-[58vw]">
           THE EDUCATION-TO-EMPLOYMENT SOLUTIONS SUMMIT
         </p>
 
         {/* Main Headline */}
-        <h1 className="text-[clamp(1.85rem,4.2vw,3.75rem)] font-bold text-white tracking-tight leading-[1.08] mb-5 max-w-4xl uppercase">
+        <h1 className="text-[clamp(1.85rem,4.2vw,3.75rem)] font-bold text-white tracking-tight leading-[1.08] mb-5 sm:max-w-[60vw] xl:max-w-[min(60vw,56rem)] uppercase">
           {block?.title || <>BRIDGING THE EDUCATION- <br className="hidden sm:inline" />
           TO-EMPLOYMENT GAP</>}
         </h1>
 
         {/* Subtitle */}
-        <p className="text-base sm:text-lg md:text-[21px] text-white/95 mb-8 max-w-2xl font-normal leading-relaxed">
+        <p className="text-base sm:text-lg md:text-[21px] text-white/95 mb-8 sm:max-w-[min(58vw,42rem)] font-normal leading-relaxed">
           {block?.description || "Turning Workforce Challenges Into Solutions, Partnerships And Impact."}
         </p>
 

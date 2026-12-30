@@ -9,8 +9,8 @@ export default function AboutMoreThanConference() {
           <div className="lg:col-span-5">
             <div className="relative rounded-[28px] overflow-hidden aspect-[3/4] shadow-2xl group border border-white/10">
               <Image
-                src="/images/about/aboutsecondimage.png"
-                alt="Student preparing for workforce"
+                src="/images/about/graduate.jpg"
+                alt="Graduate holding a diploma and programme at a graduation ceremony"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 1024px) 100vw, 42vw"
