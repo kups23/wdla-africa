@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCheck } from "lucide-react";
+import AgendaSection from "@/components/AgendaSection";
 
 const PROGRAMME_DAYS_OVERVIEW = [
   {
@@ -344,6 +345,8 @@ export default function ProgrammeContent() {
           </a>
         </div>
       </section>
+
+      <AgendaSection />
 
       {/* 6. Hold Your Place CTA */}
       <section
