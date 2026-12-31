@@ -186,7 +186,7 @@ function PageEditor({
                     key === "href"
                       ? "/register-interest"
                       : key === "image"
-                        ? "/images/lagos-dialogue.jpg"
+                        ? "/images/about/no-jobs.jpg"
                         : "Use original"
                   }
                   value={active[key] || ""}

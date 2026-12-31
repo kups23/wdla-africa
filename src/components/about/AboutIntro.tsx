@@ -70,14 +70,14 @@ export default function AboutIntro() {
 
           {/* Right Column: Workforce Image sitting over the top-right ring */}
           <div className="lg:col-span-6 relative z-10 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[513px] aspect-[513/579] overflow-hidden rounded-[22px] border border-[#F5A623] group drop-shadow-xl">
+            <div className="relative w-full max-w-[760px] aspect-[8/5] overflow-hidden rounded-[22px] border border-[#F5A623] drop-shadow-xl">
               <Image
-                src="/images/about/coding-mentorship.jpg"
-                alt="A mentor pointing out code on a laptop to a learner in Lagos"
+                src="/images/about/youth-employment.jpg"
+                alt="Young people waiting outdoors with documents, some reading their forms"
                 fill
                 priority
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 1024px) 100vw, 513px"
+                unoptimized
+                className="object-cover object-center contrast-[1.04] brightness-[1.03]"
               />
             </div>
           </div>

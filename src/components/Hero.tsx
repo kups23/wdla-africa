@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import mechanics from "../../public/images/auto-mechanics.jpg";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -110,55 +111,54 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
   );
   const countdownItems = getCountdownParts(nowSec);
 
-  const heroImage = block?.image || "/images/lagos-dialogue.jpg";
-  const isDialogue = heroImage === "/images/lagos-dialogue.jpg";
+  const heroImage = block?.image || "/images/about/no-jobs.jpg";
+  const showSlideshow = heroImage === "/images/about/no-jobs.jpg";
+  const slides = [
+    { src: heroImage, position: "50% 50%" },
+    { src: "/images/school-learning.jpg", position: "50% 59%" },
+    { src: "/images/solo-graduate.jpg", position: "50% 5%" },
+    { src: mechanics.src, position: "62% 50%" },
+  ];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [loaded, setLoaded] = useState<number[]>([]);
+  const nextSlide = (activeSlide + 1) % slides.length;
+  const ready = loaded.includes(activeSlide) && loaded.includes(nextSlide);
+
+  useEffect(() => {
+    if (!showSlideshow || !ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActiveSlide(nextSlide), 5000);
+    return () => window.clearTimeout(timer);
+  }, [showSlideshow, ready, nextSlide]);
 
   return (
     <div className="relative w-full flex flex-col justify-between overflow-x-clip">
-      <style>{`
-        .hero-slide {
-          opacity: 0;
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-          .hero-slide {
-            animation: hero-crossfade 15s ease-in-out infinite;
-          }
-        }
-
-        @keyframes hero-crossfade {
-          0%, 40%, 100% { opacity: 0; }
-          6.67%, 33.33% { opacity: 1; }
-        }
-      `}</style>
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#020d21]">
-        <div className={isDialogue
+        <div className={showSlideshow
           ? "absolute right-0 top-16 w-full aspect-[1/0.84] sm:w-[50%] sm:top-20 [mask-image:linear-gradient(transparent,black_12%,black_48%,transparent_92%)] sm:[mask-image:linear-gradient(transparent,black_28%,black_65%,transparent)]"
           : "absolute inset-0"}>
-          <Image
-            src={heroImage}
-            alt=""
-            fill
-            priority
-            className={isDialogue ? "object-cover object-[25%_center] sm:object-left" : "object-cover object-center"}
-            sizes={isDialogue ? "(max-width: 639px) 100vw, 50vw" : "100vw"}
-          />
-          {isDialogue && ["/images/hero.jpg", "/images/lagos-partnership.jpg"].map((src, index) => (
+          {(showSlideshow ? slides : slides.slice(0, 1)).map(({ src, position }, index) => (
             <Image
               key={src}
               src={src}
               alt=""
               fill
-              loading="eager"
-              sizes="(max-width: 639px) 100vw, 50vw"
-              className="hero-slide object-cover"
-              style={{ animationDelay: index === 0 ? "4s" : "9s" }}
+              priority={index === 0}
+              unoptimized={src === mechanics.src}
+              loading={index === 0 ? undefined : "eager"}
+              sizes={showSlideshow ? "(max-width: 639px) 100vw, 50vw" : "100vw"}
+              onLoad={() => setLoaded(prev => prev.includes(index) ? prev : [...prev, index])}
+              className="object-cover motion-safe:transition-opacity motion-safe:duration-700"
+              style={{
+                objectPosition: position,
+                filter: src === mechanics.src ? "contrast(1.07) brightness(1.06)" : undefined,
+                opacity: !showSlideshow || index === activeSlide ? 1 : 0,
+              }}
             />
           ))}
         </div>
-        {isDialogue && (
-          <div className="absolute inset-0 hidden sm:block bg-[linear-gradient(to_right,#020d21_50%,rgba(2,13,33,0.8)_55%,rgba(2,13,33,0.12)_65%,transparent_79%)]" />
+        {showSlideshow && (
+          <div className="absolute inset-0 hidden sm:block bg-[linear-gradient(to_right,#020d21_50%,rgba(2,13,33,0.84)_57%,rgba(2,13,33,0.12)_68%,transparent_79%)]" />
         )}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,51,0.35),rgba(11,31,51,0.18)_25%,rgba(11,31,51,0.22)_65%,rgba(11,31,51,0.3))]" />
       </div>
@@ -234,7 +234,7 @@ export default function Hero({block}:{block?:import("@/lib/admin/model").Block})
       />
 
       {/* 2. Hero Content — Left-Aligned matching Homepage.png */}
-      <div className={`relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 ${isDialogue ? "pt-[60vw]" : "pt-[calc(48vw-2rem)]"} sm:pt-16 pb-14 sm:pb-16 text-left`}>
+      <div className={`relative z-10 w-full px-6 sm:px-8 md:px-10 lg:px-12 ${showSlideshow ? "pt-[60vw]" : "pt-[calc(48vw-2rem)]"} sm:pt-16 pb-14 sm:pb-16 text-left`}>
         {/* Eyebrow */}
         <p className="text-[11px] sm:text-xs font-semibold text-[#F5A623] uppercase tracking-[0.14em] mb-4 sm:max-w-[58vw]">
           THE EDUCATION-TO-EMPLOYMENT SOLUTIONS SUMMIT
